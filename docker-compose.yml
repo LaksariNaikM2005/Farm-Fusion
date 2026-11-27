@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: farmfusion_mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: farm_fusion
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: farmfusion_ai
+    restart: always
+    ports:
+      - "2025:2025"
+    environment:
+      PORT: 2025
+      MODEL_PATH: models/disease_yolov8.pt
+      EFFICIENTNET_MODEL_PATH: models/efficientnet_b3_disease_v3.pt
+      YOLO_ROI_PATH: models/disease_yolo_roi.pt
+      CROP_MODEL_PATH: models/crop_production_regressor.pkl
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:2025/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: farmfusion_backend
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      MONGO_URI: mongodb://mongo:27017/farm_fusion
+      FRONTEND_URL: http://localhost:8098
+      AI_SERVICE_URL: http://ai-service:2025
+      JWT_SECRET: production_jwt_secret_farm_fusion_secure_key_2026
+    depends_on:
+      mongo:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: farmfusion_frontend
+    restart: always
+    ports:
+      - "8098:8098"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+    driver: local

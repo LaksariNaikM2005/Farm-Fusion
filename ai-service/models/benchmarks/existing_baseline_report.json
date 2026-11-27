@@ -1,0 +1,42 @@
+{
+  "model_id": "legacy_mlp_64x32x71",
+  "architecture": "Pure-Python 2-layer MLP (64 pooled spatial features -> 32 ReLU -> 71 Softmax)",
+  "yolo_weights_present": false,
+  "legacy_declared_classes": 71,
+  "clean_taxonomy_classes": 53,
+  "test_samples_evaluated": 1418,
+  "accuracy": 0.0261,
+  "macro_precision": 0.0009,
+  "macro_recall": 0.0189,
+  "macro_f1": 0.0018,
+  "mean_confidence": 0.9734,
+  "top_predicted_classes": [
+    [
+      "Orange__Healthy",
+      744
+    ],
+    [
+      "02_Brown_spot",
+      606
+    ],
+    [
+      "Potato___Early_blight",
+      39
+    ],
+    [
+      "Strawberry___healthy",
+      22
+    ],
+    [
+      "Grape___Black_rot",
+      6
+    ]
+  ],
+  "independent_test_in_dist_total": 32,
+  "independent_test_in_dist_correct": 0,
+  "independent_test_accuracy": 0.0,
+  "latency_ms_mean": 84.227,
+  "latency_ms_p95": 179.199,
+  "load_time_ms": 15.45,
+  "peak_memory_mb": 11.78
+}

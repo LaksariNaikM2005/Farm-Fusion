@@ -1,0 +1,33 @@
+# Farm Fusion AI Service — Python Dependencies (FastAPI + Deep Vision CV + Testing)
+# Install inside ai-service/.venv with:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements.txt
+
+# Web framework & ASGI server
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.32
+
+# Deep Learning & Computer Vision
+timm>=1.0.0
+ultralytics>=8.3.0
+opencv-python-headless>=4.10.0
+numpy>=2.0.0
+pillow>=10.4.0
+
+# Classical ML, Calibration & Evaluation
+scikit-learn>=1.5.0
+scipy>=1.14.0
+pandas>=2.2.0
+
+# HTTP & Dataset Provenance
+httpx>=0.27.0
+requests>=2.32.0
+datasets>=3.0.0
+huggingface_hub>=0.25.0
+
+# Testing
+pytest>=8.0.0

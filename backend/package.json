@@ -1,0 +1,41 @@
+{
+  "name": "farm-fusion-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "nodemon src/app.js",
+    "start": "node src/app.js",
+    "admin:create-super": "node scripts/createSuperAdmin.js",
+    "admin:create-builder": "node scripts/createBuilderAdmin.js",
+    "admin:generate-code": "node scripts/generateAdminCode.js",
+    "admin:invite-code": "node scripts/generateAdminCode.js --mode invite",
+    "admin:reset-code": "node scripts/generateAdminCode.js --mode reset",
+    "admin:reset-password": "node scripts/resetAdminPassword.js",
+    "seed:demo": "node scripts/seedDemoData.js",
+    "test": "node tests/socket.test.js && node tests/milestone2.test.js && node tests/milestone3.test.js && node tests/milestone4.test.js && node tests/milestone5.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^6.10.1",
+    "form-data": "^4.0.1",
+    "helmet": "^7.1.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.6.1",
+    "socket.io": "^4.8.4",
+    "stripe": "^17.5.0",
+    "uuid": "^11.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4",
+    "socket.io-client": "^4.8.4"
+  }
+}

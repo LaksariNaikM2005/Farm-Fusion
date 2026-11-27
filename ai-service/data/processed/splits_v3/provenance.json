@@ -1,0 +1,80 @@
+{
+  "schema_version": "3.0.0",
+  "split_seed": 42,
+  "split_strategy": "MD5-deduplicated + source-leaf-UUID/stem grouped stratified split (0% group or hash overlap across train/val/test)",
+  "skipped_container_folders": [
+    "Maize",
+    "Rice"
+  ],
+  "duplicate_files_removed": 64860,
+  "extra_unique_images_found_in_valid": 0,
+  "corrupt_files_skipped": 0,
+  "totals": {
+    "num_classes": 53,
+    "unique_images": 64784,
+    "train_images": 45350,
+    "val_images": 9735,
+    "test_images": 9699,
+    "independent_test_images": 35,
+    "independent_ood_images": 3
+  },
+  "leakage_checks": {
+    "train_val_group_overlap": 0,
+    "train_test_group_overlap": 0,
+    "val_test_group_overlap": 0
+  },
+  "datasets": {
+    "plantvillage_augmented": {
+      "name": "PlantVillage / New Plant Diseases Dataset (Augmented)",
+      "source": "Hughes & Salathe (2015) / Kaggle New Plant Diseases Dataset (Augmented)",
+      "url": "https://github.com/spMohanty/PlantVillage-Dataset",
+      "license": "CC0 1.0 Public Domain Dedication",
+      "domain": "Controlled lab / uniform background leaf images (augmented variants present)",
+      "known_issues": [
+        "Raw directory Train, Valid, and test folders are exact 100% file duplicates on disk.",
+        "Augmented rotations/flips share the same source leaf UUID and must be grouped before splitting to prevent leakage.",
+        "Lab-background bias: uniform grey/black backgrounds do not reflect cluttered field lighting.",
+        "Apple___Apple_scab is absent from the raw Train/Valid folders on disk despite appearing in legacy dataset_catalog.json."
+      ]
+    },
+    "indian_maize_rice": {
+      "name": "Indian Maize & Rice Leaf Disease + Insect Pest Subsets",
+      "source": "Farm Fusion local raw/plant-diseases-dataset (merged Maize & Rice subsets)",
+      "url": "Local workspace dataset (ai-service/data/raw/plant-diseases-dataset)",
+      "license": "Research / Educational (unverified upstream redistribution license \u2014 verify before commercial use)",
+      "domain": "Field & semi-controlled crop disease and insect pest images (40-50 images per class)",
+      "known_issues": [
+        "Small sample size (50 images per class: 40 train / 10 valid in legacy merge).",
+        "Nested Train/Maize and Train/Rice folders duplicate images already present in Corn_(maize)___* and Rice___*."
+      ]
+    },
+    "plantvillage_standard_test": {
+      "name": "Independent Test Set (test/new test/test)",
+      "source": "Standard Kaggle Plant Diseases 33-35 image evaluation folder",
+      "url": "Local workspace (ai-service/data/raw/plant-diseases-dataset/test/new test/test)",
+      "license": "CC0 1.0 Public Domain Dedication",
+      "domain": "Held-out evaluation images including 3 AppleScab images (OOD relative to 53-class disk taxonomy)"
+    },
+    "plantdoc": {
+      "name": "PlantDoc (Field Plant Disease Classification & Detection)",
+      "source": "Singh et al., ACM India CoDS-COMAD 2020 (IIT Gandhinagar)",
+      "url": "https://github.com/pratikkayal/PlantDoc-Dataset",
+      "license": "CC BY 4.0",
+      "domain": "Real-world unconstrained field photographs from internet/agricultural sources"
+    },
+    "plant_pathology": {
+      "name": "Plant Pathology 2020/2021 (FGVC7/FGVC8 Apple Foliar Diseases)",
+      "source": "Thapa et al., Cornell University / Kaggle FGVC",
+      "url": "https://www.kaggle.com/c/plant-pathology-2020-fgvc7",
+      "license": "CC BY 4.0 / Competition Research License",
+      "domain": "Real orchard field photographs of Apple Scab, Cedar Apple Rust, and Healthy leaves"
+    },
+    "ip102": {
+      "name": "IP102 (Large-Scale Insect Pest Recognition Benchmark)",
+      "source": "Wu et al., CVPR 2019",
+      "url": "https://github.com/xpwu95/IP102",
+      "license": "Academic Research License (non-commercial research)",
+      "domain": "Real field photographs of 102 agricultural insect pest species"
+    }
+  }
+}

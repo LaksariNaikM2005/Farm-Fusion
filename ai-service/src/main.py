@@ -1,0 +1,322 @@
+import os
+import io
+import logging
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("YOLO_CONFIG_DIR", os.path.join(BASE_DIR, ".ultralytics_config"))
+os.environ.setdefault("HF_HOME", os.path.join(BASE_DIR, ".model_cache", "hf"))
+from fastapi import FastAPI, HTTPException, UploadFile, File, Query, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from dotenv import load_dotenv
+
+from .models.schemas import (
+    CropPredictionInput,
+    CropPredictionResponse,
+    CopilotChatInput,
+    CopilotChatResponse,
+)
+from .services.crop_engine import evaluate_crop_suitability
+from .services.copilot_engine import execute_grounded_copilot_chat
+from .services.quality_validator import assess_image_quality
+
+load_dotenv()
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+logger = logging.getLogger("farm_fusion.api")
+
+app = FastAPI(
+    title="Farm Fusion AI Service",
+    description="Grounded Agricultural AI, Calibrated Plant Disease Vision & Explainability Microservice",
+    version="3.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Model paths (BASE_DIR defined above)
+
+
+def resolve_model_path(rel_path: str) -> str:
+    if os.path.isfile(rel_path):
+        return rel_path
+    candidate = os.path.join(BASE_DIR, rel_path)
+    if os.path.isfile(candidate):
+        return candidate
+    return candidate
+
+
+# Model paths
+MODEL_PATH = resolve_model_path(os.getenv("MODEL_PATH", "models/disease_yolov8.pt"))
+YOLO_ROI_PATH = resolve_model_path(os.getenv("YOLO_ROI_PATH", "models/disease_yolo_roi.pt"))
+EFFICIENTNET_MODEL_PATH = resolve_model_path(
+    os.getenv("EFFICIENTNET_MODEL_PATH", "models/efficientnet_b3_disease_v3.pt")
+)
+CROP_MODEL_PATH = resolve_model_path(os.getenv("CROP_MODEL_PATH", "models/crop_production_regressor.pkl"))
+
+_disease_model = None
+_vision_model = None
+
+
+def get_disease_model():
+    """Lazily load standalone YOLOv8 weights if mounted."""
+    global _disease_model
+    if _disease_model is not None:
+        return _disease_model
+    if not os.path.isfile(MODEL_PATH):
+        return None
+    try:
+        from ultralytics import YOLO
+        _disease_model = YOLO(MODEL_PATH)
+        return _disease_model
+    except Exception as e:
+        logger.warning("Failed to initialize YOLO model from %s: %s", MODEL_PATH, e)
+        return None
+
+
+def get_vision_classifier():
+    """Lazily load the calibrated EfficientNet-B3 disease diagnosis engine."""
+    global _vision_model
+    if _vision_model is not None:
+        return _vision_model
+    if not os.path.isfile(EFFICIENTNET_MODEL_PATH):
+        return None
+    try:
+        from .services.inference_engine import UpgradedDiseaseDiagnosisEngine
+        roi_path = YOLO_ROI_PATH if os.path.isfile(YOLO_ROI_PATH) else None
+        _vision_model = UpgradedDiseaseDiagnosisEngine(
+            checkpoint_path=EFFICIENTNET_MODEL_PATH,
+            yolo_roi_weights_path=roi_path,
+            base_dir=BASE_DIR,
+        )
+        return _vision_model
+    except Exception as e:
+        logger.exception("Failed to load UpgradedDiseaseDiagnosisEngine: %s", e)
+        return None
+
+
+@app.get("/health")
+async def health():
+    """Health check reporting accurate model readiness, calibration, and versioning status."""
+    yolo_model = get_disease_model()
+    vision_engine = get_vision_classifier()
+
+    has_yolo = yolo_model is not None or os.path.isfile(MODEL_PATH)
+    has_vision = vision_engine is not None or os.path.isfile(EFFICIENTNET_MODEL_PATH)
+    has_crop_weights = os.path.isfile(CROP_MODEL_PATH)
+
+    active_path = EFFICIENTNET_MODEL_PATH if has_vision else (MODEL_PATH if has_yolo else EFFICIENTNET_MODEL_PATH)
+    if has_vision:
+        model_type = "EFFICIENTNET_B3_CALIBRATED+YOLO_ROI"
+    elif has_yolo:
+        model_type = "YOLOV8"
+    else:
+        model_type = "NONE"
+
+    disease_ready = bool(has_vision or has_yolo)
+    return {
+        "service": "ai-service",
+        "version": "3.0.0",
+        "status": "healthy" if disease_ready else "degraded",
+        "disease_model_ready": disease_ready,
+        "disease_model_path": active_path,
+        "disease_model_type": model_type,
+        "calibrated_temperature": getattr(vision_engine, "temperature", None),
+        "yolo_roi_mode": getattr(getattr(vision_engine, "roi_detector", None), "mode", "NONE"),
+        "num_classes": getattr(vision_engine, "num_classes", 0),
+        "crop_model_ready": has_crop_weights,
+        "crop_model_path": CROP_MODEL_PATH,
+        "rag_ready": True,
+    }
+
+
+@app.post("/predict/disease", summary="Legacy alias for disease prediction", status_code=status.HTTP_200_OK)
+@app.post("/disease/predict", summary="Modular alias for disease prediction", status_code=status.HTTP_200_OK)
+@app.post("/disease/detect", summary="Detect plant diseases (alias)", status_code=status.HTTP_200_OK)
+@app.post("/api/v1/disease/detect", summary="Detect plant diseases (alias)", status_code=status.HTTP_200_OK)
+@app.post("/api/v1/disease/predict", summary="Detect plant diseases from crop leaf photograph", status_code=status.HTTP_200_OK)
+async def predict_plant_disease(
+    file: UploadFile = File(..., description="Crop leaf image file (JPEG, PNG, WEBP)"),
+    include_gradcam: bool = Query(True, description="Include Grad-CAM heatmap overlay"),
+):
+    """
+    Production plant disease diagnosis endpoint:
+    1. Rejects with HTTP 503 MODEL_UNAVAILABLE if validated weights are absent (no fake predictions).
+    2. Validates MIME type, size (<= 5 MB), and image integrity.
+    3. Validates image quality (resolution, blur, exposure, contrast) -> HTTP 422 IMAGE_QUALITY_REJECTED.
+    4. Runs YOLO/ROI localization + calibrated EfficientNet-B3 + OOD rejection + Grad-CAM + ICAR guidance.
+    """
+    yolo_model = get_disease_model()
+    vision_engine = get_vision_classifier()
+
+    if yolo_model is None and vision_engine is None:
+        logger.error("Inference rejected: no validated disease model weights loaded.")
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "success": False,
+                "error": {
+                    "code": "MODEL_UNAVAILABLE",
+                    "message": (
+                        "Plant disease vision model weights are not found or offline. "
+                        f"Expected calibrated weights at '{EFFICIENTNET_MODEL_PATH}' or YOLO weights at '{MODEL_PATH}'. "
+                        "To protect crop health, Farm Fusion refuses to return fake or simulated disease diagnoses."
+                    ),
+                },
+            },
+        )
+
+    allowed_mime_types = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
+    if file.content_type not in allowed_mime_types:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid file type '{file.content_type}'. Supported: JPEG, PNG, WEBP.",
+        )
+
+    contents = await file.read()
+    max_size_bytes = 5 * 1024 * 1024
+    if len(contents) > max_size_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="File size exceeds the 5 MB limit.",
+        )
+
+    from PIL import Image, UnidentifiedImageError
+    try:
+        image = Image.open(io.BytesIO(contents)).convert("RGB")
+    except (UnidentifiedImageError, OSError, ValueError):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Unable to parse image file. Please provide a valid JPEG, PNG, or WEBP image.",
+        )
+
+    # Image Quality Gate
+    quality_report = assess_image_quality(image)
+    if not quality_report["passed"]:
+        logger.info("Rejected low-quality upload '%s': %s", file.filename, quality_report["issues"])
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            content={
+                "success": False,
+                "error": {
+                    "code": "IMAGE_QUALITY_REJECTED",
+                    "message": "Uploaded image failed quality validation checks. Please retake a clearer, well-lit leaf photo.",
+                    "issues": quality_report["issues"],
+                    "recommendations": quality_report["recommendations"],
+                },
+                "quality_report": quality_report,
+            },
+        )
+
+    try:
+        if vision_engine is not None:
+            result = vision_engine.predict(image, include_gradcam=include_gradcam)
+            logger.info(
+                "Diagnosis file='%s' status=%s disease='%s' cal_conf=%.4f ood=%s latency=%.1fms",
+                file.filename,
+                result["prediction_status"],
+                result["top_prediction"]["disease"],
+                result["top_prediction"]["confidence"],
+                result["is_unknown"],
+                result["inference_latency_ms"],
+            )
+            return {
+                "success": True,
+                "filename": file.filename,
+                "detected_count": len(result["all_predictions"]),
+                "quality_report": quality_report,
+                **result,
+            }
+
+        # Standalone YOLO fallback when only YOLO .pt is mounted
+        results = yolo_model(image)
+        predictions = []
+        for r in results:
+            if getattr(r, "boxes", None) is not None:
+                for box in r.boxes:
+                    cls_id = int(box.cls[0].item())
+                    cls_name = r.names.get(cls_id, f"Class_{cls_id}")
+                    conf = float(box.conf[0].item())
+                    coords = box.xyxy[0].tolist()
+                    predictions.append({
+                        "disease": cls_name,
+                        "confidence": round(conf, 4),
+                        "boundingBox": {
+                            "xMin": round(coords[0], 2),
+                            "yMin": round(coords[1], 2),
+                            "xMax": round(coords[2], 2),
+                            "yMax": round(coords[3], 2),
+                        },
+                    })
+            elif getattr(r, "probs", None) is not None:
+                top5 = r.probs.top5
+                top5conf = r.probs.top5conf.tolist()
+                for idx, conf in zip(top5, top5conf):
+                    predictions.append({
+                        "disease": r.names.get(int(idx), f"Class_{idx}"),
+                        "confidence": round(float(conf), 4),
+                        "boundingBox": None,
+                    })
+
+        if not predictions:
+            raise RuntimeError("YOLO inference produced no predictions.")
+
+        predictions.sort(key=lambda p: p["confidence"], reverse=True)
+        top_prediction = predictions[0]
+        escalate = top_prediction["confidence"] < 0.72
+
+        return {
+            "success": True,
+            "filename": file.filename,
+            "model_version": "yolo-standalone",
+            "detected_count": len(predictions),
+            "top_prediction": top_prediction,
+            "all_predictions": predictions,
+            "escalate_to_expert": escalate,
+            "quality_report": quality_report,
+            "warning": (
+                "Confidence score is below 72%. Please verify with an Agricultural Expert."
+                if escalate
+                else None
+            ),
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.exception("Inference failure on '%s': %s", file.filename, e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Inference failure: {str(e)}",
+        )
+
+
+@app.post("/crop/recommend", response_model=CropPredictionResponse, summary="Legacy alias for crop recommendation")
+@app.post("/api/v1/crop/predict", response_model=CropPredictionResponse, summary="Evaluate crop suitability and expected yield")
+async def predict_crop_suitability(input_data: CropPredictionInput):
+    try:
+        return evaluate_crop_suitability(input_data)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Crop prediction evaluation failed: {str(e)}",
+        )
+
+
+@app.post("/api/v1/ai/copilot", response_model=CopilotChatResponse, summary="Grounded Agricultural Copilot Chat (alias)")
+@app.post("/api/v1/copilot/chat", response_model=CopilotChatResponse, summary="Grounded Agricultural Copilot Chat")
+async def copilot_chat(chat_input: CopilotChatInput):
+    try:
+        return execute_grounded_copilot_chat(chat_input)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Agricultural copilot search failed: {str(e)}",
+        )

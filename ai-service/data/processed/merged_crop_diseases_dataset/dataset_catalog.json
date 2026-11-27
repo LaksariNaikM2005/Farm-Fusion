@@ -1,0 +1,550 @@
+{
+  "dataset_name": "Farm Fusion Unified Crop Diseases Dataset",
+  "version": "2.0.0",
+  "total_classes": 54,
+  "total_train_images": 66838,
+  "total_valid_images": 17004,
+  "grand_total_images": 83842,
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "Apple___Apple_scab",
+      "crop": "Apple",
+      "condition": "Apple scab",
+      "pathology_category": "FUNGAL",
+      "train_images": 2016,
+      "valid_images": 504,
+      "total_images": 2520
+    },
+    {
+      "class_id": 1,
+      "class_name": "Apple___Black_rot",
+      "crop": "Apple",
+      "condition": "Black rot",
+      "pathology_category": "FUNGAL",
+      "train_images": 1987,
+      "valid_images": 497,
+      "total_images": 2484
+    },
+    {
+      "class_id": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "crop": "Apple",
+      "condition": "Cedar apple rust",
+      "pathology_category": "FUNGAL",
+      "train_images": 1760,
+      "valid_images": 440,
+      "total_images": 2200
+    },
+    {
+      "class_id": 3,
+      "class_name": "Apple___healthy",
+      "crop": "Apple",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 2008,
+      "valid_images": 502,
+      "total_images": 2510
+    },
+    {
+      "class_id": 4,
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "crop": "Cherry (including sour)",
+      "condition": "Powdery mildew",
+      "pathology_category": "FUNGAL",
+      "train_images": 1683,
+      "valid_images": 421,
+      "total_images": 2104
+    },
+    {
+      "class_id": 5,
+      "class_name": "Cherry_(including_sour)___healthy",
+      "crop": "Cherry (including sour)",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1826,
+      "valid_images": 456,
+      "total_images": 2282
+    },
+    {
+      "class_id": 6,
+      "class_name": "Corn_(maize)___Aphid",
+      "crop": "Corn (maize)",
+      "condition": "Aphid",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 7,
+      "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "crop": "Corn (maize)",
+      "condition": "Cercospora leaf spot Gray leaf spot",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1590,
+      "valid_images": 395,
+      "total_images": 1985
+    },
+    {
+      "class_id": 8,
+      "class_name": "Corn_(maize)___Common_rust_",
+      "crop": "Corn (maize)",
+      "condition": "Common rust ",
+      "pathology_category": "FUNGAL",
+      "train_images": 1907,
+      "valid_images": 477,
+      "total_images": 2384
+    },
+    {
+      "class_id": 9,
+      "class_name": "Corn_(maize)___Curvularia_leaf_spot",
+      "crop": "Corn (maize)",
+      "condition": "Curvularia leaf spot",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 10,
+      "class_name": "Corn_(maize)___Downy_mildew",
+      "crop": "Corn (maize)",
+      "condition": "Downy mildew",
+      "pathology_category": "FUNGAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 11,
+      "class_name": "Corn_(maize)___Fall_armyworm",
+      "crop": "Corn (maize)",
+      "condition": "Fall armyworm",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 12,
+      "class_name": "Corn_(maize)___Fall_armyworm_symptoms",
+      "crop": "Corn (maize)",
+      "condition": "Fall armyworm symptoms",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 13,
+      "class_name": "Corn_(maize)___Maydis_leaf_blight",
+      "crop": "Corn (maize)",
+      "condition": "Maydis leaf blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 14,
+      "class_name": "Corn_(maize)___Northern_Leaf_Blight",
+      "crop": "Corn (maize)",
+      "condition": "Northern Leaf Blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1908,
+      "valid_images": 477,
+      "total_images": 2385
+    },
+    {
+      "class_id": 15,
+      "class_name": "Corn_(maize)___Turcicum_leaf_blight",
+      "crop": "Corn (maize)",
+      "condition": "Turcicum leaf blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 16,
+      "class_name": "Corn_(maize)___healthy",
+      "crop": "Corn (maize)",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1899,
+      "valid_images": 475,
+      "total_images": 2374
+    },
+    {
+      "class_id": 17,
+      "class_name": "Grape___Black_rot",
+      "crop": "Grape",
+      "condition": "Black rot",
+      "pathology_category": "FUNGAL",
+      "train_images": 1888,
+      "valid_images": 472,
+      "total_images": 2360
+    },
+    {
+      "class_id": 18,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "crop": "Grape",
+      "condition": "Esca (Black Measles)",
+      "pathology_category": "GENERAL_PATHOLOGY",
+      "train_images": 1920,
+      "valid_images": 480,
+      "total_images": 2400
+    },
+    {
+      "class_id": 19,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "crop": "Grape",
+      "condition": "Leaf blight (Isariopsis Leaf Spot)",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1722,
+      "valid_images": 430,
+      "total_images": 2152
+    },
+    {
+      "class_id": 20,
+      "class_name": "Grape___healthy",
+      "crop": "Grape",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1692,
+      "valid_images": 423,
+      "total_images": 2115
+    },
+    {
+      "class_id": 21,
+      "class_name": "Orange__Healthy",
+      "crop": "General",
+      "condition": "Orange__Healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1052,
+      "valid_images": 414,
+      "total_images": 1466
+    },
+    {
+      "class_id": 22,
+      "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+      "crop": "Orange",
+      "condition": "Haunglongbing (Citrus greening)",
+      "pathology_category": "BACTERIAL",
+      "train_images": 2010,
+      "valid_images": 503,
+      "total_images": 2513
+    },
+    {
+      "class_id": 23,
+      "class_name": "Peach___Bacterial_spot",
+      "crop": "Peach",
+      "condition": "Bacterial spot",
+      "pathology_category": "BACTERIAL",
+      "train_images": 1838,
+      "valid_images": 459,
+      "total_images": 2297
+    },
+    {
+      "class_id": 24,
+      "class_name": "Peach___healthy",
+      "crop": "Peach",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1728,
+      "valid_images": 432,
+      "total_images": 2160
+    },
+    {
+      "class_id": 25,
+      "class_name": "Pepper,_bell___Bacterial_spot",
+      "crop": "Pepper, bell",
+      "condition": "Bacterial spot",
+      "pathology_category": "BACTERIAL",
+      "train_images": 1913,
+      "valid_images": 478,
+      "total_images": 2391
+    },
+    {
+      "class_id": 26,
+      "class_name": "Pepper,_bell___healthy",
+      "crop": "Pepper, bell",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1988,
+      "valid_images": 497,
+      "total_images": 2485
+    },
+    {
+      "class_id": 27,
+      "class_name": "Potato___Early_blight",
+      "crop": "Potato",
+      "condition": "Early blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1939,
+      "valid_images": 485,
+      "total_images": 2424
+    },
+    {
+      "class_id": 28,
+      "class_name": "Potato___Late_blight",
+      "crop": "Potato",
+      "condition": "Late blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1939,
+      "valid_images": 485,
+      "total_images": 2424
+    },
+    {
+      "class_id": 29,
+      "class_name": "Potato___healthy",
+      "crop": "Potato",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1824,
+      "valid_images": 456,
+      "total_images": 2280
+    },
+    {
+      "class_id": 30,
+      "class_name": "Rice___Bacterial_leaf_blight",
+      "crop": "Rice",
+      "condition": "Bacterial leaf blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 31,
+      "class_name": "Rice___Brown_spot",
+      "crop": "Rice",
+      "condition": "Brown spot",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 32,
+      "class_name": "Rice___False_smut",
+      "crop": "Rice",
+      "condition": "False smut",
+      "pathology_category": "FUNGAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 33,
+      "class_name": "Rice___Leaf_folder",
+      "crop": "Rice",
+      "condition": "Leaf folder",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 34,
+      "class_name": "Rice___Leaf_sheath_blight",
+      "crop": "Rice",
+      "condition": "Leaf sheath blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 35,
+      "class_name": "Rice___Rice_skipper",
+      "crop": "Rice",
+      "condition": "Rice skipper",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 36,
+      "class_name": "Rice___White_stem_borer",
+      "crop": "Rice",
+      "condition": "White stem borer",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 41,
+      "valid_images": 11,
+      "total_images": 52
+    },
+    {
+      "class_id": 37,
+      "class_name": "Rice___Yellow_stem_borer",
+      "crop": "Rice",
+      "condition": "Yellow stem borer",
+      "pathology_category": "INSECT_PEST",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 38,
+      "class_name": "Rice___healthy",
+      "crop": "Rice",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 40,
+      "valid_images": 10,
+      "total_images": 50
+    },
+    {
+      "class_id": 39,
+      "class_name": "Soybean___Bacterial_blight",
+      "crop": "Soybean",
+      "condition": "Bacterial blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 99,
+      "valid_images": 99,
+      "total_images": 198
+    },
+    {
+      "class_id": 40,
+      "class_name": "Soybean___Rust",
+      "crop": "Soybean",
+      "condition": "Rust",
+      "pathology_category": "FUNGAL",
+      "train_images": 96,
+      "valid_images": 96,
+      "total_images": 192
+    },
+    {
+      "class_id": 41,
+      "class_name": "Soybean___healthy",
+      "crop": "Soybean",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 2022,
+      "valid_images": 505,
+      "total_images": 2527
+    },
+    {
+      "class_id": 42,
+      "class_name": "Strawberry___Leaf_scorch",
+      "crop": "Strawberry",
+      "condition": "Leaf scorch",
+      "pathology_category": "GENERAL_PATHOLOGY",
+      "train_images": 1774,
+      "valid_images": 444,
+      "total_images": 2218
+    },
+    {
+      "class_id": 43,
+      "class_name": "Strawberry___healthy",
+      "crop": "Strawberry",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1824,
+      "valid_images": 456,
+      "total_images": 2280
+    },
+    {
+      "class_id": 44,
+      "class_name": "Tomato___Bacterial_spot",
+      "crop": "Tomato",
+      "condition": "Bacterial spot",
+      "pathology_category": "BACTERIAL",
+      "train_images": 1702,
+      "valid_images": 425,
+      "total_images": 2127
+    },
+    {
+      "class_id": 45,
+      "class_name": "Tomato___Early_blight",
+      "crop": "Tomato",
+      "condition": "Early blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1920,
+      "valid_images": 480,
+      "total_images": 2400
+    },
+    {
+      "class_id": 46,
+      "class_name": "Tomato___Late_blight",
+      "crop": "Tomato",
+      "condition": "Late blight",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1851,
+      "valid_images": 463,
+      "total_images": 2314
+    },
+    {
+      "class_id": 47,
+      "class_name": "Tomato___Leaf_Mold",
+      "crop": "Tomato",
+      "condition": "Leaf Mold",
+      "pathology_category": "FUNGAL",
+      "train_images": 1882,
+      "valid_images": 470,
+      "total_images": 2352
+    },
+    {
+      "class_id": 48,
+      "class_name": "Tomato___Septoria_leaf_spot",
+      "crop": "Tomato",
+      "condition": "Septoria leaf spot",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1745,
+      "valid_images": 436,
+      "total_images": 2181
+    },
+    {
+      "class_id": 49,
+      "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "crop": "Tomato",
+      "condition": "Spider mites Two-spotted spider mite",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1741,
+      "valid_images": 435,
+      "total_images": 2176
+    },
+    {
+      "class_id": 50,
+      "class_name": "Tomato___Target_Spot",
+      "crop": "Tomato",
+      "condition": "Target Spot",
+      "pathology_category": "FUNGAL_OR_BACTERIAL",
+      "train_images": 1827,
+      "valid_images": 457,
+      "total_images": 2284
+    },
+    {
+      "class_id": 51,
+      "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "crop": "Tomato",
+      "condition": "Tomato Yellow Leaf Curl Virus",
+      "pathology_category": "VIRAL",
+      "train_images": 1961,
+      "valid_images": 490,
+      "total_images": 2451
+    },
+    {
+      "class_id": 52,
+      "class_name": "Tomato___Tomato_mosaic_virus",
+      "crop": "Tomato",
+      "condition": "Tomato mosaic virus",
+      "pathology_category": "VIRAL",
+      "train_images": 1790,
+      "valid_images": 448,
+      "total_images": 2238
+    },
+    {
+      "class_id": 53,
+      "class_name": "Tomato___healthy",
+      "crop": "Tomato",
+      "condition": "healthy",
+      "pathology_category": "HEALTHY",
+      "train_images": 1926,
+      "valid_images": 481,
+      "total_images": 2407
+    }
+  ]
+}

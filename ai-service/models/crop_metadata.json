@@ -1,0 +1,257 @@
+{
+  "model_name": "Farm Fusion Precision Agronomy Engine",
+  "version": "2.0.0",
+  "feature_names": [
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "ph",
+    "rainfall_mm",
+    "temperature_c",
+    "humidity_pct",
+    "np_ratio",
+    "nk_ratio",
+    "aridity_index",
+    "nutrient_density"
+  ],
+  "mean_": {
+    "nitrogen": 123.72619047619041,
+    "phosphorus": 62.4716666666666,
+    "potassium": 71.97142857142849,
+    "ph": 6.572142857142854,
+    "rainfall_mm": 936.0054761904763,
+    "temperature_c": 24.669047619047593,
+    "humidity_pct": 69.52464285714291,
+    "np_ratio": 2.0771107142857175,
+    "nk_ratio": 2.1589738095238094,
+    "aridity_index": 26.896748809523828,
+    "nutrient_density": 86.05642738095243
+  },
+  "std_": {
+    "nitrogen": 48.38920437218657,
+    "phosphorus": 16.61241237271908,
+    "potassium": 36.57912614303073,
+    "ph": 0.5971365629652339,
+    "rainfall_mm": 430.30485175768325,
+    "temperature_c": 5.281156443307169,
+    "humidity_pct": 13.895892673944422,
+    "np_ratio": 0.8977095913275044,
+    "nk_ratio": 1.4993946339645472,
+    "aridity_index": 10.874790443520034,
+    "nutrient_density": 28.230846349878366
+  },
+  "crop_to_idx": {
+    "Rice (Paddy)": 0,
+    "Wheat": 1,
+    "Maize": 2,
+    "Cotton": 3,
+    "Sugarcane": 4,
+    "Groundnut": 5,
+    "Tomato": 6,
+    "Potato": 7
+  },
+  "idx_to_crop": {
+    "0": "Rice (Paddy)",
+    "1": "Wheat",
+    "2": "Maize",
+    "3": "Cotton",
+    "4": "Sugarcane",
+    "5": "Groundnut",
+    "6": "Tomato",
+    "7": "Potato"
+  },
+  "test_evaluation_metrics": {
+    "classification": {
+      "total_test_samples": 184,
+      "accuracy": 0.8641,
+      "macro_precision": 0.8686,
+      "macro_recall": 0.8641,
+      "macro_f1": 0.8652,
+      "per_class_metrics": {
+        "Rice (Paddy)": {
+          "precision": 0.913,
+          "recall": 0.913,
+          "f1_score": 0.913,
+          "support": 23
+        },
+        "Wheat": {
+          "precision": 0.8182,
+          "recall": 0.7826,
+          "f1_score": 0.8,
+          "support": 23
+        },
+        "Maize": {
+          "precision": 0.6538,
+          "recall": 0.7391,
+          "f1_score": 0.6939,
+          "support": 23
+        },
+        "Cotton": {
+          "precision": 0.9,
+          "recall": 0.7826,
+          "f1_score": 0.8372,
+          "support": 23
+        },
+        "Sugarcane": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 23
+        },
+        "Groundnut": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 23
+        },
+        "Tomato": {
+          "precision": 0.8,
+          "recall": 0.8696,
+          "f1_score": 0.8333,
+          "support": 23
+        },
+        "Potato": {
+          "precision": 0.8636,
+          "recall": 0.8261,
+          "f1_score": 0.8444,
+          "support": 23
+        }
+      },
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          18,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          17,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          19
+        ]
+      ]
+    },
+    "regression": {
+      "test_samples": 184,
+      "mae": 3.2152,
+      "mse": 18.4363,
+      "rmse": 4.2938,
+      "r2_score": 0.8145
+    },
+    "feature_importance": [
+      {
+        "feature": "rainfall_mm",
+        "importance": 0.1334
+      },
+      {
+        "feature": "potassium",
+        "importance": 0.1325
+      },
+      {
+        "feature": "temperature_c",
+        "importance": 0.1288
+      },
+      {
+        "feature": "nutrient_density",
+        "importance": 0.1287
+      },
+      {
+        "feature": "nitrogen",
+        "importance": 0.1069
+      },
+      {
+        "feature": "aridity_index",
+        "importance": 0.1053
+      },
+      {
+        "feature": "phosphorus",
+        "importance": 0.0836
+      },
+      {
+        "feature": "ph",
+        "importance": 0.0554
+      },
+      {
+        "feature": "nk_ratio",
+        "importance": 0.055
+      },
+      {
+        "feature": "np_ratio",
+        "importance": 0.0549
+      },
+      {
+        "feature": "humidity_pct",
+        "importance": 0.0156
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+﻿institution_id,institution_name,alias,abbreviation
+FF-KA-EXT-0001,"ICAR-Agricultural Technology Application Research Institute, Zone XI, Bengaluru",ATARI,ATARI
+FF-KA-EXT-0003,ICAR-KVK Ballari,ICAR-Krishi Vigyan Kendra Hagari,
+FF-KA-EXT-0004,ICAR-KVK Belagavi-I,ICAR- Krishi Vigyan Kendra At/PostTukkanatti,
+FF-KA-EXT-0004,ICAR-KVK Belagavi-I,"ICAR-Krishi Vigyan Kendra, Belagavi",
+FF-KA-EXT-0006,ICAR-KVK Bengaluru Rural,ICAR-Krishi Vigyan Kendra Hadonahalli,
+FF-KA-EXT-0007,ICAR-KVK Bidar,Krishi Vigyan Kendra Post Box No. 58,
+FF-KA-EXT-0008,ICAR-KVK Chamarajanagar,"ICAR-Krishi Vigyan Kendra, Chamarajanagar",
+FF-KA-EXT-0009,ICAR-KVK Chikkaballapura,ICAR - Krishi Vigyan Kendra P.B.No.29,
+FF-KA-EXT-0010,ICAR-KVK Chikkamagaluru,"ICAR-Krishi Vigyan Kendra, Chikkamagaluru",
+FF-KA-EXT-0011,ICAR-KVK Chitradurga,ICAR- Krishi Vigyan Kendra Babbur Farm,
+FF-KA-EXT-0013,ICAR-KVK Davanagere,ICAR-Krishi Vigyan Kendra Kadalivana,
+FF-KA-EXT-0014,ICAR-KVK Dharwad,"ICAR-Krishi Vigyan Kendra, Dharwad",
+FF-KA-EXT-0015,ICAR-KVK Gadag,"ICAR-Krishi Vigyan Kendra, Gadag",
+FF-KA-EXT-0016,ICAR-KVK Hassan,Krishi Vigyan Kendra Kandali,
+FF-KA-EXT-0017,ICAR-KVK Haveri,ICAR-Krishi Vigyan Kendra Hanumanamatti,
+FF-KA-EXT-0018,ICAR-KVK Kalaburagi-I,"ICAR-Krishi Vigyan Kendra, Kalaburagi",
+FF-KA-EXT-0020,ICAR-KVK Kodagu,ICAR-Krishi Vigyan Kendra Gonikoppal,
+FF-KA-EXT-0021,ICAR-KVK Kolar,"ICAR-Krishi Vigyan Kendra, Kolar",
+FF-KA-EXT-0023,ICAR-KVK Mandya,Krishi Vigyan Kendra V.C.Farm,
+FF-KA-EXT-0024,ICAR-KVK Mysuru,Krishi Vigyan Kendra Suttur,
+FF-KA-EXT-0025,ICAR-KVK Raichur,ICAR-Krishi Vigyan Kendra Dist. Raichur – 584 102,
+FF-KA-EXT-0026,ICAR-KVK Ramanagara,ICAR-Krishi Vigyan Kendra Chandurayanahalli,
+FF-KA-EXT-0027,ICAR-KVK Shivamogga,ICAR-Krishi Vigyan Kendra Navule,
+FF-KA-EXT-0028,ICAR-KVK Tumakuru-I,ICAR-Krishi Vigyan Kendra Konehalli,
+FF-KA-EXT-0028,ICAR-KVK Tumakuru-I,ICAR-Krishi Vigyan Kendra Hirehalli,
+FF-KA-EXT-0030,ICAR-KVK Udupi,ICAR-Krishi Vigyan Kendra Dist. Udupi,
+FF-KA-EXT-0032,ICAR-KVK Vijayapura-I,"ICAR-Krishi Vigyan Kendra, Vijayapura",
+FF-KA-EXT-0034,ICAR-KVK Yadgir,Krishi Vigyan Kendra Kawadimatti 585 290 Tq: Shorapur,
+FF-KA-RES-0010,"ICAR-National Bureau of Agricultural Insect Resources, Bengaluru",NBAIR,NBAIR
+FF-KA-UNI-0018,"University of Agricultural Sciences, Bangalore",University of Agricultural Sciences Banglore,UASB
+FF-KA-UNI-0018,"University of Agricultural Sciences, Bangalore",UASB,UASB
+FF-KA-UNI-0019,"University of Agricultural Sciences, Dharwad",UAS Dharwad,UASD
+FF-KA-UNI-0019,"University of Agricultural Sciences, Dharwad",University of Agricultural Sciences Dharwad,UASD
+FF-KA-UNI-0019,"University of Agricultural Sciences, Dharwad",UASD,UASD
+FF-KA-UNI-0020,"University of Agricultural Sciences, Mandya",UASM,UASM
+FF-KA-UNI-0021,"University of Agricultural Sciences, Raichur",UAS Raichur,UASR
+FF-KA-UNI-0021,"University of Agricultural Sciences, Raichur",UASR,UASR
+FF-KA-ALL-0002,"CSIR - Central Food Technological Research Institute, Mysuru",CSIR-CFTRI,CSIR-CFTRI
+FF-KA-ALL-0005,"ICFRE - Institute of Wood Science and Technology, Bengaluru",IWST,IWST
+FF-KA-FSH-0001,Central Institute of Coastal Engineering for Fishery,CICEF,CICEF
+FF-KA-HOR-0012,"ICAR - Indian Institute of Horticultural Research, Bengaluru",IIHR,IIHR
+FF-KA-HOR-0013,"ICAR-Directorate of Cashew Research, Puttur",DCR,DCR
+FF-KA-HOR-0016,"University of Agriculture & Horticulture Sciences, Shimoga",UAHS Shimoga,
+FF-KA-HOR-0016,"University of Agriculture & Horticulture Sciences, Shimoga",Keladi Shivappa Nayaka University of Agriculture and Horticultural Sciences,
+FF-KA-HOR-0017,"University of Horticulture Science, Bagalkot","University of Horticultural Sciences, Bagalkot",
+FF-KA-VET-0004,"ICAR - National Institute of Animal Nutrition & Physiology, Bengaluru",NIANP,NIANP
+FF-KA-VET-0005,"ICAR - National Institute of Veterinary Epidemiology & Disease Informatics, Bengaluru",NIVEDI,NIVEDI
+FF-KA-VET-0007,"Karnataka Veterinary, Animal and Fisheries Sciences University, Bidar","Karnataka Veterinary University, Bidar",KVAFSU
+FF-KA-VET-0007,"Karnataka Veterinary, Animal and Fisheries Sciences University, Bidar","Karnataka Veterinary, Animal & Fisheries Science University",KVAFSU
+FF-KA-VET-0007,"Karnataka Veterinary, Animal and Fisheries Sciences University, Bidar",KVAFSU,KVAFSU
+FF-KA-VET-0014,"Veterinary College Nandinagar, Bidar","Veterinary College, Nandinagar, Bidar",
+FF-AN-EXT-0001,"ICAR - Central Island Agricultural Research Institute, Port Blair",CIARI,CIARI
+FF-AP-EXT-0008,"ICAR-Krishi Vigyan Kendra, East Godavari",Krishi Vigyan Kendra Kalavacharla,
+FF-AP-EXT-0010,"ICAR-Krishi Vigyan Kendra, Guntur",Krishi Vigyan Kendra (SVVU) Lam,
+FF-AP-EXT-0011,"ICAR-Krishi Vigyan Kendra, Kalikiri",Krishi Vigyan Kendra CLRC Building,
+FF-AP-EXT-0013,"ICAR-Krishi Vigyan Kendra, Kandukur",Krishi Vigyan Kendra Kandukur,
+FF-AP-EXT-0035,Krishi Vigyan Kendra Vonipenta,Krishi Vigyan Kendra Voniepenta,
+FF-AP-RES-0001,"ICAR - National Institute for Research on Commercial Agriculture, Rajahmundry",NIRCA,NIRCA
+FF-AP-UNI-0001,"Acharya NG Ranga Agricultural University, Guntur",Acharaya N.G.Ranga Agricultural University,
+FF-AP-UNI-0001,"Acharya NG Ranga Agricultural University, Guntur","Acharya N. G. Ranga Agricultural University, Andhra Pradesh",
+FF-AP-ALL-0002,"Dr. YSRHU (APHU), Venkataramannagudem",Dr. Y.S.R. Horticultural University,
+FF-AP-ALL-0002,"Dr. YSRHU (APHU), Venkataramannagudem","Dr. Y.S.R Horticultural University, Andhra Pradesh",
+FF-AP-ALL-0003,"ICFRE - Forest Research Centre for Coastal Ecosystem, Visakhapatnam",FRC-CE,FRC-CE
+FF-AS-EXT-0001,"ICAR- Agricultural Technology Application Research Institute, Zone VI, Guwahati",ATARI,ATARI
+FF-AS-ALL-0003,"ICFRE - Rain Forest Research Institute, Jorhat",RFRI,RFRI
+FF-AS-VET-0004,"ICAR-National Research Centre on Pig, Guwahati",NRCP,NRCP
+FF-BR-EXT-0001,"ICAR - Research Complex for Eastern Region, Patna",ICAR-RCER,ICAR-RCER
+FF-BR-EXT-0002,"ICAR-Agricultural Technology Application Research Institute, Zone IV, Patna",ATARI,ATARI
+FF-BR-EXT-0043,Krishi Vigyan Kendra Vill+Post-Birauli,"ICAR-Krishi Vigyan Kendra, Samastipur",
+FF-BR-RES-0001,"ICAR-Mahatma Gandhi Integrated Farming Research Institute ,Motihari",MGIFRI,MGIFRI
+FF-BR-UNI-0005,"Dr. Rajendra Prasad Central Agricultural University, Pusa","Dr. RP Central Agricultural University, Pusa",RPCAU
+FF-BR-UNI-0005,"Dr. Rajendra Prasad Central Agricultural University, Pusa",RPCAU,RPCAU
+FF-BR-HOR-0001,"ICAR-National Research Centre for Litchi, Muzaffarpur",NRCL,NRCL
+FF-CG-EXT-0001,"ICAR - National Institute of Biotic Stresses Management, Raipur",NIBSM,NIBSM
+FF-CG-EXT-0013,Krishi Vigyan Kendra Durg PO- Pahanda,Krishi Vigyan Kendra Anjora,
+FF-CG-ALL-0001,"Indira Gandhi Krishi Viswa Vidhyalaya, Raipur","Indira Gandhi Krishi Vishwavidyalaya, Raipur",
+FF-CG-HOR-0002,"Mahatma Gandhi Udyanikee Evam Vanikee Vishwavidyalaya, Durg, Chhattisgarh","Mahatma Gandhi University of Horticulture & Forestry, Durg",
+FF-CG-VET-0002,"Chhattisgarh Kamdhenu Visvavidyalaya, Durg","Chhattisgarh Kamdhenu Vishwavidyalaya, Durg",
+FF-DL-ENG-0001,"ICAR - Indian Agricultural Statistics Research Institute, New Delhi",IASRI,IASRI
+FF-DL-EXT-0001,"ICAR - National Research Institute for Integrated Pest Management, New Delhi",NRIIPM,NRIIPM
+FF-DL-EXT-0002,"ICAR-Directorate of Knowledge Management in Agriculture (DKMA), New Delhi",DKMA,DKMA
+FF-DL-RES-0001,"ICAR - National Institute of Agricultural Economics & Policy Research, New Delhi",NIAEPR,NIAEPR
+FF-DL-RES-0002,"ICAR - National Institute of Plant Biotechnology, New Delhi",NIPB,NIPB
+FF-DL-RES-0003,"ICAR-National Bureau of Plant Genetics Resources, New Delhi",NBPGR,NBPGR
+FF-DL-RES-0004,Indian Agricultural Research Institute,IARI,IARI
+FF-DL-RES-0005,"Indian Agricultural Research Institute, New Delhi",IARI,IARI
+FF-DL-UNI-0001,"ICAR-Indian Agricultural Research Institute, New Delhi",IARI,IARI
+FF-DL-ALL-0001,Agricultural Scientists Recruitment Board,ASRB,ASRB
+FF-GA-EXT-0001,"ICAR - Central Coastal Agricultural Research Institute, Goa",CCARI,CCARI
+FF-GJ-EXT-0003,"ICAR-Krishi Vigyan Kendra, Krushi Vigyan Kendra",Krishi Vigyan Kendra Village- Tharad,
+FF-GJ-EXT-0008,"ICAR-Krishi Vigyan Kendra, Rajkot",Krishi Vigyan Kendra TDS Farm,
+FF-GJ-RES-0001,"ICAR - Indian Institute of Groundnut Research, Junagadh",IIGR,IIGR
+FF-GJ-UNI-0008,"Junagarh Agricultural University, Junagarh","Junagadh Agricultural University, Junagadh",
+FF-GJ-UNI-0008,"Junagarh Agricultural University, Junagarh",Junagarh Agricultural University,
+FF-GJ-HOR-0002,"ICAR-Directorate of Medicinal and Aromatic Plants Research, Anand",DMAPR,DMAPR
+FF-HR-RES-0001,"ICAR - Indian Institute of Wheat & Barley Research, Karnal",IIWBR,IIWBR
+FF-HR-UNI-0002,"Chaudhary Charan Singh Haryana Agricultural University, Hisar",Choudhary Charan Singh Haryana Agricultural Univeersity,
+FF-HR-UNI-0003,"ICAR-National Dairy Research Institute, Karnal",NDRI,NDRI
+FF-HR-ALL-0001,"ICAR - Central Soil Salinity Research Institute, Karnal",CSSRI,CSSRI
+FF-HR-ALL-0002,"National Institute of Food Technology Entrepreneurship and Management, Kundli",NIFTEM,NIFTEM
+FF-HR-HOR-0004,National Horticulture Board,NHB,NHB
+FF-HR-VET-0004,"ICAR - Central Institute for Research on Buffaloes, Hisar",CIRB,CIRB
+FF-HR-VET-0005,"ICAR-National Bureau of Animal Genetic Resources, Karnal",NBAGR,NBAGR
+FF-HR-VET-0006,"ICAR-National Research Centre on Equines, Hisar",NRCE,NRCE
+FF-HR-VET-0012,National Dairy Research Institute,NDRI,NDRI
+FF-HR-VET-0013,"National Dairy Research Institute, Karnal",NDRI,NDRI
+FF-HP-ALL-0003,"ICFRE - Himalayan Forest Research Institute, Shimla",HFRI,HFRI
+FF-HP-HOR-0004,"ICAR - Central Potato Research Institute, Shimla",CPRI,CPRI
+FF-HP-HOR-0005,"ICAR-Directorate of Mushroom Research, Solan",DMR,DMR
+FF-JK-HOR-0001,"ICAR - Central Institute of Temperate Horticulture, Srinagar",CITH,CITH
+FF-JH-ENG-0001,"ICAR - National Institute of Secondary Agriculture, Ranchi",NISA,NISA
+FF-JH-RES-0001,"ICAR - Indian Agricultural Research Institute, Hazaribagh",IARI,IARI
+FF-JH-RES-0002,"ICAR - Indian Institute of Agricultural Biotechnology, Ranchi",IIAB,IIAB
+FF-JH-ALL-0001,"ICFRE - Institute of Forest Productivity, Ranchi",IFP,IFP
+FF-KL-EXT-0007,ICAR-KVK Kasaragod,"ICAR-Krishi Vigyan Kendra, Kasaragod",
+FF-KL-EXT-0008,ICAR-KVK Kollam,"ICAR-Krishi Vigyan Kendra, Kollam",
+FF-KL-EXT-0009,ICAR-KVK Kottayam,"ICAR-Krishi Vigyan Kendra, KrishiVigyan Kendra",
+FF-KL-EXT-0011,ICAR-KVK Malappuram,ICAR - Krishi Vigyan Kendra KCAET campus,
+FF-KL-EXT-0012,ICAR-KVK Palakkad,"ICAR-Krishi Vigyan Kendra, Palakkad",
+FF-KL-EXT-0013,ICAR-KVK Pathanamthitta,ICAR- Krishi Vigyan Kendra Kolabhagom P.O Thadiyoor,
+FF-KL-EXT-0015,ICAR-KVK Thrissur,ICAR Krishi Vigyan Kendra Vellanikkara,
+FF-KL-EXT-0016,ICAR-KVK Wayanad,"ICAR-Krishi Vigyan Kendra, Wayanad",
+FF-KL-FSH-0001,Central Institute of Fisheries Nautical and Engineering Training,CIFNET,CIFNET
+FF-KL-FSH-0002,"ICAR - Central Institute of Fisheries Technology, Kochi",CIFT,CIFT
+FF-KL-FSH-0003,"ICAR - Central Marine Fisheries Research Institute, Kochi",CMFRI,CMFRI
+FF-KL-FSH-0004,Kerala University of Fisheries and Ocean Studies,Kerala University of Fisheries & Ocean Studies,
+FF-KL-HOR-0001,"ICAR - Central Plantation Crops Research Institute, Kasaragod",CPCRI,CPCRI
+FF-KL-HOR-0002,"ICAR - Central Tuber Crops Research Institute, Thiruvananthapuram",CTCRI,CTCRI
+FF-KL-HOR-0003,"ICAR - Indian Institute of Spices Research, Calicut",IISR,IISR
+FF-MP-ENG-0001,"ICAR - Central Institute of Agricultural Engineering, Bhopal",CIAE,CIAE
+FF-MP-EXT-0001,"ICAR-Agricultural Technology Application Research Institute, Zone IX, Jabalpur",ATARI,ATARI
+FF-MP-RES-0001,"ICAR - National Soybean Research Institute, Indore",NSRI,NSRI
+FF-MP-RES-0002,"ICAR-Directorate of Weed Research, Jabalpur",DWR,DWR
+FF-MP-ALL-0001,"ICAR - Indian Institute of Soil Science, Bhopal",IISS,IISS
+FF-MP-ALL-0002,"ICFRE - Forest Research Centre for Skill Development, Chhindwara",FRC-SD,FRC-SD
+FF-MP-ALL-0003,"ICFRE - Tropical Forest Research Institute, Jabalpur",TFRI,TFRI
+FF-MP-VET-0006,"ICAR - National Institute of High Security Animal Diseases, Bhopal",NIHSAD,NIHSAD
+FF-MH-ENG-0001,"ICAR - Central Institute of Research on Cotton Technology, Mumbai",CIRCT,CIRCT
+FF-MH-EXT-0001,"ICAR - National Institute for Abiotic Stress Management, Malegaon",NIASM,NIASM
+FF-MH-EXT-0002,"ICAR-Agricultural Technology Application Research Institute, Zone VIII,Pune",ATARI,ATARI
+FF-MH-EXT-0003,"ICAR-Krishi Vigyan Kendra, Amravati",Krishi Vigyan Kendra Ghatkhed,
+FF-MH-EXT-0006,"ICAR-Krishi Vigyan Kendra, Kolhapur",Krishi Vigyan Kendra Dist. Kolhapur,
+FF-MH-EXT-0015,Krishi Vigyan Kendra A/p. Kanchanpur,"ICAR-Krishi Vigyan Kendra, Sangli",
+FF-MH-EXT-0020,Krishi Vigyan Kendra Borgaon,"ICAR-Krishi Vigyan Kendra, Satara",
+FF-MH-EXT-0026,Krishi Vigyan Kendra Khamgaon,Krishi Vigyan Kendra PB No -28,
+FF-MH-EXT-0029,Krishi Vigyan Kendra Mamurabad Farm,Krishi Vigyan Kendra Pal At & Post- Pal,
+FF-MH-EXT-0035,Krishi Vigyan Kendra Post: Malegaon Khurd Tal: Baramati,"ICAR-Krishi Vigyan Kendra, Pune",
+FF-MH-EXT-0036,Krishi Vigyan Kendra Sharadanagar,"ICAR-Krishi Vigyan Kendra, Nanded",
+FF-MH-EXT-0039,Krishi Vigyan Kendra Waghapur Road,Krishi Vigyan Kendra Sangvi (Rly.),
+FF-MH-RES-0001,"ICAR - Central Institute of Cotton Research, Nagpur",CICR,CICR
+FF-MH-UNI-0005,"ICAR-Central Institute on Fisheries Education, Mumbai",CIFE,CIFE
+FF-MH-UNI-0014,"Vasantrao Naik Marathwada Krishi Vidyapeeth, Parbhani",Marathwada Agricultural University,
+FF-MH-ALL-0003,"ICAR-National Bureau of Soil Survey and Land Use Planning, Nagpur",NBSSLUP,NBSSLUP
+FF-MH-FSH-0001,Central Institute of Fisheries Education,CIFE,CIFE
+FF-MH-HOR-0001,"ICAR - Central Citrus Research Institute, Nagpur",CCRI,CCRI
+FF-MH-HOR-0002,"ICAR-Directorate of Floricultural Research, Pune, Maharashtra",DFR,DFR
+FF-MH-HOR-0003,"ICAR-Directorate on Onion and Garlic Research, Pune",DOGR,DOGR
+FF-MH-HOR-0004,"ICAR-National Research Centre for Grapes, Pune",NRCG,NRCG
+FF-MH-HOR-0005,"ICAR-National Research Centre for Pomegranate, Solapur",NRCP,NRCP
+FF-MN-EXT-0001,"ICAR-Krishi Vigyan Kendra, Bishnupur",Krishi Vigyan Kendra VK Bishnupur,
+FF-MN-EXT-0002,"ICAR-Krishi Vigyan Kendra, Chandel",Krishi Vigyan Kendra Chandel,
+FF-MN-EXT-0003,"ICAR-Krishi Vigyan Kendra, Churachandpur",Krishi Vigyan Kendra Churachandpur,
+FF-MN-EXT-0006,"ICAR-Krishi Vigyan Kendra, Manipur",Krishi Vigyan Kendra Senapati,
+FF-MN-EXT-0010,"ICAR-Krishi Vigyan Kendra, Ukhrul",Krishi Vigyan Kendra Ukhrul,
+FF-MN-UNI-0002,"Central Agricultural University, Imphal",CAU,CAU
+FF-ML-EXT-0001,"ICAR - Research Complex for NEH Region, Barapani",ICAR-RCNEH,ICAR-RCNEH
+FF-ML-EXT-0002,"ICAR-Agricultural Technology Application Research Institute, Zone VII, Umiam (Barapani), Distt Ri-Bhoi",ATARI,ATARI
+FF-ML-EXT-0004,"ICAR-Krishi Vigyan Kendra, East Garo Hills",Krishi Vigyan Kendra East Garo Hills,
+FF-ML-EXT-0004,"ICAR-Krishi Vigyan Kendra, East Garo Hills",Krishi Vigyan Kendra South Garo Hills,
+FF-MZ-EXT-0001,"ICAR-Krishi Vigyan Kendra, Aizawl",Krishi Vigyan Kendra Aizawl,
+FF-MZ-EXT-0003,"ICAR-Krishi Vigyan Kendra, Kolasib",Krishi Vigyan Kendra Kolasib,
+FF-MZ-EXT-0005,"ICAR-Krishi Vigyan Kendra, Lunglei",Krishi Vigyan Kendra Lunglei,
+FF-MZ-EXT-0006,"ICAR-Krishi Vigyan Kendra, Mamit",Krishi Vigyan Kendra Mamit,
+FF-MZ-EXT-0007,"ICAR-Krishi Vigyan Kendra, Saiha",Krishi Vigyan Kendra Siaha,
+FF-NL-EXT-0001,"ICAR-Krishi Vigyan Kendra, Dimapur",Krishi Vigyan Kendra Dimapur,
+FF-NL-EXT-0005,"ICAR-Krishi Vigyan Kendra, Mokokchung",Krishi Vigyan Kendra Mokokchung,
+FF-NL-EXT-0008,"ICAR-Krishi Vigyan Kendra, Phek",Krishi Vigyan Kendra Phek,
+FF-NL-EXT-0009,"ICAR-Krishi Vigyan Kendra, Tuensang",Krishi Vigyan Kendra Tuensang,
+FF-NL-EXT-0010,"ICAR-Krishi Vigyan Kendra, Wokha",Krishi Vigyan Kendra Wokha,
+FF-NL-EXT-0011,"ICAR-Krishi Vigyan Kendra, Zunheboto",Krishi Vigyan Kendra Zunheboto,
+FF-NL-EXT-0012,Krishi Vigyan Kendra Kiphire,Krishi Vigyan Kendra Mon,
+FF-NL-VET-0001,"ICAR-National Research Centre on Mithun, Medziphema, Nagaland",NRCM,NRCM
+FF-OD-EXT-0001,"ICAR - Central Institute for Women in Agriculture, Bhubaneswar",CIWA,CIWA
+FF-OD-EXT-0026,Krishi Vigyan Kendra Mayurbhanj-I,Krishi Vigyan Kendra Po. Khairi,
+FF-OD-EXT-0032,Krishi Vigyan Kendra Sundargarh-I,Krishi Vigyan Kendra At. Hockey Chawk,
+FF-OD-RES-0001,"ICAR - National Rice Research Institute, Cuttack",NRRI,NRRI
+FF-OD-UNI-0002,"Orissa University of Agricultural & Technology, Bhubaneswar",OUAT Bhubaneswar,
+FF-OD-ALL-0001,"ICAR - Central Institute of Freshwater Aquaculture, Bhubaneswar",CIFA,CIFA
+FF-OD-ALL-0002,"ICAR - Indian Institute of Water Management, Bhubaneswar",IIWM,IIWM
+FF-OD-VET-0002,"ICAR - National Institute on Foot and Mouth Disease, Bhubaneswar",NIFMD,NIFMD
+FF-PB-ENG-0001,"ICAR - Central Institute on Post-Harvest Engineering & Technology, Ludhiana",CIPHET,CIPHET
+FF-PB-EXT-0001,"ICAR-Agricultural Technology Application Research Institute, Zone I, Ludhiana",ATARI,ATARI
+FF-PB-RES-0001,"ICAR - Indian Institute of Maize Research, Ludhiana",IIMR,IIMR
+FF-PB-UNI-0002,"Punjab Agricultural University, Ludhiana",Punjab Agriculture University,
+FF-PB-VET-0004,"Guru Angad Dev Veterinary and Animal Sciences University, Ludhiana",GADVASU Ludhiana,
+FF-RJ-EXT-0001,"ICAR - Central Arid Zone Research Institute, Jodhpur",CAZRI,CAZRI
+FF-RJ-EXT-0002,"ICAR-Agricultural Technology Application Research Institute, Zone II, Jodhpur",ATARI,ATARI
+FF-RJ-EXT-0029,Krishi Vigyan Kendra P.B.No.56,"ICAR-Krishi Vigyan Kendra, Bhilwara",
+FF-RJ-RES-0001,"ICAR - Indian Institute of Rapeseed Mustard Research, Bharatpur",IIRMR,IIRMR
+FF-RJ-ALL-0001,"ICFRE - Arid Forest Research Institute, Jodhpur",AFRI,AFRI
+FF-RJ-HOR-0001,"ICAR - Central Institute for Arid Horticulture, Bikaner",CIAH,CIAH
+FF-RJ-HOR-0002,"ICAR-National Research Centre on Seed Spices, Ajmer",NRCSS,NRCSS
+FF-RJ-VET-0005,"ICAR - Central Sheep & Wool Research Institute, Avikanagar",CSWRI,CSWRI
+FF-RJ-VET-0006,"ICAR-National Research Centre on Camel, Bikaner",NRCC,NRCC
+FF-RJ-VET-0014,"Rajasthan University of Veterinary & Animal Sciences, jaipur","Rajasthan University of Veterinary & Animal Sciences, Jaipur",
+FF-SK-HOR-0001,"ICAR-National Research Centre on Orchids, Pakyong, Sikkim",NRCO,NRCO
+FF-TN-EXT-0021,"ICAR-Krishi Vigyan Kendra, Mallur",Krishi Vigyan Kendra Sandhiyur – 636 203 Salem Dist,
+FF-TN-EXT-0030,"ICAR-Krishi Vigyan Kendra, Ramanathapuram",Krishi Vigyan Kendra Ramanathapuram,
+FF-TN-EXT-0035,"ICAR-Krishi Vigyan Kendra, Tamil Nadu",Krishi Vigyan Kendra Kundrakudi,
+FF-TN-EXT-0043,"ICAR-Krishi Vigyan Kendra, Tiruppur",ICAR - Krishi Vigyan Kendra TNAU Farm,
+FF-TN-RES-0001,"ICAR - Sugarcane Breeding Institute, Coimbatore",SBI,SBI
+FF-TN-UNI-0002,"Tamil Nadu Agricultural University, Coimbatore",TNAU Coimbatore,
+FF-TN-UNI-0002,"Tamil Nadu Agricultural University, Coimbatore",Tamilnadu Agricultural University,
+FF-TN-ALL-0001,"ICAR - Central Institute of Brackishwater Aquaculture, Chennai",CIBA,CIBA
+FF-TN-ALL-0002,"ICFRE - Institute of Forest Genetics and Tree Breeding, Coimbatore",IFGTB,IFGTB
+FF-TN-ALL-0003,"National Institute of Food Technology, Entrepreneurship and Management, Thanjavur",NIFTEM-T,NIFTEM-T
+FF-TN-FSH-0001,"Tamil Nadu Fisheries University, Nagapattinam",Tamil Nadu Fisheries University,
+FF-TN-HOR-0001,"ICAR-National Research Centre for Banana, Trichi",NRCB,NRCB
+FF-TN-VET-0003,"Tamil Nadu Veterinary & Animal Sciences University, Chennai",Tamilnadu Veterinary & Animal Sciences University,
+FF-TS-EXT-0001,"ICAR - National Academy of Agricultural Research Management, Hyderabad",NAARM,NAARM
+FF-TS-EXT-0002,"ICAR-Agricultural Technology Application Research Institute, Zone X, Hyderabad",ATARI,ATARI
+FF-TS-EXT-0005,"ICAR-Krishi Vigyan Kendra, Karimnagar",Krishi Vigyan Kendra Jayaprakash nagar,
+FF-TS-EXT-0009,"ICAR-Krishi Vigyan Kendra, Medak",Krishi Vigyan Kendra Tuniki,
+FF-TS-EXT-0013,"ICAR-Krishi Vigyan Kendra, Telangana",Krishi Vigyan Kendra P.O.Box No.214,
+FF-TS-EXT-0014,"ICAR-Krishi Vigyan Kendra, Telangana State",Krishi Vigyan Kendra Kampasagar,
+FF-TS-EXT-0026,National Institute of Agricultural Extension Management,MANAGE,MANAGE
+FF-TS-RES-0001,"ICAR - Indian Institute of Millets Research, Hyderabad",IIMR,IIMR
+FF-TS-RES-0002,"ICAR - Indian Institute of Oilseeds Research, Hyderabad",IIOR,IIOR
+FF-TS-RES-0003,"ICAR - Indian Institute of Rice Research, Hyderabad",IIRR,IIRR
+FF-TS-UNI-0003,"Professor Jayashankar Telangana State Agricultural University, Hyderabad",PJTSAU Hyderabad,
+FF-TS-ALL-0001,"ICAR - Central Research Institute for Dryland Agriculture, Hyderabad",CRIDA,CRIDA
+FF-TS-ALL-0003,"ICFRE - Institute of Forest Biodiversity, Hyderabad",IFB,IFB
+FF-TS-ALL-0004,National Institute of Plant Health Management,NIPHM,NIPHM
+FF-TS-FSH-0001,National Fisheries Development Board,"National Fisheries Development Board (NFDB), Hyderabad",NFDB
+FF-TS-FSH-0001,National Fisheries Development Board,NFDB,NFDB
+FF-TS-VET-0004,"ICAR - National Meat Research Institute, Hyderabad",NMRI,NMRI
+FF-TS-VET-0005,"ICAR-Directorate of Poultry Research, Hyderabad",DPR,DPR
+FF-TR-EXT-0001,"ICAR-Krishi Vigyan Kendra, Dhalai",Krishi Vigyan Kendra Dhalai,
+FF-TR-EXT-0002,"ICAR-Krishi Vigyan Kendra, Gomati",Krishi Vigyan Kendra Gomati,
+FF-TR-EXT-0004,"ICAR-Krishi Vigyan Kendra, North Tripura",Krishi Vigyan Kendra North Tripura,
+FF-TR-EXT-0005,"ICAR-Krishi Vigyan Kendra, Sepahijala",Krishi Vigyan Kendra Sepahijala,
+FF-TR-EXT-0007,"ICAR-Krishi Vigyan Kendra, Unakoti",Krishi Vigyan Kendra Unakoti,
+FF-TR-EXT-0008,"ICAR-Krishi Vigyan Kendra, West Tripura",Krishi Vigyan Kendra West Tripura,
+FF-TR-ALL-0001,"ICFRE - Forest Research Centre for Livelihood Extension, Agartala",FRC-LE,FRC-LE
+FF-UP-EXT-0001,"ICAR - Indian Grassland & Fodder Research Institute, Jhansi",IGFRI,IGFRI
+FF-UP-EXT-0002,"ICAR - Indian Institute of Farming Systems Research, Modipuram",IIFSR,IIFSR
+FF-UP-EXT-0003,"ICAR-Agricultural Technology Application Research Institute, Zone III, Kanpur",ATARI,ATARI
+FF-UP-EXT-0058,KVK Ghazipur-II,"ICAR-Krishi Vigyan Kendra, Ghazipur",
+FF-UP-EXT-0064,KVK Sultanpur-II,"ICAR-Krishi Vigyan Kendra, Sultanpur",
+FF-UP-RES-0001,"ICAR - Indian Institute of Pulses Research, Kanpur",IIPR,IIPR
+FF-UP-RES-0002,"ICAR - Indian Institute of Sugarcane Research, Lucknow",IISR,IISR
+FF-UP-RES-0003,"ICAR - National Institute of Seed Science & Technology, Mau",NISST,NISST
+FF-UP-RES-0004,"ICAR-National Bureau of Agriculturally Important Micro-organisms, Mau, Uttar Pradesh",NBAIM,NBAIM
+FF-UP-UNI-0009,"ICAR-Indian Veterinary Research Institute, Izatnagar",IVRI,IVRI
+FF-UP-UNI-0010,"Narendra Deva University of Agriculture & Technology, Faizabad",NDUAT Faizabad,
+FF-UP-UNI-0013,"Rani Lakshmi Bai Central Agricultural University, Jhansi",RLBCAU,RLBCAU
+FF-UP-UNI-0014,Sam Higginbottom University of Agriculture Technology and Sciences,"Sam Higginbottom Institute of Agriculture, Technology & Sciences",
+FF-UP-UNI-0015,"Sardar Vallabhbhai Patel University of Agriculture & Technology, Meerut",SVPUAT Meerut,
+FF-UP-UNI-0015,"Sardar Vallabhbhai Patel University of Agriculture & Technology, Meerut",Sardar Vallabh Bhai Patel University of Agriculture & Technology,
+FF-UP-ALL-0002,"ICAR - Central Agroforestry Research Institute, Jhansi",CARI,CARI
+FF-UP-ALL-0003,"ICFRE - Forest Research Centre for Eco-Rehabilitation, Prayagraj",FRC-ER,FRC-ER
+FF-UP-FSH-0001,"ICAR-National Bureau of Fish Genetic Resources, Lucknow",NBFGR,NBFGR
+FF-UP-HOR-0001,"ICAR - Central Institute of Subtropical Horticulture, Lucknow",CISTH,CISTH
+FF-UP-HOR-0002,"ICAR - Indian Institute of Vegetable Research, Varanasi",IIVR,IIVR
+FF-UP-VET-0008,"ICAR - Central Avian Research Institute, Izatnagar",CARI,CARI
+FF-UP-VET-0009,"ICAR - Central Institute for Research on Cattle, Meerut",CIRC,CIRC
+FF-UP-VET-0010,"ICAR - Central Institute for Research on Goats, Makhdoom",CIRG,CIRG
+FF-UP-VET-0011,ICAR-Indian Veterinary Research Institute,IVRI,IVRI
+FF-UP-VET-0012,Indian Veterinary Research Institute,IVRI,IVRI
+FF-UK-RES-0001,"ICAR - Vivekananda Parvatiya Krishi Anusandhan Sansthan, Almora",VPKAS,VPKAS
+FF-UK-UNI-0002,"G.B. Pant University of Agriculture & Technology, Pantnagar",GBPUAT Pantnagar,
+FF-UK-ALL-0001,Forest Research Institute,FRI,FRI
+FF-UK-ALL-0002,"ICAR - Central Institute of Coldwater Fisheries Research, Bhimtal",CICFRI,CICFRI
+FF-UK-ALL-0003,"ICAR - Indian Institute of Soil and Water Conservation, Dehradun",IISWC,IISWC
+FF-UK-ALL-0004,"ICFRE - Forest Research Institute, Dehradun",FRI,FRI
+FF-UK-ALL-0005,Indian Council of Forestry Research and Education (ICFRE),ICFRE,ICFRE
+FF-WB-ENG-0001,"ICAR - National Institute of Natural Fibre Engineering & Technology, Kolkata",NINFET,NINFET
+FF-WB-EXT-0001,"ICAR-Agricultural Technology Application Research Institute ,Zone V, Kolkata",ATARI,ATARI
+FF-WB-RES-0001,"ICAR - Central Research Institute for Jute & Allied Fibres, Barrackpore",CRIJAF,CRIJAF
+FF-WB-FSH-0001,"ICAR - Central Inland Fisheries Research Institute, Barrackpore",CIFRI,CIFRI
+FF-WB-VET-0003,West Bengal University of Animal & Fishery Sciences,West Bengal University of Animal and Fishery Sciences,
+FF-IN-HOR-0001,"ICAR - Indian Institute of Oil Palm Research, Pedavegi",IIOPR,IIOPR
+FF-IN-VET-0001,"ICAR-National Research Centre on Yak, West Kemang",NRCY,NRCY
