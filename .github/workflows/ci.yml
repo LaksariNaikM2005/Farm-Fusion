@@ -31,17 +31,12 @@ jobs:
       - name: Run Backend Unit & Integration Tests
         working-directory: ./backend
         env:
-          MONGO_URI: mongodb://localhost:27017/farm_fusion
+          MONGODB_URI: mongodb://localhost:27017/farm_fusion
           JWT_SECRET: test_jwt_secret_ci_key_2026
           PORT: 4000
           FRONTEND_URL: http://localhost:8098
-          AI_SERVICE_URL: http://localhost:2025
-        run: |
-          npm run test:socket
-          npm run test:milestone2
-          npm run test:milestone3
-          npm run test:milestone4
-          npm run test:milestone5
+          AI_SERVICE_URL: http://localhost:8000
+        run: npm test
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -81,4 +76,4 @@ jobs:
 
       - name: Run AI Microservice Tests
         working-directory: ./ai-service
-        run: python tests/test_endpoints.py
+        run: python -m pytest tests/test_endpoints.py -v

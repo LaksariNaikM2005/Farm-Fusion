@@ -2,6 +2,57 @@ import Equipment from "../models/equipment.model.js";
 import EquipmentBooking from "../models/equipmentBooking.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
+const OPERATOR_CHARGE_PER_DAY = 500;
+const OPERATOR_CHARGE_CENTS_PER_DAY = OPERATOR_CHARGE_PER_DAY * 100;
+
+const CATEGORY_IMAGE_MAP = {
+  TRACTOR: "/images/equipment/tractor.jpg",
+  HARVESTER: "/images/equipment/harvester.jpg",
+  DRONE: "/images/equipment/drone-sprayer.jpg",
+  SPRAYER: "/images/equipment/drone-sprayer.jpg",
+};
+
+const BROKEN_LEGACY_IMAGE_PATTERNS = [
+  "photo-1592878904946-b3cd8ae243d0",
+  "via.placeholder.com",
+];
+
+export function resolveEquipmentImages(item) {
+  const raw = Array.isArray(item?.images) ? item.images : [];
+  const valid = raw.filter(
+    (url) =>
+      typeof url === "string" &&
+      url.trim().length > 0 &&
+      !BROKEN_LEGACY_IMAGE_PATTERNS.some((pattern) => url.includes(pattern))
+  );
+
+  if (valid.length > 0) return valid;
+
+  const categoryKey = String(item?.category || "").toUpperCase();
+  return [CATEGORY_IMAGE_MAP[categoryKey] || "/images/equipment/tractor.jpg"];
+}
+
+function formatEquipment(item) {
+  const dailyRate = Math.round((item.dailyRateCents || 0) / 100);
+  const location = item.location || {};
+  return {
+    ...item,
+    location: {
+      ...location,
+      village: location.village || "",
+      district: location.district || "Mandya",
+      state: location.state || "Karnataka",
+    },
+    dailyRate,
+    securityDeposit: dailyRate * 2,
+    withOperator: true,
+    operatorChargePerDay: OPERATOR_CHARGE_PER_DAY,
+    rating: item.rating || 4.8,
+    totalReviews: item.totalReviews || 14,
+    images: resolveEquipmentImages(item),
+  };
+}
+
 /**
  * Create a new equipment listing
  * POST /api/v1/equipment
@@ -40,7 +91,7 @@ export const createEquipment = asyncHandler(async (req, res) => {
  * GET /api/v1/equipment
  */
 export const listEquipment = asyncHandler(async (req, res) => {
-  const { category, state, district, maxRate, page = 1, limit = 20, search } = req.query;
+  const { category, state, district, maxRate, page = 1, limit = 100, search } = req.query;
 
   const filter = { isActive: true, isAvailable: true };
 
@@ -74,22 +125,7 @@ export const listEquipment = asyncHandler(async (req, res) => {
     Equipment.countDocuments(filter),
   ]);
 
-  const formattedItems = items.map((item) => {
-    const dailyRate = Math.round((item.dailyRateCents || 0) / 100);
-    return {
-      ...item,
-      dailyRate,
-      securityDeposit: dailyRate * 2,
-      withOperator: true,
-      operatorChargePerDay: 500,
-      rating: 4.8,
-      totalReviews: 14,
-      images:
-        Array.isArray(item.images) && item.images.length > 0
-          ? item.images
-          : ["https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&auto=format&fit=crop"],
-    };
-  });
+  const formattedItems = items.map(formatEquipment);
 
   res.json({
     success: true,
@@ -124,7 +160,7 @@ export const getEquipmentById = asyncHandler(async (req, res) => {
 
   res.json({
     success: true,
-    data: equipment,
+    data: formatEquipment(equipment),
   });
 });
 
@@ -135,7 +171,7 @@ export const getEquipmentById = asyncHandler(async (req, res) => {
  */
 export const bookEquipment = asyncHandler(async (req, res) => {
   const id = req.params.id || req.body.equipmentId || req.body.id;
-  const { startDate, endDate, deliveryAddress, rentalDays } = req.body;
+  const { startDate, endDate, deliveryAddress, rentalDays, needOperator = false } = req.body;
 
   if (!startDate || (!endDate && !rentalDays)) {
     const err = new Error("startDate and endDate are required");
@@ -194,7 +230,8 @@ export const bookEquipment = asyncHandler(async (req, res) => {
   // Calculate rental duration in days (minimum 1 day)
   const diffTime = Math.abs(end.getTime() - start.getTime());
   const totalDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
-  const totalCents = totalDays * equipment.dailyRateCents;
+  const operatorChargeCents = needOperator ? totalDays * OPERATOR_CHARGE_CENTS_PER_DAY : 0;
+  const totalCents = totalDays * equipment.dailyRateCents + operatorChargeCents;
 
   // Conflict detection: any non-cancelled booking where existingStart < newEnd && existingEnd > newStart
   const conflictingBooking = await EquipmentBooking.findOne({
@@ -242,6 +279,8 @@ export const bookEquipment = asyncHandler(async (req, res) => {
         equipmentName: equipment.name,
         totalDays,
         dailyRateCents: equipment.dailyRateCents,
+        needOperator: Boolean(needOperator),
+        operatorChargeCents,
         totalCents,
       },
     },
@@ -265,7 +304,7 @@ export const getMyBookings = asyncHandler(async (req, res) => {
 
   const formattedBookings = bookings.map((b) => ({
     ...b,
-    equipment: b.equipmentId,
+    equipment: b.equipmentId ? formatEquipment(b.equipmentId) : null,
     rentalDays: b.totalDays,
     totalPrice: Math.round((b.totalCents || 0) / 100),
     deliveryAddress:

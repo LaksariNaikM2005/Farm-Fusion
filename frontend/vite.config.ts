@@ -10,5 +10,8 @@ export default defineConfig({
     port: 8098,
     host: "0.0.0.0",
     strictPort: false,
+    fs: {
+      allow: [".."],
+    },
   },
 });

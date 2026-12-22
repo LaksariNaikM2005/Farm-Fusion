@@ -213,12 +213,17 @@ export const getExpenses = asyncHandler(async (req, res) => {
     const amt = (e.amountCents || 0) / 100;
     totalExpenses += amt;
     categorySummary[e.category] = (categorySummary[e.category] || 0) + amt;
+    // Extract cropName/season metadata if encoded in notes or stored directly
+    const cropMatch = typeof e.notes === "string" ? e.notes.match(/\[Crop:\s*([^\]]+)\]/i) : null;
+    const seasonMatch = typeof e.notes === "string" ? e.notes.match(/\[Season:\s*([^\]]+)\]/i) : null;
     return {
       _id: e._id,
       id: e._id,
       title: e.title,
       amount: amt,
       category: e.category,
+      cropName: e.cropName || (cropMatch ? cropMatch[1].trim() : "General"),
+      season: e.season || (seasonMatch ? seasonMatch[1].trim() : "Kharif 2026"),
       date: e.expenseDate,
       notes: e.notes || "",
     };
@@ -238,7 +243,15 @@ export const getExpenses = asyncHandler(async (req, res) => {
  */
 export const createSimpleExpense = asyncHandler(async (req, res) => {
   const farmerId = req.user._id;
-  const { title, amount, category, notes } = req.body;
+  const { title, amount, category, cropName, season, notes } = req.body;
+
+  const numericAmount = Number(amount);
+  if (!title || !String(title).trim() || !Number.isFinite(numericAmount) || numericAmount <= 0) {
+    const err = new Error("Please provide a valid expense title and positive amount.");
+    err.statusCode = 400;
+    err.code = "VALIDATION_ERROR";
+    throw err;
+  }
 
   let farm = await Farm.findOne({ farmerId }).lean();
   let farmId = farm?._id;
@@ -246,30 +259,47 @@ export const createSimpleExpense = asyncHandler(async (req, res) => {
     const newFarm = await Farm.create({
       farmerId,
       name: "Main Farm",
-      location: { state: "Karnataka", district: "Mysuru", village: "Mysuru" },
-      totalAcreage: 5,
+      location: { type: "Point", coordinates: [76.6394, 12.2958] }, // Mysuru default [lng, lat]
+      acreage: 2.5,
     });
     farmId = newFarm._id;
   }
 
   const catMap = {
-    "Fertilizers & Nutrients": "FERTILIZER",
+    "Seeds & Seedlings": "SEEDS",
     "Seeds & Saplings": "SEEDS",
+    "Fertilizers & Nutrients": "FERTILIZER",
     "Pesticides & Crop Protection": "PESTICIDES",
+    "Labor & Wages": "LABOUR",
     "Labour & Wages": "LABOUR",
-    "Machinery & Fuel": "MACHINERY",
+    "Irrigation & Water Charges": "IRRIGATION",
     "Irrigation & Water": "IRRIGATION",
+    "Machinery & Equipment Rental": "MACHINERY",
+    "Machinery & Fuel": "MACHINERY",
+    "Fuel & Electricity": "MACHINERY",
+    "Transportation & Logistics": "TRANSPORT",
+    "Storage & Packaging": "STORAGE",
+    "Veterinary & Animal Care": "VETERINARY",
+    "Feed & Fodder": "FEED",
+    "Other Inputs": "OTHER",
   };
-  const mappedCategory = catMap[category] || (category ? category.toUpperCase() : "OTHER");
+  const validCategories = ["SEEDS", "FERTILIZER", "PESTICIDES", "LABOUR", "MACHINERY", "IRRIGATION", "TRANSPORT", "STORAGE", "VETERINARY", "FEED", "OTHER"];
+  const rawMapped = catMap[category] || (category ? String(category).trim().toUpperCase() : "OTHER");
+  const safeCategory = validCategories.includes(rawMapped) ? rawMapped : "OTHER";
+
+  const metaParts = [];
+  if (cropName && String(cropName).trim()) metaParts.push(`[Crop: ${String(cropName).trim()}]`);
+  if (season && String(season).trim()) metaParts.push(`[Season: ${String(season).trim()}]`);
+  if (notes && String(notes).trim()) metaParts.push(String(notes).trim());
 
   const expense = await FarmExpense.create({
     farmerId,
     farmId,
-    category: ["SEEDS","FERTILIZER","PESTICIDES","LABOUR","MACHINERY","IRRIGATION","TRANSPORT","STORAGE","VETERINARY","FEED","OTHER"].includes(mappedCategory) ? mappedCategory : "OTHER",
-    title: title ? title.trim() : "Expense",
-    amountCents: Math.round(Number(amount || 0) * 100),
+    category: safeCategory,
+    title: String(title).trim(),
+    amountCents: Math.round(numericAmount * 100),
     expenseDate: new Date(),
-    notes: notes || "",
+    notes: metaParts.join(" "),
   });
 
   res.status(201).json({
@@ -280,6 +310,8 @@ export const createSimpleExpense = asyncHandler(async (req, res) => {
       title: expense.title,
       amount: expense.amountCents / 100,
       category: expense.category,
+      cropName: cropName ? String(cropName).trim() : "General",
+      season: season ? String(season).trim() : "Kharif 2026",
       date: expense.expenseDate,
       notes: expense.notes,
     },

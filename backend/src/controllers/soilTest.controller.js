@@ -2,6 +2,10 @@ import SoilTest from "../models/soilTest.model.js";
 import Farm from "../models/farm.model.js";
 import Plot from "../models/plot.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import {
+  evaluateDynamicCropRecommendations,
+  calculateAdvancedProfitability,
+} from "../services/cropIntelligence.service.js";
 
 /**
  * Helper to compute ICAR-standard soil nutrient ratings and health score
@@ -230,98 +234,29 @@ export const getLatestSoilTest = asyncHandler(async (req, res) => {
 });
 
 /**
- * ML Crop Recommendation Engine
+ * Advanced Dynamic Crop Recommendation Engine (18 crops, ICAR/UAS benchmarks, NPK gap & live APMC prices)
  * POST /api/v1/crops/recommend
  */
 export const recommendCrops = asyncHandler(async (req, res) => {
-  const { soilType = "Red", soilPh = 6.8, nitrogen = 160, phosphorus = 45, potassium = 190, irrigationType = "Borewell / Tube Well" } = req.body;
-
-  // Curated ICAR package of practices agronomic suitability database
-  const topRecommendations = [
-    {
-      crop: "Tomato (Solanum lycopersicum)",
-      growthDurationDays: "100-120 days",
-      avgYieldPerAcreKg: 22000,
-      recommendationScore: 96,
-      modelVersion: "FarmFusion-ICAR-v2.1",
-      bestVarieties: ["Arka Rakshak", "Arka Samrat", "Pusa Ruby"],
-      costPerAcreEstimate: 45000,
-      avgMarketPricePerKg: 24,
-      academicSource: "ICAR - Indian Institute of Horticultural Research (IIHR), Bengaluru",
-      disclaimer: "Yield estimated based on drip fertigation schedule and balanced NPK baseline.",
-    },
-    {
-      crop: "Finger Millet / Ragi (Eleusine coracana)",
-      growthDurationDays: "110-125 days",
-      avgYieldPerAcreKg: 1600,
-      recommendationScore: 92,
-      modelVersion: "FarmFusion-ICAR-v2.1",
-      bestVarieties: ["GPU-28", "ML-365", "Indaf-9"],
-      costPerAcreEstimate: 16000,
-      avgMarketPricePerKg: 38,
-      academicSource: "University of Agricultural Sciences (UAS), Gandhi Krishi Vigyana Kendra",
-      disclaimer: "Highly drought-tolerant C4 grain requiring minimal chemical inputs; optimal for rainfed red soils.",
-    },
-    {
-      crop: "Pigeon Pea / Tur Dal (Cajanus cajan)",
-      growthDurationDays: "150-180 days",
-      avgYieldPerAcreKg: 1200,
-      recommendationScore: 88,
-      modelVersion: "FarmFusion-ICAR-v2.1",
-      bestVarieties: ["BRG-1", "BRG-2", "ICPL 87119 (Asha)"],
-      costPerAcreEstimate: 18500,
-      avgMarketPricePerKg: 78,
-      academicSource: "ICAR - Indian Institute of Pulses Research (IIPR)",
-      disclaimer: "Enriches soil through biological nitrogen fixation (up to 40 kg N/acre saved).",
-    },
-  ];
-
+  const result = evaluateDynamicCropRecommendations(req.body || {});
   res.json({
     success: true,
-    soilParametersEvaluated: { soilType, soilPh, nitrogen, phosphorus, potassium, irrigationType },
-    topRecommendations,
+    soilParametersEvaluated: result.evaluated,
+    totalEvaluated: result.totalEvaluated,
+    phStatus: result.phStatus,
+    topRecommendations: result.topRecommendations,
+    comparisonMatrix: result.comparisonMatrix,
   });
 });
 
 /**
- * Crop Profitability & Margin Calculator
+ * Advanced Crop Profitability, Break-Even & 5x5 Sensitivity Engine
  * POST /api/v1/crops/profit-estimate
  */
 export const estimateCropProfit = asyncHandler(async (req, res) => {
-  const {
-    cropName = "Tomato",
-    landArea = 1.5,
-    seedCost = 7500,
-    fertilizerCost = 9200,
-    pesticideCost = 3500,
-    laborCost = 8000,
-    machineryCost = 4500,
-    irrigationCost = 3000,
-    transportCost = 2500,
-    expectedYieldKg = 24000,
-    marketPricePerKg = 22,
-  } = req.body;
-
-  const totalCost = Number(seedCost) + Number(fertilizerCost) + Number(pesticideCost) + Number(laborCost) + Number(machineryCost) + Number(irrigationCost) + Number(transportCost);
-  const totalRevenue = Number(expectedYieldKg) * Number(marketPricePerKg);
-  const netMargin = totalRevenue - totalCost;
-  const returnOnInvestmentPercent = totalCost > 0 ? Number(((netMargin / totalCost) * 100).toFixed(1)) : 0;
-  const area = Number(landArea) || 1;
-
+  const result = calculateAdvancedProfitability(req.body || {});
   res.json({
     success: true,
-    economics: {
-      cropName,
-      landArea: area,
-      totalCost,
-      costPerAcre: Math.round(totalCost / area),
-      totalRevenue,
-      revenuePerAcre: Math.round(totalRevenue / area),
-      netMargin,
-      profitPerAcre: Math.round(netMargin / area),
-      returnOnInvestmentPercent,
-      breakEvenPricePerKg: expectedYieldKg > 0 ? Number((totalCost / expectedYieldKg).toFixed(2)) : 0,
-      isProfitable: netMargin > 0,
-    },
+    ...result,
   });
 });

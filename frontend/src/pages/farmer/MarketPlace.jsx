@@ -31,7 +31,7 @@ export default function MarketPlace() {
   const [activeImg, setActiveImg] = useState(0);
   
   const dispatch = useDispatch();
-  const categories = ['seeds', 'fertilizers', 'pesticides', 'tools', 'machinery', 'organic'];
+  const categories = ['seeds', 'fertilizers', 'pesticides', 'tools', 'irrigation', 'machinery', 'organic'];
 
   useEffect(() => {
     fetchProducts();
@@ -41,7 +41,7 @@ export default function MarketPlace() {
     setLoading(true);
     try {
       const { data } = await api.get('/products', {
-        params: { search: searchQuery, category, limit: 50 }
+        params: { search: searchQuery, category, limit: 200 }
       });
       const list = data.products || data.data?.products || (Array.isArray(data.data) ? data.data : []);
       setProducts(Array.isArray(list) ? list : []);

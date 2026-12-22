@@ -3,6 +3,11 @@ import Conversation from "../models/conversation.model.js";
 import Message from "../models/message.model.js";
 import User from "../models/user.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import {
+  buildMeetingBundle,
+  isValidGoogleMeetUrl,
+  sendWhatsAppMessage,
+} from "../services/meetingLinks.service.js";
 
 const VALID_TOPICS = [
   "CROP_DISEASE",
@@ -37,7 +42,19 @@ function combineDateAndTimeSlot(rawDate, timeSlot) {
 export const bookAppointment = asyncHandler(async (req, res) => {
   const expertId = req.body.expertId || req.body.expert;
   const rawSchedule = req.body.scheduledAt || req.body.date;
-  const { durationMinutes = 30, topic, title, description, cropName, diagnosisId, timeSlot, type } = req.body;
+  const {
+    durationMinutes = 30,
+    topic,
+    title,
+    description,
+    cropName,
+    diagnosisId,
+    timeSlot,
+    type,
+    meetingPlatform = "GOOGLE_MEET",
+    googleMeetUrl = "",
+    whatsappPhone = "",
+  } = req.body;
   const resolvedTitle = (title || topic || "").trim();
 
   if (!expertId || !rawSchedule || !resolvedTitle) {
@@ -113,6 +130,12 @@ export const bookAppointment = asyncHandler(async (req, res) => {
 
   const normalizedTopic = topic && VALID_TOPICS.includes(topic.toUpperCase()) ? topic.toUpperCase() : "GENERAL";
 
+  const validPlatforms = ["INTERNAL_WEBRTC", "GOOGLE_MEET", "WHATSAPP_CALL"];
+  const safePlatform = validPlatforms.includes(String(meetingPlatform).toUpperCase())
+    ? String(meetingPlatform).toUpperCase()
+    : "GOOGLE_MEET";
+  const safeMeetUrl = googleMeetUrl && isValidGoogleMeetUrl(googleMeetUrl) ? String(googleMeetUrl).trim() : "";
+
   const appointment = await Appointment.create({
     farmerId: req.user._id,
     expertId,
@@ -124,10 +147,24 @@ export const bookAppointment = asyncHandler(async (req, res) => {
     cropName,
     diagnosisId,
     type: type === "chat" ? "chat" : "video",
+    meetingPlatform: safePlatform,
+    googleMeetUrl: safeMeetUrl,
+    whatsappPhone: String(whatsappPhone || req.user.phone || "").trim(),
     timeSlot: timeSlot || `${duration} mins`,
     fee: expert.consultationFee || 350,
     status: "REQUESTED",
   });
+
+  const meetingBundle = buildMeetingBundle({
+    appointment,
+    farmer: req.user,
+    expert,
+    overridePhone: whatsappPhone || req.user.phone || expert.phone || "",
+  });
+  appointment.googleCalendarUrl = meetingBundle.googleCalendarUrl;
+  appointment.whatsappUrl = meetingBundle.whatsappUrl;
+  if (safeMeetUrl) appointment.meetLink = safeMeetUrl;
+  await appointment.save();
 
   // Automatically initialize or link conversation room
   let conversation = await Conversation.findOne({
@@ -144,8 +181,10 @@ export const bookAppointment = asyncHandler(async (req, res) => {
   res.status(201).json({
     success: true,
     appointment,
+    meetingLinks: meetingBundle,
     data: {
       appointment,
+      meetingLinks: meetingBundle,
       conversationId: conversation._id,
       meetingRoomId: appointment.meetingRoomId,
     },
@@ -182,35 +221,49 @@ export const getMyAppointments = asyncHandler(async (req, res) => {
   }
 
   const appointments = await Appointment.find(filter)
-    .populate("farmerId", "fullName email location profileImage")
-    .populate("expertId", "fullName email role specialization consultationFee profileImage")
+    .populate("farmerId", "fullName email phone location profileImage")
+    .populate("expertId", "fullName email phone role specialization consultationFee profileImage")
     .sort({ scheduledAt: -1 })
     .lean();
 
-  const formattedAppointments = appointments.map((apt) => ({
-    ...apt,
-    date: apt.scheduledAt || apt.date || new Date(),
-    timeSlot: apt.timeSlot || (apt.durationMinutes ? `${apt.durationMinutes} mins` : "30 mins"),
-    type: apt.type || "video",
-    fee: apt.fee ?? apt.expertId?.consultationFee ?? 350,
-    meetLink: apt.meetLink || `/expert/video/${apt._id}?room=${apt.meetingRoomId}`,
-    farmer: apt.farmerId ? {
-      _id: apt.farmerId._id || apt.farmerId,
-      name: apt.farmerId.fullName || apt.farmerId.name || "Farmer",
-      email: apt.farmerId.email || "",
-      location: apt.farmerId.location || "",
-      profileImage: apt.farmerId.profileImage || "",
-    } : { name: "Farmer" },
-    expert: apt.expertId ? {
-      _id: apt.expertId._id || apt.expertId,
-      name: apt.expertId.fullName || apt.expertId.name || "Specialist",
-      email: apt.expertId.email || "",
-      role: apt.expertId.role || "EXPERT",
-      specialization: apt.expertId.specialization || "Agronomist",
-      profileImage: apt.expertId.profileImage || "",
-    } : { name: "Specialist" },
-    feedback: apt.review || apt.feedback || "",
-  }));
+  const formattedAppointments = appointments.map((apt) => {
+    const bundle = buildMeetingBundle({
+      appointment: apt,
+      farmer: apt.farmerId,
+      expert: apt.expertId,
+    });
+    return {
+      ...apt,
+      date: apt.scheduledAt || apt.date || new Date(),
+      timeSlot: apt.timeSlot || (apt.durationMinutes ? `${apt.durationMinutes} mins` : "30 mins"),
+      type: apt.type || "video",
+      meetingPlatform: apt.meetingPlatform || "GOOGLE_MEET",
+      fee: apt.fee ?? apt.expertId?.consultationFee ?? 350,
+      meetLink: apt.googleMeetUrl || apt.meetLink || `/expert/video/${apt._id}?room=${apt.meetingRoomId}`,
+      googleMeetUrl: apt.googleMeetUrl || bundle.googleMeetUrl,
+      googleMeetCreateUrl: bundle.googleMeetCreateUrl,
+      googleCalendarUrl: apt.googleCalendarUrl || bundle.googleCalendarUrl,
+      whatsappUrl: bundle.whatsappUrl,
+      farmer: apt.farmerId ? {
+        _id: apt.farmerId._id || apt.farmerId,
+        name: apt.farmerId.fullName || apt.farmerId.name || "Farmer",
+        email: apt.farmerId.email || "",
+        phone: apt.farmerId.phone || "",
+        location: apt.farmerId.location || "",
+        profileImage: apt.farmerId.profileImage || "",
+      } : { name: "Farmer" },
+      expert: apt.expertId ? {
+        _id: apt.expertId._id || apt.expertId,
+        name: apt.expertId.fullName || apt.expertId.name || "Specialist",
+        email: apt.expertId.email || "",
+        phone: apt.expertId.phone || "",
+        role: apt.expertId.role || "EXPERT",
+        specialization: apt.expertId.specialization || "Agronomist",
+        profileImage: apt.expertId.profileImage || "",
+      } : { name: "Specialist" },
+      feedback: apt.review || apt.feedback || "",
+    };
+  });
 
   res.json({
     success: true,
@@ -260,7 +313,7 @@ export const getAppointmentById = asyncHandler(async (req, res) => {
  */
 export const updateAppointmentStatus = asyncHandler(async (req, res) => {
   const { id } = req.params;
-  const { status: rawStatus, prescription, cancellationReason, meetLink } = req.body;
+  const { status: rawStatus, prescription, cancellationReason, meetLink, googleMeetUrl, meetingPlatform } = req.body;
 
   const statusAliases = {
     ACCEPTED: "CONFIRMED",
@@ -271,13 +324,19 @@ export const updateAppointmentStatus = asyncHandler(async (req, res) => {
     REJECTED: "CANCELLED",
     DECLINED: "CANCELLED",
   };
-  const status = statusAliases[(rawStatus || "").toUpperCase()] || (rawStatus || "").toUpperCase();
+  const status = rawStatus ? (statusAliases[rawStatus.toUpperCase()] || rawStatus.toUpperCase()) : "";
 
   const allowedStatuses = ["CONFIRMED", "IN_PROGRESS", "COMPLETED", "CANCELLED"];
-  if (!allowedStatuses.includes(status)) {
+  if (status && !allowedStatuses.includes(status)) {
     const err = new Error(`Invalid status transition. Allowed: ${allowedStatuses.join(", ")}`);
     err.statusCode = 400;
     err.code = "INVALID_STATUS";
+    throw err;
+  }
+  if (!status && googleMeetUrl === undefined && meetingPlatform === undefined && !meetLink) {
+    const err = new Error("Provide a status update or meeting link details.");
+    err.statusCode = 400;
+    err.code = "VALIDATION_ERROR";
     throw err;
   }
 
@@ -341,13 +400,97 @@ export const updateAppointmentStatus = asyncHandler(async (req, res) => {
     appointment.meetLink = meetLink;
   }
 
-  appointment.status = status;
+  if (meetingPlatform && ["INTERNAL_WEBRTC", "GOOGLE_MEET", "WHATSAPP_CALL"].includes(String(meetingPlatform).toUpperCase())) {
+    appointment.meetingPlatform = String(meetingPlatform).toUpperCase();
+  }
+
+  if (googleMeetUrl !== undefined) {
+    const trimmed = String(googleMeetUrl).trim();
+    if (trimmed && !isValidGoogleMeetUrl(trimmed)) {
+      const err = new Error("Please enter a valid Google Meet URL (e.g. https://meet.google.com/abc-defg-hij).");
+      err.statusCode = 400;
+      err.code = "INVALID_MEET_URL";
+      throw err;
+    }
+    appointment.googleMeetUrl = trimmed;
+    if (trimmed) appointment.meetLink = trimmed;
+  }
+
+  // Refresh Google Calendar & WhatsApp links
+  const [farmerUser, expertUser] = await Promise.all([
+    User.findById(appointment.farmerId).select("fullName email phone").lean(),
+    User.findById(appointment.expertId).select("fullName email phone").lean(),
+  ]);
+  const bundle = buildMeetingBundle({
+    appointment,
+    farmer: farmerUser,
+    expert: expertUser,
+  });
+  appointment.googleCalendarUrl = bundle.googleCalendarUrl;
+  appointment.whatsappUrl = bundle.whatsappUrl;
+
+  if (status) appointment.status = status;
   await appointment.save();
 
   res.json({
     success: true,
     appointment,
+    meetingLinks: bundle,
     data: appointment,
+  });
+});
+
+/**
+ * Send / generate WhatsApp meeting invite
+ * POST /api/v1/consultations/appointments/:id/share-whatsapp
+ */
+export const shareAppointmentWhatsApp = asyncHandler(async (req, res) => {
+  const appointment = await Appointment.findById(req.params.id);
+  if (!appointment) {
+    const err = new Error("Appointment not found");
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const userId = req.user._id.toString();
+  const isParticipant =
+    appointment.farmerId.toString() === userId ||
+    appointment.expertId.toString() === userId ||
+    ["BUILDER_ADMIN", "CLIENT_ADMIN"].includes(req.user.role);
+  if (!isParticipant) {
+    const err = new Error("Forbidden");
+    err.statusCode = 403;
+    throw err;
+  }
+
+  const [farmerUser, expertUser] = await Promise.all([
+    User.findById(appointment.farmerId).select("fullName email phone").lean(),
+    User.findById(appointment.expertId).select("fullName email phone").lean(),
+  ]);
+
+  const targetPhone = req.body.phone || appointment.whatsappPhone || farmerUser?.phone || expertUser?.phone || "";
+  const bundle = buildMeetingBundle({
+    appointment,
+    farmer: farmerUser,
+    expert: expertUser,
+    overridePhone: targetPhone,
+  });
+
+  const messageText = `Farm Fusion Consultation Scheduled: ${appointment.title} on ${new Date(appointment.scheduledAt).toLocaleString("en-IN")}. ${bundle.googleMeetUrl ? `Google Meet: ${bundle.googleMeetUrl}` : `Video Room: ${bundle.roomUrl}`}. Calendar: ${bundle.googleCalendarUrl}`;
+  const delivery = await sendWhatsAppMessage({
+    to: targetPhone,
+    text: messageText,
+    fallbackUrl: bundle.whatsappUrl,
+  });
+
+  appointment.whatsappUrl = bundle.whatsappUrl;
+  if (delivery.sent) appointment.whatsappInviteSent = true;
+  await appointment.save();
+
+  res.json({
+    success: true,
+    ...delivery,
+    meetingLinks: bundle,
   });
 });
 

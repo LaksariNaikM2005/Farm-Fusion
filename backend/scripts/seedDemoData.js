@@ -280,9 +280,10 @@ async function seed() {
       name: "Mahindra 575 DI 45 HP Tractor with Rotavator",
       category: "TRACTOR",
       description: "Fuel efficient 45 HP multi-speed tractor equipped with 42-blade rotavator for seedbed preparation.",
-      dailyRateCents: 4500, // $45.00/day
+      dailyRateCents: 180000, // ₹1,800/day
       ownerId: admin._id,
-      location: { state: "Karnataka", district: "Mandya" },
+      location: { village: "Maddur", district: "Mandya", state: "Karnataka" },
+      images: ["/images/equipment/tractor.jpg"],
       isAvailable: true,
       isActive: true,
     },
@@ -290,9 +291,10 @@ async function seed() {
       name: "DJI Agras T40 Agricultural Drone Sprayer",
       category: "DRONE",
       description: "40-liter active spraying drone capable of covering 40 acres per hour with centimetre RTK precision.",
-      dailyRateCents: 6500, // $65.00/day
+      dailyRateCents: 250000, // ₹2,500/day
       ownerId: admin._id,
-      location: { state: "Karnataka", district: "Mandya" },
+      location: { village: "Srirangapatna", district: "Mandya", state: "Karnataka" },
+      images: ["/images/equipment/drone-sprayer.jpg"],
       isAvailable: true,
       isActive: true,
     },
@@ -300,9 +302,10 @@ async function seed() {
       name: "Kubota Multi-Crop Combine Harvester",
       category: "HARVESTER",
       description: "High speed rubber-crawler combine harvester for wet and marshy paddy fields with zero grain damage.",
-      dailyRateCents: 12000, // $120.00/day
+      dailyRateCents: 450000, // ₹4,500/day
       ownerId: admin._id,
-      location: { state: "Karnataka", district: "Mandya" },
+      location: { village: "Pandavapura", district: "Mandya", state: "Karnataka" },
+      images: ["/images/equipment/harvester.jpg"],
       isAvailable: true,
       isActive: true,
     },

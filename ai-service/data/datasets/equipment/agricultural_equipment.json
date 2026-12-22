@@ -1,0 +1,1082 @@
+[
+  {
+    "name": "Mahindra 575 DI XP Plus Tractor",
+    "category": "TRACTOR",
+    "description": "Mahindra 575 DI XP Plus Tractor (2-Wheel Drive, 1500 kg lift). Well-maintained agricultural machinery available for daily hire in Mandya, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 47,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "2-Wheel Drive, 1500 kg lift"
+    },
+    "dailyRateCents": 220000,
+    "location": {
+      "address": "Custom Hiring Hub, Mandya",
+      "village": "Mandya",
+      "district": "Mandya",
+      "state": "Karnataka",
+      "coordinates": [
+        76.8951,
+        12.5218
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "John Deere 5050 D Tractor",
+    "category": "TRACTOR",
+    "description": "John Deere 5050 D Tractor (Heavy-duty 1600 kg lift, Power Steering). Well-maintained agricultural machinery available for daily hire in Mysuru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 50,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Heavy-duty 1600 kg lift, Power Steering"
+    },
+    "dailyRateCents": 250000,
+    "location": {
+      "address": "Custom Hiring Hub, Mysuru",
+      "village": "Mysuru",
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "coordinates": [
+        76.6394,
+        12.2958
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Swaraj 744 FE Tractor",
+    "category": "TRACTOR",
+    "description": "Swaraj 744 FE Tractor (1700 kg hydraulic lift, Multi-speed PTO). Well-maintained agricultural machinery available for daily hire in Hassan, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 48,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "1700 kg hydraulic lift, Multi-speed PTO"
+    },
+    "dailyRateCents": 210000,
+    "location": {
+      "address": "Custom Hiring Hub, Hassan",
+      "village": "Hassan",
+      "district": "Hassan",
+      "state": "Karnataka",
+      "coordinates": [
+        76.1004,
+        13.0033
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Sonalika DI 745 III Tractor",
+    "category": "TRACTOR",
+    "description": "Sonalika DI 745 III Tractor (2000 kg lift, Oil-immersed brakes). Well-maintained agricultural machinery available for daily hire in Dharwad, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 50,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "2000 kg lift, Oil-immersed brakes"
+    },
+    "dailyRateCents": 230000,
+    "location": {
+      "address": "Custom Hiring Hub, Dharwad",
+      "village": "Dharwad",
+      "district": "Dharwad",
+      "state": "Karnataka",
+      "coordinates": [
+        75.0078,
+        15.4589
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Massey Ferguson 241 DI Dynatrack",
+    "category": "TRACTOR",
+    "description": "Massey Ferguson 241 DI Dynatrack (1700 kg lift, Dual clutch). Well-maintained agricultural machinery available for daily hire in Tumakuru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 42,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "1700 kg lift, Dual clutch"
+    },
+    "dailyRateCents": 195000,
+    "location": {
+      "address": "Custom Hiring Hub, Tumakuru",
+      "village": "Tumakuru",
+      "district": "Tumakuru",
+      "state": "Karnataka",
+      "coordinates": [
+        77.101,
+        13.3409
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Kubota MU4501 4WD Tractor",
+    "category": "TRACTOR",
+    "description": "Kubota MU4501 4WD Tractor (4WD wet-land puddling specialist). Well-maintained agricultural machinery available for daily hire in Shivamogga, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 45,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "4WD wet-land puddling specialist"
+    },
+    "dailyRateCents": 280000,
+    "location": {
+      "address": "Custom Hiring Hub, Shivamogga",
+      "village": "Shivamogga",
+      "district": "Shivamogga",
+      "state": "Karnataka",
+      "coordinates": [
+        75.5681,
+        13.9299
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "New Holland 3630 TX Plus Tractor",
+    "category": "TRACTOR",
+    "description": "New Holland 3630 TX Plus Tractor (Heavy haulage & deep ploughing). Well-maintained agricultural machinery available for daily hire in Belagavi, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 55,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Heavy haulage & deep ploughing"
+    },
+    "dailyRateCents": 270000,
+    "location": {
+      "address": "Custom Hiring Hub, Belagavi",
+      "village": "Belagavi",
+      "district": "Belagavi",
+      "state": "Karnataka",
+      "coordinates": [
+        74.4977,
+        15.8497
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Eicher 380 Super Plus Tractor",
+    "category": "TRACTOR",
+    "description": "Eicher 380 Super Plus Tractor (Fuel-efficient utility tractor). Well-maintained agricultural machinery available for daily hire in Kolar, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 40,
+      "fuelType": "DIESEL",
+      "modelYear": 2022,
+      "capacity": "Fuel-efficient utility tractor"
+    },
+    "dailyRateCents": 180000,
+    "location": {
+      "address": "Custom Hiring Hub, Kolar",
+      "village": "Kolar",
+      "district": "Kolar",
+      "state": "Karnataka",
+      "coordinates": [
+        78.1291,
+        13.1362
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Preet 987 Combine Harvester",
+    "category": "HARVESTER",
+    "description": "Preet 987 Combine Harvester (14 ft cutter bar, paddy & wheat). Well-maintained agricultural machinery available for daily hire in Raichur, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 101,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "14 ft cutter bar, paddy & wheat"
+    },
+    "dailyRateCents": 650000,
+    "location": {
+      "address": "Custom Hiring Hub, Raichur",
+      "village": "Raichur",
+      "district": "Raichur",
+      "state": "Karnataka",
+      "coordinates": [
+        77.3566,
+        16.2076
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Kubota DC-68G-HK Paddy Harvester",
+    "category": "HARVESTER",
+    "description": "Kubota DC-68G-HK Paddy Harvester (Crawler track wet-field paddy harvester). Well-maintained agricultural machinery available for daily hire in Mandya, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 68,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Crawler track wet-field paddy harvester"
+    },
+    "dailyRateCents": 580000,
+    "location": {
+      "address": "Custom Hiring Hub, Mandya",
+      "village": "Mandya",
+      "district": "Mandya",
+      "state": "Karnataka",
+      "coordinates": [
+        76.8951,
+        12.5218
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Kartar 4000 Multi-Crop Harvester",
+    "category": "HARVESTER",
+    "description": "Kartar 4000 Multi-Crop Harvester (Wheat, paddy, soybean & maize). Well-maintained agricultural machinery available for daily hire in Davangere, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 101,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "Wheat, paddy, soybean & maize"
+    },
+    "dailyRateCents": 620000,
+    "location": {
+      "address": "Custom Hiring Hub, Davangere",
+      "village": "Davangere",
+      "district": "Davangere",
+      "state": "Karnataka",
+      "coordinates": [
+        75.9218,
+        14.4644
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "John Deere W70 SyncSmart Harvester",
+    "category": "HARVESTER",
+    "description": "John Deere W70 SyncSmart Harvester (Grain tank 2400L, low grain loss). Well-maintained agricultural machinery available for daily hire in Haveri, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 100,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Grain tank 2400L, low grain loss"
+    },
+    "dailyRateCents": 720000,
+    "location": {
+      "address": "Custom Hiring Hub, Haveri",
+      "village": "Haveri",
+      "district": "Haveri",
+      "state": "Karnataka",
+      "coordinates": [
+        75.3991,
+        14.7951
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Mini Self-Propelled Reaper Binder",
+    "category": "HARVESTER",
+    "description": "Mini Self-Propelled Reaper Binder (1.2 m cutting width, small plots). Well-maintained agricultural machinery available for daily hire in Mysuru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 10,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "1.2 m cutting width, small plots"
+    },
+    "dailyRateCents": 180000,
+    "location": {
+      "address": "Custom Hiring Hub, Mysuru",
+      "village": "Mysuru",
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "coordinates": [
+        76.6394,
+        12.2958
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "VST Shakti 130 DI Power Tiller",
+    "category": "TILLER",
+    "description": "VST Shakti 130 DI Power Tiller (Rotary tiller for paddy & orchards). Well-maintained agricultural machinery available for daily hire in Chikkamagaluru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 13,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Rotary tiller for paddy & orchards"
+    },
+    "dailyRateCents": 95000,
+    "location": {
+      "address": "Custom Hiring Hub, Chikkamagaluru",
+      "village": "Chikkamagaluru",
+      "district": "Chikkamagaluru",
+      "state": "Karnataka",
+      "coordinates": [
+        75.772,
+        13.3161
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Shaktiman 6 ft Rotary Tiller (Rotavator)",
+    "category": "TILLER",
+    "description": "Shaktiman 6 ft Rotary Tiller (Rotavator) (42 L-blades, PTO attachment). Well-maintained agricultural machinery available for daily hire in Mandya, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 45,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "42 L-blades, PTO attachment"
+    },
+    "dailyRateCents": 110000,
+    "location": {
+      "address": "Custom Hiring Hub, Mandya",
+      "village": "Mandya",
+      "district": "Mandya",
+      "state": "Karnataka",
+      "coordinates": [
+        76.8951,
+        12.5218
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Honda FJ500 Petrol Power Weeder",
+    "category": "TILLER",
+    "description": "Honda FJ500 Petrol Power Weeder (Inter-row vegetable bed weeder). Well-maintained agricultural machinery available for daily hire in Kolar, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 5,
+      "fuelType": "PETROL",
+      "modelYear": 2024,
+      "capacity": "Inter-row vegetable bed weeder"
+    },
+    "dailyRateCents": 75000,
+    "location": {
+      "address": "Custom Hiring Hub, Kolar",
+      "village": "Kolar",
+      "district": "Kolar",
+      "state": "Karnataka",
+      "coordinates": [
+        78.1291,
+        13.1362
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Kirloskar Mega T 15 Power Tiller",
+    "category": "TILLER",
+    "description": "Kirloskar Mega T 15 Power Tiller (15 HP heavy soil tilling & hauling). Well-maintained agricultural machinery available for daily hire in Kodagu, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 15,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "15 HP heavy soil tilling & hauling"
+    },
+    "dailyRateCents": 105000,
+    "location": {
+      "address": "Custom Hiring Hub, Kodagu",
+      "village": "Kodagu",
+      "district": "Kodagu",
+      "state": "Karnataka",
+      "coordinates": [
+        75.7382,
+        12.4244
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Heavy-Duty 9-Tyne Spring Cultivator",
+    "category": "TILLER",
+    "description": "Heavy-Duty 9-Tyne Spring Cultivator (Tractor-mounted secondary tillage). Well-maintained agricultural machinery available for daily hire in Bagalkot, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 35,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "Tractor-mounted secondary tillage"
+    },
+    "dailyRateCents": 65000,
+    "location": {
+      "address": "Custom Hiring Hub, Bagalkot",
+      "village": "Bagalkot",
+      "district": "Bagalkot",
+      "state": "Karnataka",
+      "coordinates": [
+        75.6959,
+        16.1716
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Zero-Till Multi-Crop Seed Cum Fertilizer Drill",
+    "category": "SEEDER",
+    "description": "Zero-Till Multi-Crop Seed Cum Fertilizer Drill (9-row precision seed & basal NPK). Well-maintained agricultural machinery available for daily hire in Dharwad, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 45,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "9-row precision seed & basal NPK"
+    },
+    "dailyRateCents": 120000,
+    "location": {
+      "address": "Custom Hiring Hub, Dharwad",
+      "village": "Dharwad",
+      "district": "Dharwad",
+      "state": "Karnataka",
+      "coordinates": [
+        75.0078,
+        15.4589
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Pneumatic Precision Maize/Cotton Planter",
+    "category": "SEEDER",
+    "description": "Pneumatic Precision Maize/Cotton Planter (4-row uniform spacing planter). Well-maintained agricultural machinery available for daily hire in Haveri, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 50,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "4-row uniform spacing planter"
+    },
+    "dailyRateCents": 160000,
+    "location": {
+      "address": "Custom Hiring Hub, Haveri",
+      "village": "Haveri",
+      "district": "Haveri",
+      "state": "Karnataka",
+      "coordinates": [
+        75.3991,
+        14.7951
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Walk-Behind 4-Row Paddy Transplanter",
+    "category": "SEEDER",
+    "description": "Walk-Behind 4-Row Paddy Transplanter (4-row wet-field seedling transplanter). Well-maintained agricultural machinery available for daily hire in Mandya, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 4,
+      "fuelType": "PETROL",
+      "modelYear": 2023,
+      "capacity": "4-row wet-field seedling transplanter"
+    },
+    "dailyRateCents": 170000,
+    "location": {
+      "address": "Custom Hiring Hub, Mandya",
+      "village": "Mandya",
+      "district": "Mandya",
+      "state": "Karnataka",
+      "coordinates": [
+        76.8951,
+        12.5218
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Tractor-Mounted Potato Planter (2-Row)",
+    "category": "SEEDER",
+    "description": "Tractor-Mounted Potato Planter (2-Row) (Automated tuber drop & ridging). Well-maintained agricultural machinery available for daily hire in Hassan, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 45,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "Automated tuber drop & ridging"
+    },
+    "dailyRateCents": 150000,
+    "location": {
+      "address": "Custom Hiring Hub, Hassan",
+      "village": "Hassan",
+      "district": "Hassan",
+      "state": "Karnataka",
+      "coordinates": [
+        76.1004,
+        13.0033
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Tractor-Mounted Boom Sprayer (400L)",
+    "category": "SPRAYER",
+    "description": "Tractor-Mounted Boom Sprayer (400L) (400L tank, 30 ft spray swath). Well-maintained agricultural machinery available for daily hire in Mysuru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 35,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "400L tank, 30 ft spray swath"
+    },
+    "dailyRateCents": 125000,
+    "location": {
+      "address": "Custom Hiring Hub, Mysuru",
+      "village": "Mysuru",
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "coordinates": [
+        76.6394,
+        12.2958
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Orchard Air-Blast Mist Sprayer (600L)",
+    "category": "SPRAYER",
+    "description": "Orchard Air-Blast Mist Sprayer (600L) (Grape, mango & pomegranate canopy). Well-maintained agricultural machinery available for daily hire in Vijayapura, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 45,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Grape, mango & pomegranate canopy"
+    },
+    "dailyRateCents": 190000,
+    "location": {
+      "address": "Custom Hiring Hub, Vijayapura",
+      "village": "Vijayapura",
+      "district": "Vijayapura",
+      "state": "Karnataka",
+      "coordinates": [
+        75.71,
+        16.8302
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "HTP Power Sprayer Trolley (200L)",
+    "category": "SPRAYER",
+    "description": "HTP Power Sprayer Trolley (200L) (High pressure hose reel, 100 m pipe). Well-maintained agricultural machinery available for daily hire in Chikkaballapur, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 6,
+      "fuelType": "PETROL",
+      "modelYear": 2023,
+      "capacity": "High pressure hose reel, 100 m pipe"
+    },
+    "dailyRateCents": 65000,
+    "location": {
+      "address": "Custom Hiring Hub, Chikkaballapur",
+      "village": "Chikkaballapur",
+      "district": "Chikkaballapur",
+      "state": "Karnataka",
+      "coordinates": [
+        77.7278,
+        13.4355
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Battery Knapsack Sprayer Set (3 Units)",
+    "category": "SPRAYER",
+    "description": "Battery Knapsack Sprayer Set (3 Units) (16L lithium-ion sprayers, 6 hr backup). Well-maintained agricultural machinery available for daily hire in Ramanagara, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 0,
+      "fuelType": "ELECTRIC",
+      "modelYear": 2024,
+      "capacity": "16L lithium-ion sprayers, 6 hr backup"
+    },
+    "dailyRateCents": 35000,
+    "location": {
+      "address": "Custom Hiring Hub, Ramanagara",
+      "village": "Ramanagara",
+      "district": "Ramanagara",
+      "state": "Karnataka",
+      "coordinates": [
+        77.281,
+        12.7159
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Stihl Mistblower Backpack Sprayer",
+    "category": "SPRAYER",
+    "description": "Stihl Mistblower Backpack Sprayer (Areca, coffee & tall tree spraying). Well-maintained agricultural machinery available for daily hire in Shivamogga, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 3,
+      "fuelType": "PETROL",
+      "modelYear": 2023,
+      "capacity": "Areca, coffee & tall tree spraying"
+    },
+    "dailyRateCents": 60000,
+    "location": {
+      "address": "Custom Hiring Hub, Shivamogga",
+      "village": "Shivamogga",
+      "district": "Shivamogga",
+      "state": "Karnataka",
+      "coordinates": [
+        75.5681,
+        13.9299
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Garuda Kisan Agri Drone (10L Tank)",
+    "category": "DRONE",
+    "description": "Garuda Kisan Agri Drone (10L Tank) (DGCA certified, 1 acre in 7 mins). Well-maintained agricultural machinery available for daily hire in Bengaluru Rural, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 0,
+      "fuelType": "ELECTRIC",
+      "modelYear": 2025,
+      "capacity": "DGCA certified, 1 acre in 7 mins"
+    },
+    "dailyRateCents": 320000,
+    "location": {
+      "address": "Custom Hiring Hub, Bengaluru Rural",
+      "village": "Bengaluru Rural",
+      "district": "Bengaluru Rural",
+      "state": "Karnataka",
+      "coordinates": [
+        77.5946,
+        13.2257
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "IoTech Agribot MX 10L Spraying Drone",
+    "category": "DRONE",
+    "description": "IoTech Agribot MX 10L Spraying Drone (RTK autonomous path + obstacle radar). Well-maintained agricultural machinery available for daily hire in Mandya, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 0,
+      "fuelType": "ELECTRIC",
+      "modelYear": 2025,
+      "capacity": "RTK autonomous path + obstacle radar"
+    },
+    "dailyRateCents": 350000,
+    "location": {
+      "address": "Custom Hiring Hub, Mandya",
+      "village": "Mandya",
+      "district": "Mandya",
+      "state": "Karnataka",
+      "coordinates": [
+        76.8951,
+        12.5218
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "DJI Agras T30 Heavy-Lift Agri Drone",
+    "category": "DRONE",
+    "description": "DJI Agras T30 Heavy-Lift Agri Drone (30L tank, 40 acres/day capacity). Well-maintained agricultural machinery available for daily hire in Raichur, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 0,
+      "fuelType": "ELECTRIC",
+      "modelYear": 2024,
+      "capacity": "30L tank, 40 acres/day capacity"
+    },
+    "dailyRateCents": 450000,
+    "location": {
+      "address": "Custom Hiring Hub, Raichur",
+      "village": "Raichur",
+      "district": "Raichur",
+      "state": "Karnataka",
+      "coordinates": [
+        77.3566,
+        16.2076
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Marut AG365 Multi-Utility Agri Drone",
+    "category": "DRONE",
+    "description": "Marut AG365 Multi-Utility Agri Drone (Spraying, granule broadcast & NDVI scan). Well-maintained agricultural machinery available for daily hire in Mysuru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 0,
+      "fuelType": "ELECTRIC",
+      "modelYear": 2025,
+      "capacity": "Spraying, granule broadcast & NDVI scan"
+    },
+    "dailyRateCents": 380000,
+    "location": {
+      "address": "Custom Hiring Hub, Mysuru",
+      "village": "Mysuru",
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "coordinates": [
+        76.6394,
+        12.2958
+      ]
+    },
+    "images": [
+      "/images/equipment/drone-sprayer.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Solar Submersible Water Pump (5 HP)",
+    "category": "IRRIGATION_PUMP",
+    "description": "Solar Submersible Water Pump (5 HP) (Off-grid DC pump + MPPT panel trolley). Well-maintained agricultural machinery available for daily hire in Chitradurga, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 5,
+      "fuelType": "SOLAR",
+      "modelYear": 2024,
+      "capacity": "Off-grid DC pump + MPPT panel trolley"
+    },
+    "dailyRateCents": 85000,
+    "location": {
+      "address": "Custom Hiring Hub, Chitradurga",
+      "village": "Chitradurga",
+      "district": "Chitradurga",
+      "state": "Karnataka",
+      "coordinates": [
+        76.398,
+        14.2251
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Kirloskar 7.5 HP Diesel Dewatering Pump",
+    "category": "IRRIGATION_PUMP",
+    "description": "Kirloskar 7.5 HP Diesel Dewatering Pump (High flow 4-inch discharge). Well-maintained agricultural machinery available for daily hire in Ballari, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 7,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "High flow 4-inch discharge"
+    },
+    "dailyRateCents": 70000,
+    "location": {
+      "address": "Custom Hiring Hub, Ballari",
+      "village": "Ballari",
+      "district": "Ballari",
+      "state": "Karnataka",
+      "coordinates": [
+        76.9214,
+        15.1394
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Honda WB30X Portable Petrol Water Pump",
+    "category": "IRRIGATION_PUMP",
+    "description": "Honda WB30X Portable Petrol Water Pump (3-inch portable transfer pump). Well-maintained agricultural machinery available for daily hire in Kolar, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 5,
+      "fuelType": "PETROL",
+      "modelYear": 2024,
+      "capacity": "3-inch portable transfer pump"
+    },
+    "dailyRateCents": 55000,
+    "location": {
+      "address": "Custom Hiring Hub, Kolar",
+      "village": "Kolar",
+      "district": "Kolar",
+      "state": "Karnataka",
+      "coordinates": [
+        78.1291,
+        13.1362
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Portable Raingun Sprinkler System (1 Acre)",
+    "category": "IRRIGATION_PUMP",
+    "description": "Portable Raingun Sprinkler System (1 Acre) (30 m throw radius + HDPE quick-coupler pipes). Well-maintained agricultural machinery available for daily hire in Kalaburagi, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 5,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "30 m throw radius + HDPE quick-coupler pipes"
+    },
+    "dailyRateCents": 90000,
+    "location": {
+      "address": "Custom Hiring Hub, Kalaburagi",
+      "village": "Kalaburagi",
+      "district": "Kalaburagi",
+      "state": "Karnataka",
+      "coordinates": [
+        76.8343,
+        17.3297
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Multi-Crop High-Output Thresher",
+    "category": "THRESHER",
+    "description": "Multi-Crop High-Output Thresher (Ragi, paddy, wheat, maize & pulses). Well-maintained agricultural machinery available for daily hire in Tumakuru, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 35,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Ragi, paddy, wheat, maize & pulses"
+    },
+    "dailyRateCents": 160000,
+    "location": {
+      "address": "Custom Hiring Hub, Tumakuru",
+      "village": "Tumakuru",
+      "district": "Tumakuru",
+      "state": "Karnataka",
+      "coordinates": [
+        77.101,
+        13.3409
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Maize Sheller & De-husker (PTO Driven)",
+    "category": "THRESHER",
+    "description": "Maize Sheller & De-husker (PTO Driven) (2.5 tonnes/hour clean shelling). Well-maintained agricultural machinery available for daily hire in Haveri, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 30,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "2.5 tonnes/hour clean shelling"
+    },
+    "dailyRateCents": 130000,
+    "location": {
+      "address": "Custom Hiring Hub, Haveri",
+      "village": "Haveri",
+      "district": "Haveri",
+      "state": "Karnataka",
+      "coordinates": [
+        75.3991,
+        14.7951
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Groundnut Pod Thresher Machine",
+    "category": "THRESHER",
+    "description": "Groundnut Pod Thresher Machine (Clean pod separation, low breakage). Well-maintained agricultural machinery available for daily hire in Chitradurga, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 25,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "Clean pod separation, low breakage"
+    },
+    "dailyRateCents": 145000,
+    "location": {
+      "address": "Custom Hiring Hub, Chitradurga",
+      "village": "Chitradurga",
+      "district": "Chitradurga",
+      "state": "Karnataka",
+      "coordinates": [
+        76.398,
+        14.2251
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Hydraulic Laser Land Leveler",
+    "category": "OTHER",
+    "description": "Hydraulic Laser Land Leveler (7 ft bucket, laser transmitter & receiver). Well-maintained agricultural machinery available for daily hire in Raichur, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 50,
+      "fuelType": "DIESEL",
+      "modelYear": 2024,
+      "capacity": "7 ft bucket, laser transmitter & receiver"
+    },
+    "dailyRateCents": 240000,
+    "location": {
+      "address": "Custom Hiring Hub, Raichur",
+      "village": "Raichur",
+      "district": "Raichur",
+      "state": "Karnataka",
+      "coordinates": [
+        77.3566,
+        16.2076
+      ]
+    },
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  },
+  {
+    "name": "Tractor-Mounted Chaff Cutter & Baler",
+    "category": "OTHER",
+    "description": "Tractor-Mounted Chaff Cutter & Baler (Fodder silage chopping & round baling). Well-maintained agricultural machinery available for daily hire in Belagavi, Karnataka. Certified operator optional (+₹500/day).",
+    "specs": {
+      "horsepower": 45,
+      "fuelType": "DIESEL",
+      "modelYear": 2023,
+      "capacity": "Fodder silage chopping & round baling"
+    },
+    "dailyRateCents": 175000,
+    "location": {
+      "address": "Custom Hiring Hub, Belagavi",
+      "village": "Belagavi",
+      "district": "Belagavi",
+      "state": "Karnataka",
+      "coordinates": [
+        74.4977,
+        15.8497
+      ]
+    },
+    "images": [
+      "/images/equipment/harvester.jpg"
+    ],
+    "isAvailable": true,
+    "isActive": true
+  }
+]

@@ -13,6 +13,12 @@
     "admin:reset-code": "node scripts/generateAdminCode.js --mode reset",
     "admin:reset-password": "node scripts/resetAdminPassword.js",
     "seed:demo": "node scripts/seedDemoData.js",
+    "import:schemes": "node scripts/importSchemes.js",
+    "import:equipment": "node scripts/importEquipment.js",
+    "import:products": "node scripts/importMarketplaceProducts.js",
+    "import:experts": "node scripts/importVerifiedExperts.js",
+    "import:rag": "node scripts/importRagKnowledge.js",
+    "import:all": "node scripts/importSchemes.js && node scripts/importEquipment.js && node scripts/importMarketplaceProducts.js && node scripts/importVerifiedExperts.js && node scripts/importRagKnowledge.js",
     "test": "node tests/socket.test.js && node tests/milestone2.test.js && node tests/milestone3.test.js && node tests/milestone4.test.js && node tests/milestone5.test.js"
   },
   "dependencies": {

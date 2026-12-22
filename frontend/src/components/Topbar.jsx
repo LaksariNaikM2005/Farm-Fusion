@@ -48,28 +48,30 @@ export default function Topbar({ toggleSidebar, sidebarOpen }) {
         </div>
         <div className="topbar-right">
           {rolePath === 'farmer' && (
-            <>
-              <Link
-                to="/farmer/monitoring"
-                className="topbar-theme-btn"
-                title="Live Monitoring & Automation"
-              >
-                <FaBroadcastTower className="text-primary-light animate-pulse" />
-                <span className="theme-label">Live Monitor</span>
-              </Link>
-              <button
-                onClick={() => setVoiceOpen(true)}
-                className="topbar-theme-btn"
-                title="AI Voice & Microphone Assistant"
-              >
-                <FaMicrophone className="theme-icon" />
-                <span className="theme-label">Voice AI</span>
-              </button>
-              <Link to="/farmer/cart" className="topbar-icon-btn" aria-label="Cart">
-                <FaShoppingCart />
-                {cartCount > 0 && <span className="notif-count">{cartCount}</span>}
-              </Link>
-            </>
+            <Link
+              to="/farmer/monitoring"
+              className="topbar-theme-btn"
+              title="Live Monitoring & Automation"
+            >
+              <FaBroadcastTower className="text-primary-light animate-pulse" />
+              <span className="theme-label">Live Monitor</span>
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={() => setVoiceOpen(true)}
+            className="topbar-theme-btn"
+            style={{ borderColor: 'rgba(217, 119, 6, 0.45)' }}
+            title="AI Voice & Microphone Assistant"
+          >
+            <FaMicrophone className="theme-icon" />
+            <span className="theme-label">Voice AI</span>
+          </button>
+          {rolePath === 'farmer' && (
+            <Link to="/farmer/cart" className="topbar-icon-btn" aria-label="Cart">
+              <FaShoppingCart />
+              {cartCount > 0 && <span className="notif-count">{cartCount}</span>}
+            </Link>
           )}
           <div className="notif-wrapper">
             <button className="topbar-icon-btn" onClick={() => setNotifOpen(!notifOpen)} aria-label="Notifications">
@@ -108,9 +110,7 @@ export default function Topbar({ toggleSidebar, sidebarOpen }) {
           </button>
         </div>
       </header>
-      {rolePath === 'farmer' && (
-        <VoiceAssistantModal isOpen={voiceOpen} onClose={() => setVoiceOpen(false)} />
-      )}
+      <VoiceAssistantModal isOpen={voiceOpen} onClose={() => setVoiceOpen(false)} />
     </>
   );
 }

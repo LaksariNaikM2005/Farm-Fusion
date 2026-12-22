@@ -37,7 +37,6 @@ import CropIntelligence from "./pages/farmer/CropIntelligence";
 import AICopilot from "./pages/farmer/AICopilot";
 import ExpenseTracker from "./pages/farmer/ExpenseTracker";
 import FarmAnalytics from "./pages/farmer/FarmAnalytics";
-import SustainabilityScore from "./pages/farmer/SustainabilityScore";
 import EquipmentRental from "./pages/farmer/EquipmentRental";
 import VeterinaryCare from "./pages/farmer/VeterinaryCare";
 import TripartiteCases from "./pages/farmer/TripartiteCases";
@@ -147,13 +146,13 @@ export default function App() {
           <Route path="monitoring" element={<LiveMonitoring />} />
           <Route path="copilot" element={<AICopilot />} />
           <Route path="profile" element={<FarmerProfile />} />
+          <Route path="account" element={<Profile />} />
           <Route path="lifecycle" element={<FarmLifecycle />} />
           <Route path="crops" element={<CropIntelligence />} />
           <Route path="diagnosis" element={<AIDiagnosis />} />
           <Route path="schemes" element={<Schemes />} />
           <Route path="expenses" element={<ExpenseTracker />} />
           <Route path="analytics" element={<FarmAnalytics />} />
-          <Route path="sustainability" element={<SustainabilityScore />} />
           <Route path="equipment" element={<EquipmentRental />} />
           <Route path="market-intelligence" element={<MarketIntelligence />} />
           <Route path="veterinary" element={<VeterinaryCare />} />
@@ -168,7 +167,6 @@ export default function App() {
           <Route path="video/:appointmentId" element={<React.Suspense fallback={<div className="p-8 text-center text-gray-500">Connecting to secure consultation room...</div>}><VideoCall /></React.Suspense>} />
           <Route path="forum" element={<Forum />} />
           <Route path="forum/:id" element={<ForumPost />} />
-          <Route path="institutions" element={<InstitutionDirectory />} />
           <Route path="orders" element={<OrderHistory />} />
         </Route>
 

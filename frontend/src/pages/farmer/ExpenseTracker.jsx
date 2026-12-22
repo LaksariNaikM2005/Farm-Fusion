@@ -50,7 +50,7 @@ export default function ExpenseTracker() {
         fetchExpenses();
       }
     } catch (err) {
-      toast.error('Failed to record expense');
+      toast.error(err?.response?.data?.error?.message || err?.response?.data?.message || 'Failed to record expense');
     }
   };
 

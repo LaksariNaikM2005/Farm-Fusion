@@ -1,0 +1,136 @@
+{
+  "last_updated": "2026-12-22",
+  "regulatory_authority": "CIBRC / PPQS, Ministry of Agriculture & Farmers Welfare, GoI",
+  "note": "Direct full-PDF CIBRC downloads were unavailable in this offline sandbox. No chemical is claimed as CIBRC_LABEL_VERIFIED without reading the current official label PDF.",
+  "blocked_or_restricted_actives": [
+    {
+      "active_ingredient": "Streptomycin sulphate + Tetracycline hydrochloride (Streptocycline / Plantomycin)",
+      "status": "PROHIBITION_PROPOSED_RESTRICTED",
+      "reason": "WHO Critically Important Antimicrobial (TB drug resistance / AMR). MoA&FW Draft Order S.O. 5295(E) (17 Dec 2021) proposed ban effective Jan 1, 2024; FSSAI Oct 2024 banned streptomycin in animal food production (eff. April 1, 2025).",
+      "policy": "BLOCKED_FROM_ROUTINE_RECOMMENDATION",
+      "source_url": "https://sansad.in/"
+    },
+    {
+      "active_ingredient": "Captafol",
+      "status": "HISTORICAL_RECOMMENDATION",
+      "reason": "Appears on older indexed university apple/maize pages but restricted/banned for general agricultural use in India.",
+      "policy": "BLOCKED_FROM_RECOMMENDATION",
+      "source_url": "https://ppqs.gov.in/"
+    }
+  ],
+  "reviewed_actives": [
+    {
+      "active_ingredient": "Azoxystrobin 23% SC",
+      "crops_referenced": [
+        "Tomato",
+        "Potato"
+      ],
+      "indexed_phi": {
+        "Tomato": "3 days",
+        "Potato": "12 days"
+      },
+      "verification_status": "ICAR_GUIDANCE_VERIFIED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides",
+      "note": "Indexed PPQS/TNAU summaries support Tomato & Potato blight use; verify exact printed label PDF before spraying."
+    },
+    {
+      "active_ingredient": "Mancozeb 75% WP",
+      "crops_referenced": [
+        "Apple",
+        "Corn (Maize)",
+        "Potato",
+        "Rice (Paddy)",
+        "Tomato"
+      ],
+      "indexed_phi": {},
+      "verification_status": "UNIVERSITY_GUIDANCE_VERIFIED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://agritech.tnau.ac.in/",
+      "note": "Multi-site contact protectant fungicide. Check exact formulation % (35% WP vs 75% WP) and crop label PHI."
+    },
+    {
+      "active_ingredient": "Propiconazole 25% EC",
+      "crops_referenced": [
+        "Corn (Maize)",
+        "Rice (Paddy)"
+      ],
+      "indexed_phi": {
+        "Rice (Paddy)": "30–45 days typical cereal range (confirm label)"
+      },
+      "verification_status": "ICAR_GUIDANCE_VERIFIED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://icar-nrri.in/",
+      "note": "Principal rice sheath blight / false smut (boot-leaf) triazole fungicide; verify printed label."
+    },
+    {
+      "active_ingredient": "Chlorantraniliprole 18.5% SC",
+      "crops_referenced": [
+        "Corn (Maize)",
+        "Rice (Paddy)"
+      ],
+      "indexed_phi": {},
+      "verification_status": "DIAGNOSIS_REQUIRED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides",
+      "note": "ETL-gated only for Maize Fall Armyworm and Rice Yellow Stem Borer / Leaf Folder; never spray solely from image."
+    },
+    {
+      "active_ingredient": "Emamectin benzoate 5% SG",
+      "crops_referenced": [
+        "Corn (Maize)",
+        "Rice (Paddy)"
+      ],
+      "indexed_phi": {},
+      "verification_status": "DIAGNOSIS_REQUIRED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides",
+      "note": "ETL-gated only; rotate Mode of Action to avoid resistance."
+    },
+    {
+      "active_ingredient": "Metalaxyl + Mancozeb",
+      "crops_referenced": [
+        "Corn (Maize)",
+        "Potato"
+      ],
+      "indexed_phi": {},
+      "verification_status": "UNIVERSITY_GUIDANCE_VERIFIED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://agritech.tnau.ac.in/",
+      "note": "Use strictly in resistance-managed rotations for oomycetes (downy mildew / late blight)."
+    },
+    {
+      "active_ingredient": "Chlorothalonil",
+      "crops_referenced": [
+        "Potato"
+      ],
+      "indexed_phi": {},
+      "verification_status": "UNIVERSITY_GUIDANCE_VERIFIED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://agritech.tnau.ac.in/",
+      "note": "Confirm exact % formulation and potato label PHI before spraying."
+    },
+    {
+      "active_ingredient": "Copper oxychloride",
+      "crops_referenced": [
+        "Tomato"
+      ],
+      "indexed_phi": {},
+      "verification_status": "UNIVERSITY_GUIDANCE_VERIFIED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://agritech.tnau.ac.in/",
+      "note": "Referenced for Tomato Septoria Leaf Spot (350 g/ac); verify formulation % and label PHI."
+    },
+    {
+      "active_ingredient": "Wettable Sulphur / Propargite 57% EC / Fenazaquin 10% EC",
+      "crops_referenced": [
+        "Tomato"
+      ],
+      "indexed_phi": {},
+      "verification_status": "DIAGNOSIS_REQUIRED",
+      "cibrc_pdf_directly_checked": false,
+      "source_url": "https://agritech.tnau.ac.in/",
+      "note": "Acaricides for confirmed live spider mite infestation only; avoid sulphur above 35°C."
+    }
+  ]
+}

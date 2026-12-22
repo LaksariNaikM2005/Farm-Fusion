@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmfusion.local/schemas/treatment_schema.json",
+  "title": "Farm Fusion Plant Disease Treatment Record",
+  "type": "object",
+  "required": [
+    "disease_id",
+    "crop",
+    "disease_name",
+    "category",
+    "symptoms",
+    "causes",
+    "prevention",
+    "cultural_management",
+    "biological_management",
+    "chemical_management",
+    "verification_status",
+    "sources",
+    "expert_review_required"
+  ],
+  "properties": {
+    "disease_id": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+    "dataset_class_name": { "type": ["string", "null"] },
+    "crop": { "type": "string", "minLength": 1 },
+    "disease_name": { "type": "string", "minLength": 1 },
+    "scientific_name": { "type": ["string", "null"] },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Fungal Disease",
+        "Bacterial Disease",
+        "Viral Disease",
+        "Oomycete Disease",
+        "Insect Pest",
+        "Mite Pest",
+        "Pest Damage Symptoms",
+        "Healthy",
+        "Unknown / Uncertain"
+      ]
+    },
+    "symptoms": { "type": "array", "items": { "type": "string" } },
+    "causes": { "type": "array", "items": { "type": "string" } },
+    "prevention": { "type": "array", "items": { "type": "string" } },
+    "cultural_management": { "type": "array", "items": { "type": "string" } },
+    "biological_management": { "type": "array", "items": { "type": "string" } },
+    "chemical_management": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["active_ingredient", "verification_status", "source_institution", "source_url"],
+        "properties": {
+          "active_ingredient": { "type": "string", "minLength": 1 },
+          "formulation": { "type": ["string", "null"] },
+          "dose": { "type": ["string", "null"] },
+          "application_method": { "type": ["string", "null"] },
+          "application_timing": { "type": ["string", "null"] },
+          "phi_days": { "type": ["integer", "number", "string", "null"] },
+          "safety_precautions": { "type": ["string", "null"] },
+          "regulatory_note": { "type": ["string", "null"] },
+          "source_institution": { "type": "string" },
+          "source_url": { "type": "string", "pattern": "^https?://" },
+          "publication_or_revision_date": { "type": ["string", "null"] },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "CIBRC_LABEL_VERIFIED",
+              "ICAR_GUIDANCE_VERIFIED",
+              "UNIVERSITY_GUIDANCE_VERIFIED",
+              "RELATED_CROP_EVIDENCE_ONLY",
+              "HISTORICAL_RECOMMENDATION",
+              "NOT_VERIFIED",
+              "DIAGNOSIS_REQUIRED",
+              "NO_CHEMICAL_CURE"
+            ]
+          }
+        }
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "CIBRC_LABEL_VERIFIED",
+        "ICAR_GUIDANCE_VERIFIED",
+        "UNIVERSITY_GUIDANCE_VERIFIED",
+        "RELATED_CROP_EVIDENCE_ONLY",
+        "HISTORICAL_RECOMMENDATION",
+        "NOT_VERIFIED",
+        "DIAGNOSIS_REQUIRED",
+        "NO_CHEMICAL_CURE"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "institution", "title", "url"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "institution": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "publication_or_revision_date": { "type": ["string", "null"] },
+          "date_checked": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "expert_review_required": { "type": "boolean" },
+    "economic_threshold_level": { "type": ["string", "null"] },
+    "safety_warning": { "type": ["string", "null"] },
+    "chemical_verified_for_display": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

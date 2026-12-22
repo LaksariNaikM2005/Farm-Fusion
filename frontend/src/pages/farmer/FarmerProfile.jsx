@@ -49,15 +49,53 @@ export default function FarmerProfile() {
   }, []);
 
   const handleSave = async (e) => {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
     setSaving(true);
     try {
-      const { data } = await api.put('/farmer-profile/me', profile);
+      const payload = {
+        personal: {
+          age: Number(profile.personal?.age) || 38,
+          preferredLanguage: profile.personal?.preferredLanguage || 'en',
+          experienceYears: Number(profile.personal?.experienceYears) || 0,
+          education: profile.personal?.education || '',
+        },
+        location: {
+          state: profile.location?.state || 'Karnataka',
+          district: profile.location?.district || '',
+          taluk: profile.location?.taluk || '',
+          village: profile.location?.village || '',
+          pincode: profile.location?.pincode || '',
+        },
+        farmDetails: {
+          totalLandArea: Number(profile.farmDetails?.totalLandArea) || 0,
+          landUnit: profile.farmDetails?.landUnit || 'acres',
+          soilType: profile.farmDetails?.soilType || 'Red',
+          soilPh: Number(profile.farmDetails?.soilPh) || 6.5,
+          nitrogen: Number(profile.farmDetails?.nitrogen) || 0,
+          phosphorus: Number(profile.farmDetails?.phosphorus) || 0,
+          potassium: Number(profile.farmDetails?.potassium) || 0,
+          irrigationType: profile.farmDetails?.irrigationType || 'Borewell / Tube Well',
+          waterAvailability: profile.farmDetails?.waterAvailability || 'Moderate (Seasonal)',
+          farmingMethod: profile.farmDetails?.farmingMethod || 'Conventional',
+        },
+        financial: {
+          annualBudget: Number(profile.financial?.annualBudget) || 0,
+          inputBudget: Number(profile.financial?.inputBudget) || 0,
+          primaryGoal: profile.financial?.primaryGoal || 'Max Profit',
+        },
+        currentCrops: Array.isArray(profile.currentCrops) ? profile.currentCrops.filter(Boolean) : [],
+        previousCrops: Array.isArray(profile.previousCrops) ? profile.previousCrops.filter(Boolean) : [],
+        machinery: Array.isArray(profile.machinery) ? profile.machinery.filter(Boolean) : [],
+      };
+      const { data } = await api.put('/farmer-profile/me', payload);
       if (data.success) {
+        if (data.profile) {
+          setProfile((prev) => ({ ...prev, ...data.profile }));
+        }
         toast.success('AI Farmer Profile updated successfully!');
       }
     } catch (err) {
-      toast.error('Failed to update profile');
+      toast.error(err?.response?.data?.error?.message || err?.response?.data?.message || 'Failed to update profile');
     } finally {
       setSaving(false);
     }
@@ -192,8 +230,17 @@ export default function FarmerProfile() {
               <input
                 type="number"
                 className="form-input"
-                value={profile.farmDetails?.phosphorus || 45}
+                value={profile.farmDetails?.phosphorus ?? 45}
                 onChange={(e) => setProfile({ ...profile, farmDetails: { ...profile.farmDetails, phosphorus: Number(e.target.value) } })}
+              />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Potassium K (kg/ha)</label>
+              <input
+                type="number"
+                className="form-input"
+                value={profile.farmDetails?.potassium ?? 190}
+                onChange={(e) => setProfile({ ...profile, farmDetails: { ...profile.farmDetails, potassium: Number(e.target.value) } })}
               />
             </div>
           </div>

@@ -45,14 +45,6 @@ export const getMyFarmerProfile = asyncHandler(async (req, res) => {
     status: "ACTIVE",
   }).lean();
 
-  // 5. Calculate Eco-Index (0-100)
-  const ecoScoreData = computeEcoIndex({
-    irrigationSources,
-    soilTest: latestSoilTest,
-    activeCrops: activeCropCycles,
-    totalAcreage,
-  });
-
   const profile = {
     user: {
       id: req.user._id,
@@ -103,7 +95,6 @@ export const getMyFarmerProfile = asyncHandler(async (req, res) => {
       currentStage: c.currentStage,
       targetYieldTonnes: c.targetYieldTonnes,
     })),
-    ecoIndex: ecoScoreData,
     personal: savedProfile?.personal || { age: 38, preferredLanguage: "en", experienceYears: 12, education: "Higher Secondary" },
     location: savedProfile?.location || { state: "Karnataka", district: "Mysuru", taluk: "Hunsur", village: "Bilikere", pincode: "571105" },
     farmDetails: savedProfile?.farmDetails || {
@@ -136,55 +127,29 @@ export const getMyFarmerProfile = asyncHandler(async (req, res) => {
  */
 export const updateFarmerProfile = asyncHandler(async (req, res) => {
   const userId = req.user._id;
-  const { personal, location, farmDetails, financial, currentCrops, previousCrops, machinery } = req.body;
+  const { personal, location, farmDetails, financial, currentCrops, previousCrops, machinery, livestock } = req.body;
+  const existing = await FarmerProfile.findOne({ user: userId }).lean();
   const updates = {};
-  if (personal) updates.personal = personal;
-  if (location) updates.location = location;
-  if (farmDetails) updates.farmDetails = farmDetails;
-  if (financial) updates.financial = financial;
-  if (currentCrops) updates.currentCrops = currentCrops;
-  if (previousCrops) updates.previousCrops = previousCrops;
-  if (machinery) updates.machinery = machinery;
+  if (personal && typeof personal === "object") updates.personal = { ...(existing?.personal || {}), ...personal };
+  if (location && typeof location === "object") updates.location = { ...(existing?.location || {}), ...location };
+  if (farmDetails && typeof farmDetails === "object") updates.farmDetails = { ...(existing?.farmDetails || {}), ...farmDetails };
+  if (financial && typeof financial === "object") updates.financial = { ...(existing?.financial || {}), ...financial };
+  if (Array.isArray(currentCrops)) updates.currentCrops = currentCrops;
+  if (Array.isArray(previousCrops)) updates.previousCrops = previousCrops;
+  if (Array.isArray(machinery)) updates.machinery = machinery;
+  if (Array.isArray(livestock)) updates.livestock = livestock;
+  updates.isProfileComplete = true;
 
   const profile = await FarmerProfile.findOneAndUpdate(
     { user: userId },
     { $set: updates },
-    { new: true, upsert: true }
+    { new: true, upsert: true, runValidators: true }
   ).lean();
 
   res.status(200).json({
     success: true,
     profile,
     message: "AI Farmer Profile updated successfully",
-  });
-});
-
-/**
- * GET /api/v1/farmer-profile/eco-index
- * Eco-Index Farm Sustainability Scorer
- */
-export const getEcoIndex = asyncHandler(async (req, res) => {
-  const userId = req.user._id;
-  const farms = await Farm.find({ farmerId: userId }).lean();
-  const plots = await Plot.find({ farmId: { $in: farms.map((f) => f._id) } }).lean();
-  const latestSoilTest = await SoilTest.findOne({ farmerId: userId }).sort({ testDate: -1 }).lean();
-  const activeCropCycles = await CropCycle.find({ farmerId: userId, status: "ACTIVE" }).lean();
-  const totalAcreage = farms.reduce((sum, f) => sum + (f.acreage || 0), 0);
-
-  const irrigationSources = [
-    ...new Set(plots.map((p) => p.irrigationSource).filter(Boolean)),
-  ];
-
-  const ecoScore = computeEcoIndex({
-    irrigationSources,
-    soilTest: latestSoilTest,
-    activeCrops: activeCropCycles,
-    totalAcreage,
-  });
-
-  res.status(200).json({
-    success: true,
-    ecoScore,
   });
 });
 
@@ -330,72 +295,3 @@ export const matchGovernmentSchemes = asyncHandler(async (req, res) => {
     schemes: matchedSchemes,
   });
 });
-
-/**
- * Internal Helper: Calculates Eco-Index Farm Sustainability Scorer
- */
-function computeEcoIndex({ irrigationSources = [], soilTest = null, activeCrops = [], totalAcreage = 10 }) {
-  // Pillar 1: Water Stewardship (0-25)
-  let waterScore = 15;
-  if (irrigationSources.some((s) => /drip|sprinkler/i.test(s))) waterScore += 8;
-  if (irrigationSources.some((s) => /rainfed|rainwater/i.test(s))) waterScore += 2;
-  waterScore = Math.min(25, waterScore);
-
-  // Pillar 2: Soil Conservation (0-25)
-  let soilScore = 16;
-  const oc = soilTest?.organicCarbonPercent || 0.6;
-  if (oc >= 0.75) soilScore += 6;
-  else if (oc >= 0.5) soilScore += 4;
-  const ph = soilTest?.ph || 6.5;
-  if (ph >= 6.0 && ph <= 7.5) soilScore += 3;
-  soilScore = Math.min(25, soilScore);
-
-  // Pillar 3: Input Management (0-25)
-  let inputScore = 18;
-  const n = soilTest?.nitrogen || 140;
-  if (n <= 180) inputScore += 4; // Not over-applying nitrogen
-  inputScore = Math.min(25, inputScore);
-
-  // Pillar 4: Biological Diversity (0-25)
-  let bioScore = 14;
-  if (activeCrops.length >= 2) bioScore += 7; // Crop diversification
-  else if (activeCrops.length === 1) bioScore += 3;
-  bioScore = Math.min(25, bioScore);
-
-  const totalScore = waterScore + soilScore + inputScore + bioScore;
-
-  return {
-    compositeScore: totalScore,
-    grade: totalScore >= 80 ? "EXCELLENT" : totalScore >= 65 ? "GOOD" : "NEEDS_IMPROVEMENT",
-    pillars: [
-      {
-        name: "Water Stewardship",
-        score: waterScore,
-        maxScore: 25,
-        rating: waterScore >= 20 ? "Optimal" : "Adequate",
-        recommendation: waterScore < 20 ? "Expand micro-drip irrigation and install rainwater recharge pits." : "Excellent micro-irrigation efficiency.",
-      },
-      {
-        name: "Soil Conservation",
-        score: soilScore,
-        maxScore: 25,
-        rating: soilScore >= 20 ? "High Quality" : "Moderate",
-        recommendation: soilScore < 20 ? "Incorporate farmyard manure (FYM) or green cover crops to raise Organic Carbon > 0.75%." : "Optimal soil organic matter conservation.",
-      },
-      {
-        name: "Input Management",
-        score: inputScore,
-        maxScore: 25,
-        rating: inputScore >= 20 ? "Balanced" : "Moderate",
-        recommendation: "Apply bio-fertilizers (Azotobacter, PSB) to lower synthetic chemical load.",
-      },
-      {
-        name: "Biological Diversity",
-        score: bioScore,
-        maxScore: 25,
-        rating: bioScore >= 20 ? "Diverse" : "Fair",
-        recommendation: "Introduce leguminous inter-cropping (Cowpea/Moong) to enrich soil biology and pollinators.",
-      },
-    ],
-  };
-}

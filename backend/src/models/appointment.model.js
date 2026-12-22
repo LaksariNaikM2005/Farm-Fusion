@@ -37,8 +37,18 @@ const appointmentSchema = new mongoose.Schema(
       default: () => `FF-ROOM-${crypto.randomBytes(6).toString("hex").toUpperCase()}`,
     },
     type: { type: String, enum: ["video", "chat"], default: "video" },
+    meetingPlatform: {
+      type: String,
+      enum: ["INTERNAL_WEBRTC", "GOOGLE_MEET", "WHATSAPP_CALL"],
+      default: "GOOGLE_MEET",
+    },
     timeSlot: { type: String, trim: true },
     meetLink: { type: String, trim: true, default: "" },
+    googleMeetUrl: { type: String, trim: true, default: "" },
+    googleCalendarUrl: { type: String, trim: true, default: "" },
+    whatsappPhone: { type: String, trim: true, default: "" },
+    whatsappUrl: { type: String, trim: true, default: "" },
+    whatsappInviteSent: { type: Boolean, default: false },
     fee: { type: Number, default: 350 },
     prescriptions: [
       {

@@ -1,7 +1,45 @@
 import { useState, useEffect } from 'react';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
-import { FaTractor, FaCalendarAlt, FaMapMarkerAlt, FaStar, FaCheckCircle, FaFilter, FaSearch, FaUserTie } from 'react-icons/fa';
+import { FaTractor, FaCalendarAlt, FaMapMarkerAlt, FaStar, FaSearch, FaUserTie, FaTimes } from 'react-icons/fa';
+
+const CATEGORY_FALLBACK_IMAGES = {
+  TRACTOR: '/images/equipment/tractor.jpg',
+  HARVESTER: '/images/equipment/harvester.jpg',
+  DRONE: '/images/equipment/drone-sprayer.jpg',
+  SPRAYER: '/images/equipment/drone-sprayer.jpg',
+};
+
+function getEquipmentImage(item) {
+  const categoryKey = String(item?.category || '').toUpperCase();
+  const fallback = CATEGORY_FALLBACK_IMAGES[categoryKey] || '/images/equipment/tractor.jpg';
+  const candidate = item?.images?.[0];
+  if (
+    !candidate ||
+    candidate.includes('photo-1592878904946-b3cd8ae243d0') ||
+    candidate.includes('via.placeholder.com')
+  ) {
+    return fallback;
+  }
+  return candidate;
+}
+
+function formatLocation(location) {
+  if (!location) return 'Mandya, Karnataka';
+  const parts = [location.village, location.district, location.state]
+    .map((part) => (typeof part === 'string' ? part.trim() : ''))
+    .filter(Boolean);
+  return parts.length > 0 ? parts.join(', ') : 'Mandya, Karnataka';
+}
+
+function computeEndDate(startDateStr, days) {
+  const safeDays = Math.max(1, Number(days) || 1);
+  const start = new Date(startDateStr);
+  if (Number.isNaN(start.getTime())) {
+    return new Date(Date.now() + safeDays * 86400000).toISOString().split('T')[0];
+  }
+  return new Date(start.getTime() + safeDays * 86400000).toISOString().split('T')[0];
+}
 
 export default function EquipmentRental() {
   const [equipment, setEquipment] = useState([]);
@@ -9,9 +47,9 @@ export default function EquipmentRental() {
   const [activeTab, setActiveTab] = useState('browse');
   const [loading, setLoading] = useState(true);
   const [bookingModal, setBookingModal] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   const [bookingForm, setBookingForm] = useState({
     startDate: new Date().toISOString().split('T')[0],
-    endDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
     rentalDays: 1,
     needOperator: true,
     deliveryAddress: 'Main Farm Gate, Bilikere, Hunsur Taluk, Mysuru',
@@ -27,10 +65,11 @@ export default function EquipmentRental() {
     try {
       const { data } = await api.get('/equipment');
       if (data.success) {
-        setEquipment(data.equipment);
+        setEquipment(data.equipment || data.data?.items || []);
       }
     } catch (err) {
       console.error('Failed to fetch equipment', err);
+      toast.error('Failed to load equipment catalog');
     } finally {
       setLoading(false);
     }
@@ -40,7 +79,7 @@ export default function EquipmentRental() {
     try {
       const { data } = await api.get('/equipment/bookings/my');
       if (data.success) {
-        setMyBookings(data.bookings);
+        setMyBookings(data.bookings || data.data || []);
       }
     } catch (err) {
       console.error('Failed to fetch bookings', err);
@@ -50,10 +89,14 @@ export default function EquipmentRental() {
   const handleBook = async (e) => {
     e.preventDefault();
     if (!bookingModal) return;
+    setSubmitting(true);
     try {
+      const safeDays = Math.max(1, Number(bookingForm.rentalDays) || 1);
       const { data } = await api.post('/equipment/bookings', {
         equipmentId: bookingModal._id,
         ...bookingForm,
+        rentalDays: safeDays,
+        endDate: computeEndDate(bookingForm.startDate, safeDays),
       });
       if (data.success) {
         toast.success('Equipment rental booked successfully!');
@@ -62,7 +105,13 @@ export default function EquipmentRental() {
         setActiveTab('bookings');
       }
     } catch (err) {
-      toast.error('Failed to book equipment');
+      const message =
+        err.response?.data?.error?.message ||
+        err.response?.data?.message ||
+        'Failed to book equipment';
+      toast.error(message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -102,47 +151,58 @@ export default function EquipmentRental() {
       {/* Browse Tab */}
       {activeTab === 'browse' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {equipment.map((item) => (
-            <div key={item._id} className="card overflow-hidden flex flex-col group border-border hover:border-primary-light transition-all">
-              <div className="relative h-48 overflow-hidden bg-bg-surface">
-                <img
-                  src={item.images?.[0] || 'https://via.placeholder.com/400x300?text=Equipment'}
-                  alt={item.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <span className="absolute top-3 left-3 badge badge-primary !text-[10px]">{item.category}</span>
-                <span className="absolute top-3 right-3 badge badge-gold flex items-center gap-1 !text-[10px]">
-                  <FaStar size={10} /> {item.rating} ({item.totalReviews})
-                </span>
-              </div>
-
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-lg font-bold mb-2 group-hover:text-primary-light transition-colors">{item.name}</h3>
-                  <p className="text-xs text-text-muted line-clamp-2 mb-4">{item.description}</p>
-                  
-                  <div className="text-xs text-text-secondary flex items-center gap-1 mb-2">
-                    <FaMapMarkerAlt className="text-gold" /> {item.location?.village}, {item.location?.district}, {item.location?.state}
-                  </div>
-                  {item.withOperator && (
-                    <div className="text-xs text-primary-light flex items-center gap-1 mb-4 font-bold">
-                      <FaUserTie /> Verified Operator Included Available (+₹{item.operatorChargePerDay}/day)
-                    </div>
-                  )}
+          {equipment.map((item) => {
+            const fallbackImage = CATEGORY_FALLBACK_IMAGES[String(item.category || '').toUpperCase()] || '/images/equipment/tractor.jpg';
+            return (
+              <div key={item._id} className="card overflow-hidden flex flex-col group border-border hover:border-primary-light transition-all">
+                <div className="relative h-48 overflow-hidden bg-bg-surface">
+                  <img
+                    src={getEquipmentImage(item)}
+                    alt={item.name}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== window.location.origin + fallbackImage) {
+                        e.currentTarget.src = fallbackImage;
+                      }
+                    }}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 badge badge-primary !text-[10px]">{item.category}</span>
+                  <span className="absolute top-3 right-3 badge badge-gold flex items-center gap-1 !text-[10px]">
+                    <FaStar size={10} /> {item.rating} ({item.totalReviews})
+                  </span>
                 </div>
 
-                <div className="border-t border-border pt-4 flex items-center justify-between mt-auto">
+                <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-[10px] text-text-muted uppercase">Daily Rental Rate</span>
-                    <p className="text-xl font-black text-gold">₹{item.dailyRate?.toLocaleString()}<span className="text-xs text-text-muted font-normal">/day</span></p>
+                    <h3 className="text-lg font-bold mb-2 group-hover:text-primary-light transition-colors">{item.name}</h3>
+                    <p className="text-xs text-text-muted line-clamp-2 mb-4">{item.description}</p>
+
+                    <div className="text-xs text-text-secondary flex items-center gap-1 mb-2">
+                      <FaMapMarkerAlt className="text-gold" /> {formatLocation(item.location)}
+                    </div>
+                    {item.withOperator && (
+                      <div className="text-xs text-primary-light flex items-center gap-1 mb-4 font-bold">
+                        <FaUserTie /> Certified Operator Available (+₹{item.operatorChargePerDay?.toLocaleString('en-IN')}/day)
+                      </div>
+                    )}
                   </div>
-                  <button onClick={() => setBookingModal(item)} className="btn btn-primary btn-sm px-5">
-                    Book Now
-                  </button>
+
+                  <div className="border-t border-border pt-4 flex items-center justify-between mt-auto">
+                    <div>
+                      <span className="text-[10px] text-text-muted uppercase">Daily Rental Rate</span>
+                      <p className="text-xl font-black text-gold">
+                        ₹{item.dailyRate?.toLocaleString('en-IN')}
+                        <span className="text-xs text-text-muted font-normal">/day</span>
+                      </p>
+                    </div>
+                    <button onClick={() => setBookingModal(item)} className="btn btn-primary btn-sm px-5">
+                      Book Now
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -161,8 +221,8 @@ export default function EquipmentRental() {
                   <p className="text-xs text-text-muted mt-1">Delivery: {b.deliveryAddress}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-text-muted uppercase font-bold">Total Paid</p>
-                  <p className="text-2xl font-black text-gold">₹{b.totalPrice?.toLocaleString()}</p>
+                  <p className="text-xs text-text-muted uppercase font-bold">Total Amount</p>
+                  <p className="text-2xl font-black text-gold">₹{b.totalPrice?.toLocaleString('en-IN')}</p>
                   <span className="badge badge-success !text-[9px] mt-1">Confirmed & Scheduled</span>
                 </div>
               </div>
@@ -178,10 +238,25 @@ export default function EquipmentRental() {
 
       {/* Booking Modal */}
       {bookingModal && (
-        <div className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setBookingModal(null);
+          }}
+        >
           <div className="card max-w-lg w-full p-8 bg-bg-card border border-primary/30 relative">
-            <h3 className="text-xl font-bold mb-2">Book {bookingModal.name}</h3>
-            <p className="text-xs text-gold font-bold mb-6">Rate: ₹{bookingModal.dailyRate}/day • Security Deposit: ₹{bookingModal.securityDeposit}</p>
+            <button
+              type="button"
+              onClick={() => setBookingModal(null)}
+              className="absolute top-4 right-4 text-text-muted hover:text-white text-lg"
+              aria-label="Close booking modal"
+            >
+              <FaTimes />
+            </button>
+            <h3 className="text-xl font-bold mb-2 pr-6">Book {bookingModal.name}</h3>
+            <p className="text-xs text-gold font-bold mb-6">
+              Rate: ₹{bookingModal.dailyRate?.toLocaleString('en-IN')}/day • Security Deposit: ₹{bookingModal.securityDeposit?.toLocaleString('en-IN')}
+            </p>
 
             <form onSubmit={handleBook} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
@@ -190,6 +265,7 @@ export default function EquipmentRental() {
                   <input
                     type="date"
                     className="form-input"
+                    min={new Date().toISOString().split('T')[0]}
                     value={bookingForm.startDate}
                     onChange={(e) => setBookingForm({ ...bookingForm, startDate: e.target.value })}
                     required
@@ -202,7 +278,7 @@ export default function EquipmentRental() {
                     min="1"
                     className="form-input"
                     value={bookingForm.rentalDays}
-                    onChange={(e) => setBookingForm({ ...bookingForm, rentalDays: Number(e.target.value) })}
+                    onChange={(e) => setBookingForm({ ...bookingForm, rentalDays: Math.max(1, Number(e.target.value) || 1) })}
                     required
                   />
                 </div>
@@ -228,14 +304,17 @@ export default function EquipmentRental() {
                   className="w-4 h-4 text-primary"
                 />
                 <label htmlFor="operator" className="text-xs text-text-primary">
-                  Request certified operator (+₹{bookingModal.operatorChargePerDay}/day)
+                  Request certified operator (+₹{bookingModal.operatorChargePerDay?.toLocaleString('en-IN')}/day)
                 </label>
               </div>
 
               <div className="p-4 rounded-xl bg-bg-surface border border-border flex justify-between items-center my-4">
                 <span className="text-xs font-bold text-text-muted">Total Estimated Amount</span>
                 <span className="text-2xl font-black text-gold">
-                  ₹{(bookingModal.dailyRate * bookingForm.rentalDays + (bookingForm.needOperator ? bookingModal.operatorChargePerDay * bookingForm.rentalDays : 0)).toLocaleString()}
+                  ₹{(
+                    bookingModal.dailyRate * bookingForm.rentalDays +
+                    (bookingForm.needOperator ? bookingModal.operatorChargePerDay * bookingForm.rentalDays : 0)
+                  ).toLocaleString('en-IN')}
                 </span>
               </div>
 
@@ -243,8 +322,8 @@ export default function EquipmentRental() {
                 <button type="button" onClick={() => setBookingModal(null)} className="btn btn-secondary">
                   Cancel
                 </button>
-                <button type="submit" className="btn btn-primary">
-                  Confirm Booking & Pay
+                <button type="submit" disabled={submitting} className="btn btn-primary">
+                  {submitting ? 'Booking...' : 'Confirm Booking'}
                 </button>
               </div>
             </form>

@@ -105,7 +105,7 @@ export const getCases = asyncHandler(async (req, res) => {
 
 // POST /api/v1/cases (Farmer submits problem)
 export const createCase = asyncHandler(async (req, res) => {
-  const { title, category, cropOrAnimal, description, symptoms, images, imageUrls, location } = req.body;
+  const { title, category, cropOrAnimal, description, symptoms, images, imageUrls, location, targetInstitution } = req.body;
   const userId = req.user._id || req.user.id;
 
   const newCase = await CaseStudy.create({
@@ -119,6 +119,19 @@ export const createCase = asyncHandler(async (req, res) => {
     images: images || imageUrls || [],
     imageUrls: imageUrls || images || [],
     location: location || { state: "Karnataka", district: "Mysuru" },
+    targetInstitution: targetInstitution?.institutionName
+      ? {
+          institutionId: targetInstitution.institutionId || undefined,
+          institutionCode: targetInstitution.institutionCode || "",
+          institutionName: targetInstitution.institutionName,
+          institutionType: targetInstitution.institutionType || "",
+          state: targetInstitution.state || "",
+          district: targetInstitution.district || "",
+          officialWebsite: targetInstitution.officialWebsite || "",
+          officialEmail: targetInstitution.officialEmail || "",
+          officialPhone: targetInstitution.officialPhone || "",
+        }
+      : undefined,
     status: "Open For Student Study",
   });
 

@@ -17,6 +17,55 @@ import {
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useVoiceAssistant } from '../../hooks/useVoiceAssistant';
+import TreatmentPanel from '../../components/treatment/TreatmentPanel';
+
+const STANDARD_UPLOAD_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+async function normalizeImageForUpload(inputFile) {
+  const mime = (inputFile?.type || '').toLowerCase();
+  if (STANDARD_UPLOAD_TYPES.has(mime)) {
+    return inputFile;
+  }
+
+  // Convert AVIF / JFIF / BMP / GIF / TIFF / etc. to JPEG via browser canvas
+  // so it works reliably even against older Pillow/backend builds.
+  return new Promise((resolve) => {
+    const objectUrl = URL.createObjectURL(inputFile);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob(
+          (blob) => {
+            URL.revokeObjectURL(objectUrl);
+            if (blob) {
+              const baseName = (inputFile.name || 'leaf').replace(/\.[^.]+$/, '');
+              resolve(new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' }));
+            } else {
+              resolve(inputFile);
+            }
+          },
+          'image/jpeg',
+          0.93
+        );
+      } catch {
+        URL.revokeObjectURL(objectUrl);
+        resolve(inputFile);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(inputFile);
+    };
+    img.src = objectUrl;
+  });
+}
 
 export default function AIDiagnosis() {
   const [file, setFile] = useState(null);
@@ -106,11 +155,12 @@ export default function AIDiagnosis() {
     );
   };
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     const selected = e.target.files[0];
     if (selected) {
-      setFile(selected);
-      setPreview(URL.createObjectURL(selected));
+      const normalized = await normalizeImageForUpload(selected);
+      setFile(normalized);
+      setPreview(URL.createObjectURL(normalized));
       setResult(null);
       setQualityError(null);
       setServiceError(null);
@@ -126,8 +176,9 @@ export default function AIDiagnosis() {
     setLoading(true);
     setQualityError(null);
     setServiceError(null);
+    const uploadFile = await normalizeImageForUpload(file);
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('file', uploadFile, uploadFile.name || 'leaf.jpg');
 
     try {
       const { data } = await api.post('/disease/detect', formData, {
@@ -443,6 +494,18 @@ export default function AIDiagnosis() {
           )}
         </div>
       </div>
+
+      {/* Source-Verified Treatment & Management Plan */}
+      {result && (
+        <div className="mb-10 fade-in">
+          <TreatmentPanel
+            plan={result.treatmentPlan || null}
+            predictedDisease={result.potentialDisease}
+            confidence={result.calibratedConfidence}
+            isUnknown={result.isUnknown}
+          />
+        </div>
+      )}
 
       {/* Live Surveillance History */}
       {recentScans.length > 0 && (

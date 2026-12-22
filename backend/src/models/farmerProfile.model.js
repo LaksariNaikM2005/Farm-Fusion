@@ -66,7 +66,6 @@ const farmerProfileSchema = new mongoose.Schema(
     ],
     currentCrops: [{ type: String }],
     previousCrops: [{ type: String }],
-    sustainabilityScore: { type: Number, min: 0, max: 100, default: 75 },
     isProfileComplete: { type: Boolean, default: false },
   },
   { timestamps: true }

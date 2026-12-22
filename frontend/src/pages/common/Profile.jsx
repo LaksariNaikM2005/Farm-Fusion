@@ -14,6 +14,7 @@ export default function Profile() {
   const isSpecialist = ['expert', 'professor', 'scientist'].includes((user?.role || '').toLowerCase());
   const isStudent = (user?.role || '').toLowerCase() === 'student';
   const isInstitutionalRole = isStudent || isSpecialist;
+  const [avatarPreview, setAvatarPreview] = useState(user?.profileImage || '');
   const [formData, setFormData] = useState({
     name: displayName,
     phone: user?.phone || '',
@@ -22,7 +23,24 @@ export default function Profile() {
     specialization: user?.specialization || '',
     experience: user?.experience || '',
     consultationFee: user?.consultationFee || '',
+    profileImage: user?.profileImage || '',
   });
+
+  useEffect(() => {
+    if (!user) return;
+    setFormData((prev) => ({
+      ...prev,
+      name: user.name || user.fullName || prev.name,
+      phone: user.phone ?? prev.phone,
+      location: user.location ?? prev.location,
+      bio: user.bio ?? prev.bio,
+      specialization: user.specialization ?? prev.specialization,
+      experience: user.experience ?? prev.experience,
+      consultationFee: user.consultationFee ?? prev.consultationFee,
+      profileImage: user.profileImage ?? prev.profileImage,
+    }));
+    if (user.profileImage) setAvatarPreview(user.profileImage);
+  }, [user]);
   const [selectedInstitution, setSelectedInstitution] = useState(
     user?.institutionId
       ? { _id: user.institutionId, institution_id: user.institutionCode, institution_name: user.institutionName || '' }
@@ -65,15 +83,37 @@ export default function Profile() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleAvatarChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select a valid image file (JPG, PNG, WEBP).');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('Profile photo must be smaller than 2 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      setAvatarPreview(dataUrl);
+      setFormData((prev) => ({ ...prev, profileImage: dataUrl }));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
       const { data } = await api.put('/auth/update-profile', formData);
-      dispatch(updateUser(data.user));
+      if (data?.user) {
+        dispatch(updateUser(data.user));
+      }
       toast.success('Profile updated successfully!');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to update profile');
+      toast.error(err.response?.data?.error?.message || err.response?.data?.message || 'Failed to update profile');
     } finally { 
       setLoading(false);
     }
@@ -126,15 +166,15 @@ export default function Profile() {
           <div className="card text-center sticky top-24">
             <div className="relative w-32 h-32 mx-auto mb-6 group">
               <div className="w-full h-full rounded-full bg-primary-glow border-4 border-primary/20 flex items-center justify-center text-5xl font-black text-primary-light overflow-hidden">
-                {user?.profileImage ? (
-                  <img src={user.profileImage} alt={displayName} className="w-full h-full object-cover" />
+                {avatarPreview || user?.profileImage ? (
+                  <img src={avatarPreview || user.profileImage} alt={displayName} className="w-full h-full object-cover" />
                 ) : (
                   (displayName || 'U')[0]?.toUpperCase()
                 )}
               </div>
-              <label className="absolute bottom-0 right-0 w-10 h-10 bg-gold rounded-full flex items-center justify-center text-white cursor-pointer hover:scale-110 transition shadow-lg">
+              <label className="absolute bottom-0 right-0 w-10 h-10 bg-gold rounded-full flex items-center justify-center text-white cursor-pointer hover:scale-110 transition shadow-lg" title="Upload profile photo (max 2 MB)">
                 <FaCamera size={16} />
-                <input type="file" className="hidden" />
+                <input type="file" accept="image/*" onChange={handleAvatarChange} className="hidden" />
               </label>
             </div>
             

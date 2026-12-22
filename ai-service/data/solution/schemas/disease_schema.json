@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farmfusion.local/schemas/disease_schema.json",
+  "title": "Farm Fusion Disease Class Record",
+  "type": "object",
+  "required": [
+    "disease_id",
+    "dataset_class_name",
+    "crop",
+    "disease_name",
+    "category",
+    "in_splits_v3",
+    "dataset_stats",
+    "taxonomy_flags"
+  ],
+  "properties": {
+    "disease_id": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+    "dataset_class_name": { "type": "string", "minLength": 1 },
+    "crop": { "type": "string", "minLength": 1 },
+    "disease_name": { "type": "string", "minLength": 1 },
+    "scientific_name": { "type": ["string", "null"] },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Fungal Disease",
+        "Bacterial Disease",
+        "Viral Disease",
+        "Oomycete Disease",
+        "Insect Pest",
+        "Mite Pest",
+        "Pest Damage Symptoms",
+        "Healthy",
+        "Unknown / Uncertain"
+      ]
+    },
+    "in_splits_v3": { "type": "boolean" },
+    "splits_v3_index": { "type": ["integer", "null"], "minimum": 0 },
+    "dataset_stats": {
+      "type": "object",
+      "required": ["raw_train", "raw_valid", "raw_overlap", "splits_v3_unique"],
+      "properties": {
+        "raw_train": { "type": "integer", "minimum": 0 },
+        "raw_valid": { "type": "integer", "minimum": 0 },
+        "raw_overlap": { "type": "integer", "minimum": 0 },
+        "splits_v3_unique": { "type": "integer", "minimum": 0 },
+        "splits_v3_train": { "type": "integer", "minimum": 0 },
+        "splits_v3_val": { "type": "integer", "minimum": 0 },
+        "splits_v3_test": { "type": "integer", "minimum": 0 },
+        "source_dataset": { "type": "string" }
+      }
+    },
+    "taxonomy_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "related_classes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

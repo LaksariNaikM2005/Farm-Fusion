@@ -4,6 +4,7 @@ import {
   getMyAppointments,
   getAppointmentById,
   updateAppointmentStatus,
+  shareAppointmentWhatsApp,
   submitReview,
   getMessages,
   sendMessage,
@@ -20,6 +21,7 @@ router.get("/appointments", getMyAppointments);
 router.get("/appointments/:id", getAppointmentById);
 router.patch("/appointments/:id/status", updateAppointmentStatus);
 router.put("/appointments/:id/status", updateAppointmentStatus);
+router.post("/appointments/:id/share-whatsapp", shareAppointmentWhatsApp);
 router.post("/appointments/:id/review", submitReview);
 
 router.post("/", bookAppointment);
@@ -27,6 +29,7 @@ router.get("/", getMyAppointments);
 router.get("/:id", getAppointmentById);
 router.patch("/:id/status", updateAppointmentStatus);
 router.put("/:id/status", updateAppointmentStatus);
+router.post("/:id/share-whatsapp", shareAppointmentWhatsApp);
 router.post("/:id/review", submitReview);
 
 // Chat & Messages

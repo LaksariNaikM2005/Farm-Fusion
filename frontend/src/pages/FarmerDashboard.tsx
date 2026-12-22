@@ -65,9 +65,6 @@ const FarmerDashboard: React.FC = () => {
   const [farmName, setFarmName] = useState("");
   const [farmAcreage, setFarmAcreage] = useState("");
 
-  // Eco-Index Sustainability State
-  const [ecoIndex, setEcoIndex] = useState<any>(null);
-
   // Margin & Break-Even Calculator State
   const [calcArea, setCalcArea] = useState<number>(2.5);
   const [calcYield, setCalcYield] = useState<number>(20); // quintals/acre
@@ -168,13 +165,6 @@ const FarmerDashboard: React.FC = () => {
         if (data.success) setDiagnosisHistory(data.data?.items || []);
       })
       .catch((e) => console.warn("Could not load diagnoses", e));
-
-    fetch(`${baseUrl}/farmer-profile/eco-index`, { headers: { Authorization: `Bearer ${token}` } })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.success) setEcoIndex(data.ecoScore);
-      })
-      .catch((e) => console.warn("Could not load eco-index", e));
   }, []);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {

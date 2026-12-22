@@ -16,6 +16,12 @@ const schemeSchema = new mongoose.Schema(
       enum: ["subsidy", "loan", "insurance", "training", "equipment", "crop_support", "market", "other"],
       default: "other",
     },
+    schemeType: {
+      type: String,
+      enum: ["GOVT", "PRIVATE", "PUBLIC_PRIVATE"],
+      default: "GOVT",
+      index: true,
+    },
     state: { type: String, default: "All India" },
     applicableStates: [{ type: String, default: "All India" }],
     applicableCrops: [{ type: String, default: "All" }],

@@ -56,6 +56,17 @@ const caseStudySchema = new mongoose.Schema(
       state: { type: String, default: "Karnataka" },
       district: { type: String, default: "Mysuru" },
     },
+    targetInstitution: {
+      institutionId: { type: mongoose.Schema.Types.ObjectId, ref: "Institution" },
+      institutionCode: { type: String, trim: true },
+      institutionName: { type: String, trim: true },
+      institutionType: { type: String, trim: true },
+      state: { type: String, trim: true },
+      district: { type: String, trim: true },
+      officialWebsite: { type: String, trim: true },
+      officialEmail: { type: String, trim: true },
+      officialPhone: { type: String, trim: true },
+    },
     status: {
       type: String,
       default: "Open For Student Study",

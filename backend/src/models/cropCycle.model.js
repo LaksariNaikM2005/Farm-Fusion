@@ -55,11 +55,32 @@ const cropCycleSchema = new mongoose.Schema(
       enum: ["ACTIVE", "COMPLETED", "ABANDONED"],
       default: "ACTIVE",
     },
+
+    // Automated SMS reminder configuration & schedule
+    smsEnabled: { type: Boolean, default: true },
+    smsPhone: { type: String, trim: true, default: "" },
+    smsReminders: [
+      {
+        stage: { type: String, enum: CROP_STAGES, required: true },
+        scheduledFor: { type: Date, required: true },
+        message: { type: String, required: true, trim: true },
+        status: {
+          type: String,
+          enum: ["PENDING", "SENT", "LOGGED_NO_PROVIDER", "FAILED", "CANCELLED"],
+          default: "PENDING",
+        },
+        provider: { type: String, default: "PREVIEW_LOG" },
+        providerMessageId: { type: String, default: "" },
+        error: { type: String, default: "" },
+        sentAt: { type: Date },
+      },
+    ],
   },
   { timestamps: true }
 );
 
 cropCycleSchema.index({ plotId: 1, status: 1 });
 cropCycleSchema.index({ farmerId: 1, createdAt: -1 });
+cropCycleSchema.index({ status: 1, "smsReminders.status": 1, "smsReminders.scheduledFor": 1 });
 
 export default mongoose.model("CropCycle", cropCycleSchema);

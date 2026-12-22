@@ -93,7 +93,6 @@ export default function FarmerHome() {
     { to: '/farmer/lifecycle', label: t.farmLifecycle, desc: t.farmLifecycleDesc, icon: <FaSeedling />, color: 'primary' },
     { to: '/farmer/expenses', label: t.expenses, desc: t.expensesDesc, icon: <FaFileInvoiceDollar />, color: 'gold' },
     { to: '/farmer/analytics', label: 'Farm Analytics', desc: 'ROI, cost per acre & yield charts', icon: <FaChartLine />, color: 'info' },
-    { to: '/farmer/sustainability', label: t.sustainability, desc: t.sustainabilityDesc, icon: <FaLeaf />, color: 'primary' },
     { to: '/farmer/equipment', label: t.equipmentRental, desc: t.equipmentRentalDesc, icon: <FaTractor />, color: 'gold' },
     { to: '/farmer/veterinary', label: t.veterinaryCare, desc: t.veterinaryCareDesc, icon: <FaHeartbeat />, color: 'danger' },
   ];

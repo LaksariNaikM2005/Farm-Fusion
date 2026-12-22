@@ -1,0 +1,56 @@
+FARM FUSION - COMPLETE REPOSITORY ANALYSIS SUMMARY
+Repository: https://github.com/LaksariNaikM2005/Farm-Fusion.git
+Project Guide: Prof. Hiranmani Bala
+Inspection Date: 03 Dec 2026
+Project Status: ONGOING DEVELOPMENT (Not production-ready for unconstrained public field deployment)
+
+1. VERIFIED TECHNOLOGY STACK
+- Frontend (frontend/package.json): React 18.3.0, Vite 8.3.8, TypeScript/JSX, Tailwind CSS 3.4.4, Redux Toolkit 2.11.2, React Router DOM 7.18.6, Axios 1.7.2, Recharts 2.13.3, react-icons 5.6.0, socket.io-client 4.8.4, simple-peer 9.11.1, @stripe/stripe-js. (Note: README claims TanStack Query, React Hook Form, Lucide Icons — NOT installed.)
+- Backend (backend/package.json): Node.js, Express 4.19.2, Mongoose 8.5.1, Socket.IO 4.8.4, Stripe 17.5.0, Multer 1.4.5-lts.1, Helmet 7.1.0, express-rate-limit 6.10.1, jsonwebtoken 9.0.2, bcryptjs 2.4.3, Joi/Zod. (Note: Cloudinary SDK NOT installed.)
+- AI/ML Service (ai-service/requirements.txt): Python 3.11, FastAPI v3.0.0, timm>=1.0.0, ultralytics>=8.3.0, opencv-python-headless, scikit-learn>=1.5.0, scipy, pandas, pytest. (Note: sentence-transformers & vector_store/ NOT present.)
+
+2. ARCHITECTURE & SCALE
+- Frontend: 58 page files under frontend/src/pages/ with role normalization (farmer, student, expert/professor/scientist -> /expert/*, admin/builder_admin/client_admin -> /admin/*).
+- Backend: 36 Mongoose models, 28 controllers, 28 route modules mounted at /api/v1/* + Socket.IO + 45s monitoringEngine.service.js loop.
+- AI Service: FastAPI endpoints on :8000 local (:2025 Docker) for disease diagnosis (/api/v1/disease/predict), crop suitability (/api/v1/crop/predict), and grounded copilot (/api/v1/copilot/chat).
+
+3. MODULE STATUS CLASSIFICATION (CATEGORIES A-E)
+A. IMPLEMENTED & D. TESTED/VERIFIED:
+  - Auth, JWT, Invitation lockouts, AuditLog & 7-role RBAC (loginAuth 3/3, onboardingSecurity 6/6, adminCodeAndReset 7/7)
+  - Socket.IO & WebRTC Signaling (socket.test.js 5/5)
+  - Soil Passport, 8-Stage CropCycle & Financial ROI (milestone2.test.js 3/3)
+  - Plant Disease Pipeline: YOLOv8 ROI (90.33% mAP@50) + calibrated EfficientNet-B3 (99.57% test acc, ECE 0.00166, T=0.6079), HTTP 503/422 gates, Grad-CAM, ICAR guidance, expert escalation (pytest 7/7, e2eVerification 19/19, milestone3 3/3)
+  - Livestock & Veterinary records + Education Courses/Quizzes/Tripartite Case Studies (milestone4 passed, e2eVerification passed)
+  - Institutional Directory, Geospatial filters & Verification workflow (institutions.test.js passed)
+  - Community Forum & Notifications + Moderation (milestone5 passed)
+  - Crop Suitability 11-feature engine (pytest verified)
+  - Equipment Rental & Conflict Booking + Real-Time 45s Climate/Pest Monitoring
+
+B. PARTIALLY IMPLEMENTED:
+  - Agricultural Marketplace / Stripe Payments: order.controller.js uses real Stripe webhooks; marketplace.controller.js still generates synthetic CS_ IDs with signature verification commented out; placeholder via.placeholder.com image fallbacks.
+  - Agricultural AI Copilot (RAG): Works with bilingual backend intent routing and strict INSUFFICIENT_EVIDENCE abstention, but searches 8 inline lexical bulletins rather than persistent vector embeddings (vector_store/ missing).
+  - Specialist Portals & Frontend Splitting: Professor and Scientist roles share /expert/* UI without separate dedicated views; 57 of 58 pages eagerly bundled (1,257.18 kB).
+  - External Weather & APMC Feeds: 10m/60m volatile in-memory Map caches & predefined urban CITIES lookup limit arbitrary rural geolocation.
+  - Disease Diagnosis Generalization & Severity: PlantDoc field accuracy is 21.02% (EfficientNet-B3) / 28.11% (ConvNeXt-Tiny); severity returns UNAVAILABLE_NO_LABELLED_SEVERITY_DATA.
+
+C. PLANNED:
+  - Wild-field Indian crop dataset expansion, annotated severity dataset, persistent vector_store/ RAG, cloud object storage, dedicated Professor/Scientist dashboards, live Chrome QA across user accounts.
+
+E. DOCUMENTED BUT STALE / UNVERIFIED IN SOURCE:
+  - docs/API.md & docs/ARCHITECTURE.md cite Express :5000 & React 19 (actual :4000 & React 18).
+  - docs/TESTING.md & docs/AI_ARCHITECTURE.md cite server.js & farmfusion_v1.pt (superseded by src/app.js & efficientnet_b3_disease_v3.pt).
+  - README claims TanStack Query, React Hook Form, Lucide Icons, Sentence-Transformers, Cloudinary (none installed).
+
+4. RECENT FIXES APPLIED ON 03 DEC 2026
+- Fixed README.md Python venv + python -m uvicorn (:8000) guidance for Windows Application Control.
+- Created backend/scripts/createBuilderAdmin.js wrapper fixing onboardingSecurity.test.js (6/6 passed).
+- Fixed docker-compose.yml MONGO_URI -> MONGODB_URI and parameterized JWT_SECRET.
+- Fixed .github/workflows/ci.yml ports, MONGODB_URI, npm test, and python -m pytest.
+- Added ALLOWED_ORIGINS env config + fixed HTTP_422_UNPROCESSABLE_CONTENT deprecation in ai-service/src/main.py.
+- Fixed backend/tests/e2eVerification.test.js Stage 2 quality-gate + sample leaf checks (19/19 passed).
+
+5. BLOCKERS BEFORE PUBLIC DEPLOYMENT
+1. Lab-to-field domain shift (21.02% PlantDoc accuracy) requires expert-review guardrails/disclaimers.
+2. Unmerged marketplace.controller.js webhook handling & local image storage.
+3. Pending git push outside IDE proxy (SEC_E_UNTRUSTED_ROOT) and pending live Chrome UI test (awaiting chrome://inspect/#remote-debugging).
+4. Hosted production env setup (VITE_API_URL, ALLOWED_ORIGINS, rotated JWT_SECRET, Stripe keys).

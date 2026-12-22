@@ -39,11 +39,33 @@ export default function AICopilot() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
+  const handleSendRef = useRef(null);
+  const langRef = useRef('en');
+  const autoSpeakRef = useRef(true);
 
-  const handleSend = async (userQuery) => {
+  const voice = useVoiceAssistant({
+    initialLang: 'en',
+    onFinalTranscript: (finalText, activeLang) => {
+      if (finalText.trim() && handleSendRef.current) {
+        setInput(finalText);
+        handleSendRef.current(finalText, activeLang);
+      }
+    },
+  });
+
+  useEffect(() => {
+    langRef.current = voice.lang;
+  }, [voice.lang]);
+
+  useEffect(() => {
+    autoSpeakRef.current = voice.autoSpeak;
+  }, [voice.autoSpeak]);
+
+  const handleSend = async (userQuery, overrideLang) => {
     const q = (userQuery ?? input).trim();
     if (!q) return;
 
+    const activeLang = overrideLang || langRef.current || 'en';
     const userMsg = { role: 'user', content: q };
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
@@ -52,7 +74,7 @@ export default function AICopilot() {
     try {
       const { data } = await api.post('/ai/copilot', {
         query: q,
-        language: voice.lang,
+        language: activeLang,
       });
       if (data.success) {
         const answerText = data.response?.answer || data.answer;
@@ -69,32 +91,29 @@ export default function AICopilot() {
           },
         ]);
 
-        if (voice.autoSpeak && answerText) {
-          voice.speak(answerText, voice.lang);
+        if (autoSpeakRef.current && answerText) {
+          voice.speak(answerText, activeLang);
         }
       }
     } catch (err) {
-      toast.error('Failed to get answer from AI Copilot');
+      const msg =
+        err?.response?.data?.error?.message ||
+        err?.response?.data?.message ||
+        'Failed to get answer from AI Copilot';
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
   };
 
-  const voice = useVoiceAssistant({
-    initialLang: 'en',
-    onFinalTranscript: (finalText) => {
-      if (finalText.trim()) {
-        setInput(finalText);
-        handleSend(finalText);
-      }
-    },
-  });
+  handleSendRef.current = handleSend;
 
   useEffect(() => {
-    if (voice.transcript && voice.isListening) {
-      setInput(voice.transcript);
+    if (voice.isListening) {
+      const liveText = voice.interimTranscript || voice.transcript;
+      if (liveText) setInput(liveText);
     }
-  }, [voice.transcript, voice.isListening]);
+  }, [voice.transcript, voice.interimTranscript, voice.isListening]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -251,7 +270,7 @@ export default function AICopilot() {
           {voice.isListening ? (
             <>
               <span className="text-xs text-danger-light font-bold animate-pulse">
-                ● Listening ({voice.lang.toUpperCase()})... Speak now
+                ● {voice.status === 'hearing' ? 'Hearing speech' : 'Listening'} ({voice.lang.toUpperCase()})... Speak now
               </span>
               <div className="w-40 h-2 bg-bg-surface rounded-full overflow-hidden">
                 <div
@@ -261,7 +280,21 @@ export default function AICopilot() {
               </div>
             </>
           ) : (
-            <span className="text-xs text-danger-light">{voice.micError}</span>
+            <div className="flex items-center justify-between w-full gap-3">
+              <span className="text-xs text-danger-light">{voice.micError}</span>
+              {voice.speechSupported && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    voice.clearError();
+                    voice.startListening();
+                  }}
+                  className="btn btn-outline btn-sm !py-1 !px-3 text-[11px] shrink-0"
+                >
+                  Retry Mic
+                </button>
+              )}
+            </div>
           )}
         </div>
       )}

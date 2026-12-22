@@ -70,6 +70,7 @@ export default function FarmerLayout() {
         { to: '/farmer/monitoring', label: 'Live Monitor & Auto', icon: <FaBroadcastTower />, badge: 'LIVE' },
         { to: '/farmer/copilot', label: 'AI Farmer Copilot', icon: <FaRobot /> },
         { to: '/farmer/profile', label: 'Farmer Profile & Soil', icon: <FaUserCircle /> },
+        { to: '/farmer/account', label: 'Account Settings', icon: <FaUserCircle /> },
       ],
     },
     {
@@ -86,7 +87,6 @@ export default function FarmerLayout() {
       items: [
         { to: '/farmer/expenses', label: 'Expense Tracker', icon: <FaFileInvoiceDollar /> },
         { to: '/farmer/analytics', label: 'Farm ROI Analytics', icon: <FaChartLine /> },
-        { to: '/farmer/sustainability', label: 'Sustainability Score', icon: <FaLeaf /> },
       ],
     },
     {
@@ -104,7 +104,6 @@ export default function FarmerLayout() {
       items: [
         { to: '/farmer/cases', label: 'Tripartite Case Studies', icon: <FaGraduationCap /> },
         { to: '/farmer/experts', label: 'Find Expert', icon: <FaUsers /> },
-        { to: '/farmer/institutions', label: 'Nearby Institutions', icon: <FaClipboardList /> },
         { to: '/farmer/appointments', label: 'Appointments', icon: <FaCalendarAlt /> },
         { to: '/farmer/chat', label: 'Consultation Chat', icon: <FaComments /> },
         { to: '/farmer/forum', label: 'Farmer Forum', icon: <FaClipboardList /> },

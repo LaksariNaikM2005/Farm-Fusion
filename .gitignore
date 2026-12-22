@@ -49,3 +49,9 @@ ai-service/data/datasets/institutions/raw_sources/
 ai-service/data/processed/yolo_leaf_roi/
 ai-service/data/processed/splits_v3/yolo_cls_view/
 ai-service/data/processed/splits_v3/*.csv
+
+# Local runtime MongoDB data, audit/SMS logs, and root YOLO artifacts
+data/db/
+data/logs/
+runs/
+ai-service/yolov8n-cls.pt

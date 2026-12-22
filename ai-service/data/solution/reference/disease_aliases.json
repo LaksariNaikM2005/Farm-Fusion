@@ -1,0 +1,82 @@
+{
+  "aliases": {
+    "Apple___Cedar_apple_rust/Apple___Apple_scab": "APPLE_APPLE_SCAB",
+    "AppleScab": "APPLE_APPLE_SCAB",
+    "Apple Scab": "APPLE_APPLE_SCAB",
+    "Orange___Healthy": "ORANGE_HEALTHY",
+    "Orange___healthy": "ORANGE_HEALTHY",
+    "Orange__healthy": "ORANGE_HEALTHY",
+    "Orange___Huanglongbing_(Citrus_greening)": "ORANGE_HUANGLONGBING",
+    "Citrus Greening": "ORANGE_HUANGLONGBING",
+    "HLB": "ORANGE_HUANGLONGBING",
+    "Maize/Disease/01_maydis_leaf_blight": "CORN_MAYDIS_LEAF_BLIGHT",
+    "01_maydis_leaf_blight": "CORN_MAYDIS_LEAF_BLIGHT",
+    "Southern Corn Leaf Blight": "CORN_MAYDIS_LEAF_BLIGHT",
+    "Maize/Disease/02_turcicum_leaf_blight": "CORN_TURCICUM_LEAF_BLIGHT",
+    "02_turcicum_leaf_blight": "CORN_TURCICUM_LEAF_BLIGHT",
+    "Maize/Disease/03_curvularia_leaf_spot": "CORN_CURVULARIA_LEAF_SPOT",
+    "03_curvularia_leaf_spot": "CORN_CURVULARIA_LEAF_SPOT",
+    "Maize/Disease/04_sorghum_downy_mildew": "CORN_DOWNY_MILDEW",
+    "04_sorghum_downy_mildew": "CORN_DOWNY_MILDEW",
+    "Maize/Healthy": "CORN_HEALTHY",
+    "Maize/Insect-pests/01_aphid": "CORN_APHID",
+    "01_aphid": "CORN_APHID",
+    "Maize/Insect-pests/02_fall_armyworm": "CORN_FALL_ARMYWORM",
+    "02_fall_armyworm": "CORN_FALL_ARMYWORM",
+    "Maize/Insect-pests/03_FAW_symptoms": "CORN_FALL_ARMYWORM_SYMPTOMS",
+    "03_FAW_symptoms": "CORN_FALL_ARMYWORM_SYMPTOMS",
+    "Rice/Disease/01_Bacterial_leaf_blight": "RICE_BACTERIAL_LEAF_BLIGHT",
+    "01_Bacterial_leaf_blight": "RICE_BACTERIAL_LEAF_BLIGHT",
+    "Rice/Disease/02_Brown_spot": "RICE_BROWN_SPOT",
+    "02_Brown_spot": "RICE_BROWN_SPOT",
+    "Rice/Disease/03_False_smut": "RICE_FALSE_SMUT",
+    "03_False_smut": "RICE_FALSE_SMUT",
+    "Rice/Disease/04_leaf_sheath_blight": "RICE_LEAF_SHEATH_BLIGHT",
+    "04_leaf_sheath_blight": "RICE_LEAF_SHEATH_BLIGHT",
+    "Rice/Healthy": "RICE_HEALTHY",
+    "Rice/Insect-pests/05_Leaf_folder": "RICE_LEAF_FOLDER",
+    "05_Leaf_folder": "RICE_LEAF_FOLDER",
+    "Rice/Insect-pests/06_Rice_skipper": "RICE_SKIPPER",
+    "06_Rice_skipper": "RICE_SKIPPER",
+    "Rice/Insect-pests/07_White_stem_borer": "RICE_WHITE_STEM_BORER",
+    "07_White_stem_borer": "RICE_WHITE_STEM_BORER",
+    "Rice/Insect-pests/08_Yellow_stem_borer": "RICE_YELLOW_STEM_BORER",
+    "08_Yellow_stem_borer": "RICE_YELLOW_STEM_BORER",
+    "Tomato Early Blight": "TOMATO_EARLY_BLIGHT",
+    "Tomato Late Blight": "TOMATO_LATE_BLIGHT",
+    "Tomato Leaf Curl": "TOMATO_YELLOW_LEAF_CURL_VIRUS",
+    "TYLCV": "TOMATO_YELLOW_LEAF_CURL_VIRUS",
+    "ToMV": "TOMATO_MOSAIC_VIRUS",
+    "Potato Early Blight": "POTATO_EARLY_BLIGHT",
+    "Potato Late Blight": "POTATO_LATE_BLIGHT",
+    "MODEL_OFFLINE_QUEUED_FOR_EXPERT": "UNKNOWN_OR_UNCERTAIN",
+    "UNKNOWN": "UNKNOWN_OR_UNCERTAIN",
+    "UNCERTAIN": "UNKNOWN_OR_UNCERTAIN"
+  },
+  "related_groups": [
+    {
+      "group_name": "Exserohilum turcicum maize blights (same pathogen, separate domains)",
+      "disease_ids": [
+        "CORN_NORTHERN_LEAF_BLIGHT",
+        "CORN_TURCICUM_LEAF_BLIGHT"
+      ],
+      "note": "Do not assume identical visual domain; kept separate for classification traceability."
+    },
+    {
+      "group_name": "Spodoptera frugiperda maize pest vs damage symptoms",
+      "disease_ids": [
+        "CORN_FALL_ARMYWORM",
+        "CORN_FALL_ARMYWORM_SYMPTOMS"
+      ],
+      "note": "Symptoms alone do not confirm live larvae; require whorl scouting before spraying."
+    },
+    {
+      "group_name": "Rice stem borers (distinct species, overlapping dead-heart/white-ear symptoms)",
+      "disease_ids": [
+        "RICE_WHITE_STEM_BORER",
+        "RICE_YELLOW_STEM_BORER"
+      ],
+      "note": "Adult moth wing markings distinguish S. innotata from S. incertulas."
+    }
+  ]
+}

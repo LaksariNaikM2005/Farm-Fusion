@@ -35,7 +35,7 @@ export const listProducts = asyncHandler(async (req, res) => {
     ];
   }
 
-  const numLimit = Math.min(Math.max(1, Number(limit)), 50);
+  const numLimit = Math.min(Math.max(1, Number(limit)), 250);
   const numPage = Math.max(1, Number(page));
   const skip = (numPage - 1) * numLimit;
 

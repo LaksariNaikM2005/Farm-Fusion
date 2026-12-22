@@ -33,4 +33,14 @@ export const env = {
   stripeSecretKey: process.env.STRIPE_SECRET_KEY || "",
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
   openWeatherApiKey: process.env.OPENWEATHER_API_KEY || "",
+  // Optional SMS / WhatsApp providers (falls back cleanly to DRY_RUN_LOGGED / Click-to-Chat)
+  twilioAccountSid: process.env.TWILIO_ACCOUNT_SID || "",
+  twilioAuthToken: process.env.TWILIO_AUTH_TOKEN || "",
+  twilioFromNumber: process.env.TWILIO_FROM_NUMBER || "",
+  msg91AuthKey: process.env.MSG91_AUTH_KEY || "",
+  msg91SenderId: process.env.MSG91_SENDER_ID || "FRMFZN",
+  msg91TemplateId: process.env.MSG91_TEMPLATE_ID || "",
+  whatsappAccessToken: process.env.WHATSAPP_ACCESS_TOKEN || "",
+  whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || "",
+  defaultMeetUrl: process.env.DEFAULT_GOOGLE_MEET_URL || "",
 };

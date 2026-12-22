@@ -1,0 +1,252 @@
+/* Farm Fusion — Verified Plant Disease Treatment Panel Styles */
+
+.ff-treatment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--bg-card, #111827);
+  padding: 1.5rem;
+  color: var(--text-primary, #f9fafb);
+}
+
+.ff-tp-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.ff-tp-crop {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold, #f59e0b);
+}
+
+.ff-tp-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0.15rem 0;
+  line-height: 1.25;
+}
+
+.ff-tp-sci {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted, #9ca3af);
+}
+
+.ff-tp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ff-tp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  letter-spacing: 0.03em;
+}
+
+.ff-tp-badge--verified {
+  background: rgba(22, 163, 74, 0.16);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.ff-tp-badge--university {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.35);
+}
+
+.ff-tp-badge--warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.ff-tp-badge--danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.35);
+}
+
+.ff-tp-badge--neutral {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary, #cbd5e1);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.ff-tp-alert {
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.ff-tp-alert--warning {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+
+.ff-tp-alert--danger {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+}
+
+.ff-tp-alert--info {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #bfdbfe;
+}
+
+.ff-tp-conf-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+
+.ff-tp-conf-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.35s ease;
+}
+
+.ff-tp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.ff-tp-section {
+  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.ff-tp-section-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary, #f3f4f6);
+}
+
+.ff-tp-list {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-secondary, #d1d5db);
+}
+
+.ff-tp-list li {
+  margin-bottom: 0.3rem;
+}
+
+.ff-tp-chem-card {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.06);
+  padding: 0.85rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+}
+
+.ff-tp-chem-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.ff-tp-chem-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.35rem 0.75rem;
+  color: var(--text-secondary, #d1d5db);
+  margin-bottom: 0.4rem;
+}
+
+.ff-tp-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ff-tp-source-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary, #d1d5db);
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.ff-tp-source-item:last-child {
+  border-bottom: none;
+}
+
+.ff-tp-source-link {
+  color: var(--gold, #fbbf24);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.ff-tp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.ff-tp-feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .ff-treatment-panel {
+    padding: 1rem;
+  }
+  .ff-tp-grid {
+    grid-template-columns: 1fr;
+  }
+}

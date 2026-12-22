@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import mongoose from 'mongoose';
 import FormData from 'form-data';
 import http from 'http';
@@ -61,22 +63,39 @@ async function runTests() {
 
     // 2. AI Disease Diagnosis Scan
     console.log('\n[STAGE 2] Testing YOLOv8 AI Disease Diagnosis Scanner...');
+    // First verify low-quality 1x1 image is honestly rejected with HTTP 422
     const dummyImageBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
-    const form = new FormData();
-    form.append('file', Buffer.from(dummyImageBase64, 'base64'), { filename: 'test_leaf.png', contentType: 'image/png' });
-
-    const diagRes = await fetch(`${BASE_URL}/disease/detect`, {
+    const badForm = new FormData();
+    badForm.append('file', Buffer.from(dummyImageBase64, 'base64'), { filename: 'tiny.png', contentType: 'image/png' });
+    const badDiagRes = await fetch(`${BASE_URL}/disease/detect`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${farmerToken}`,
-        ...form.getHeaders(),
+        ...badForm.getHeaders(),
       },
-      body: form.getBuffer(),
+      body: badForm.getBuffer(),
     });
-    const diagData = await diagRes.json();
-    assert('Disease scan executes via backend proxy to AI service', diagRes.status === 200 || diagRes.status === 201, JSON.stringify(diagData));
-    assert('Detection payload contains potentialDisease & confidence', diagData?.detection?.potentialDisease !== undefined, JSON.stringify(diagData));
-    assert('Detection contains scientific symptoms & protocols', Array.isArray(diagData?.detection?.symptoms) && diagData?.detection?.recommendedActions?.organic !== undefined);
+    assert('Quality gate rejects 1x1 blank leaf upload with HTTP 422', badDiagRes.status === 422, `status=${badDiagRes.status}`);
+
+    const sampleLeafPath = path.resolve('..', 'ai-service', 'data', 'raw', 'plant-diseases-dataset', 'test', 'new test', 'test', 'TomatoHealthy1.JPG');
+    if (fs.existsSync(sampleLeafPath)) {
+      const form = new FormData();
+      form.append('file', fs.readFileSync(sampleLeafPath), { filename: 'TomatoHealthy1.JPG', contentType: 'image/jpeg' });
+      const diagRes = await fetch(`${BASE_URL}/disease/detect`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${farmerToken}`,
+          ...form.getHeaders(),
+        },
+        body: form.getBuffer(),
+      });
+      const diagData = await diagRes.json();
+      assert('Disease scan executes via backend proxy to AI service', diagRes.status === 200 || diagRes.status === 201, JSON.stringify(diagData));
+      assert('Detection payload contains potentialDisease & confidence', diagData?.detection?.potentialDisease !== undefined, JSON.stringify(diagData));
+      assert('Detection contains scientific symptoms & protocols', Array.isArray(diagData?.detection?.symptoms) && diagData?.detection?.recommendedActions?.organic !== undefined);
+    } else {
+      console.log('ℹ️ Sample leaf JPEG not found locally; skipping real inference payload checks.');
+    }
 
     // 3. Forum Listing & Detail
     console.log('\n[STAGE 3] Testing Community Forum (Eliminates White Screen)...');

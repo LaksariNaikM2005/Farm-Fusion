@@ -4,9 +4,10 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 // GET /api/v1/schemes
 export const getSchemes = asyncHandler(async (req, res) => {
-  const { category, state, search } = req.query;
+  const { category, schemeType, state, search } = req.query;
   const filter = { isActive: true };
-  if (category) filter.category = category;
+  if (category && category !== "all") filter.category = category;
+  if (schemeType && schemeType !== "ALL") filter.schemeType = String(schemeType).toUpperCase();
   if (state && state !== "All") {
     filter.$or = [{ state: "All India" }, { state }, { applicableStates: { $in: ["All India", state] } }];
   }
@@ -14,6 +15,7 @@ export const getSchemes = asyncHandler(async (req, res) => {
     filter.$or = [
       { title: { $regex: search, $options: "i" } },
       { description: { $regex: search, $options: "i" } },
+      { authority: { $regex: search, $options: "i" } },
     ];
   }
 
@@ -216,7 +218,9 @@ export const matchSchemes = asyncHandler(async (req, res) => {
       _id: s._id,
       title: s.title,
       authority: s.authority || "Ministry of Agriculture, GoI",
+      schemeType: s.schemeType || "GOVT",
       category: s.category,
+      state: s.state || "All India",
       description: s.description,
       eligibility: s.eligibility,
       benefits: s.benefits,

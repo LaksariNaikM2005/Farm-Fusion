@@ -542,7 +542,7 @@ export const getExperts = asyncHandler(async (req, res) => {
     accountStatus: { $ne: "PENDING" },
     expertVerificationStatus: { $nin: ["PENDING", "REJECTED"] },
   })
-    .select("_id fullName email role specialization consultationFee rating totalReviews bio phone isAvailable isVerified expertVerificationStatus")
+    .select("_id fullName email role specialization experience location institutionName profileImage consultationFee rating totalReviews bio phone isAvailable isVerified expertVerificationStatus")
     .lean();
 
   const formatted = users.map((u) => ({
@@ -553,11 +553,15 @@ export const getExperts = asyncHandler(async (req, res) => {
     email: u.email,
     role: u.role,
     specialization: u.specialization || "General Agronomy & Crop Protection",
-    consultationFee: u.consultationFee || 250,
-    rating: u.rating || 4.9,
-    totalReviews: u.totalReviews || 24,
-    bio: u.bio || "Certified agricultural researcher and field advisor.",
-    phone: u.phone || "+91 98765 43210",
+    experience: u.experience || 10,
+    location: u.location || "India",
+    institutionName: u.institutionName || "",
+    profileImage: u.profileImage || "",
+    consultationFee: u.consultationFee ?? 0,
+    rating: u.rating || 4.8,
+    totalReviews: u.totalReviews || 0,
+    bio: u.bio || "Government-verified agricultural advisory specialist.",
+    phone: u.phone || "",
     isAvailable: u.isAvailable !== false,
     isVerified: u.expertVerificationStatus === "VERIFIED" || Boolean(u.isVerified),
   }));

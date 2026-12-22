@@ -34,10 +34,17 @@ app = FastAPI(
     version="3.0.0",
 )
 
+_cors_raw = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:8098,http://127.0.0.1:8098,http://localhost:4000,http://127.0.0.1:4000",
+)
+_cors_origins = [origin.strip() for origin in _cors_raw.split(",") if origin.strip()]
+_allow_wildcard = "*" in _cors_origins
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["*"] if _allow_wildcard else _cors_origins,
+    allow_credentials=not _allow_wildcard,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -174,14 +181,40 @@ async def predict_plant_disease(
             },
         )
 
-    allowed_mime_types = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
-    if file.content_type not in allowed_mime_types:
+    # Normalize Content-Type and support common browser/camera image formats (including AVIF/BMP/GIF/TIFF/JFIF)
+    mime_aliases = {
+        "image/jpg": "image/jpeg",
+        "image/pjpeg": "image/jpeg",
+        "image/jfif": "image/jpeg",
+        "image/x-png": "image/png",
+        "image/x-webp": "image/webp",
+        "image/x-ms-bmp": "image/bmp",
+    }
+    raw_content_type = (file.content_type or "").split(";")[0].strip().lower()
+    normalized_type = mime_aliases.get(raw_content_type, raw_content_type)
+    allowed_mime_types = {
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/avif",
+        "image/gif",
+        "image/bmp",
+        "image/tiff",
+        "application/octet-stream",
+        "",
+    }
+    if normalized_type not in allowed_mime_types:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid file type '{file.content_type}'. Supported: JPEG, PNG, WEBP.",
+            detail=f"Invalid file type '{file.content_type}'. Supported: JPEG, PNG, WEBP, AVIF, BMP, GIF, TIFF.",
         )
 
     contents = await file.read()
+    if not contents:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded image file is empty.",
+        )
     max_size_bytes = 5 * 1024 * 1024
     if len(contents) > max_size_bytes:
         raise HTTPException(
@@ -191,11 +224,20 @@ async def predict_plant_disease(
 
     from PIL import Image, UnidentifiedImageError
     try:
-        image = Image.open(io.BytesIO(contents)).convert("RGB")
+        parsed = Image.open(io.BytesIO(contents))
+        detected_format = (parsed.format or "").upper()
+        if detected_format not in {"JPEG", "JPG", "PNG", "WEBP", "MPO", "AVIF", "GIF", "BMP", "TIFF"}:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Unsupported image format '{detected_format or 'unknown'}'. Supported: JPEG, PNG, WEBP, AVIF, BMP, GIF, TIFF.",
+            )
+        image = parsed.convert("RGB")
+    except HTTPException:
+        raise
     except (UnidentifiedImageError, OSError, ValueError):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Unable to parse image file. Please provide a valid JPEG, PNG, or WEBP image.",
+            detail="Unable to parse image file. Please provide a valid JPEG, PNG, WEBP, or AVIF image.",
         )
 
     # Image Quality Gate
@@ -203,7 +245,7 @@ async def predict_plant_disease(
     if not quality_report["passed"]:
         logger.info("Rejected low-quality upload '%s': %s", file.filename, quality_report["issues"])
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={
                 "success": False,
                 "error": {

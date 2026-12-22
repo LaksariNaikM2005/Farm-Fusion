@@ -31,7 +31,6 @@ import adminRoutes from "./routes/admin.routes.js";
 import orderRoutes from "./routes/order.routes.js";
 import reviewRoutes from "./routes/review.routes.js";
 import schemeRoutes from "./routes/scheme.routes.js";
-import sustainabilityRoutes from "./routes/sustainability.routes.js";
 import caseStudyRoutes from "./routes/caseStudy.routes.js";
 import knowledgeRoutes from "./routes/knowledge.routes.js";
 import chatRoutes from "./routes/chat.routes.js";
@@ -39,7 +38,10 @@ import analyticsRoutes from "./routes/analytics.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
 import institutionRoutes from "./routes/institution.routes.js";
 import monitoringRoutes from "./routes/monitoring.routes.js";
+import createTreatmentRouter from "./routes/treatment.routes.js";
+import { requireAuthentication, optionalAuthentication, requireRole } from "./middleware/rbac.middleware.js";
 import { startRealTimeMonitoringLoop } from "./services/monitoringEngine.service.js";
+import { startLifecycleSmsScheduler } from "./services/sms.service.js";
 
 const app = express();
 const httpServer = http.createServer(app);
@@ -110,7 +112,6 @@ app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/orders", orderRoutes);
 app.use("/api/v1/reviews", reviewRoutes);
 app.use("/api/v1/schemes", schemeRoutes);
-app.use("/api/v1/sustainability", sustainabilityRoutes);
 app.use("/api/v1/cases", caseStudyRoutes);
 app.use("/api/v1/knowledge", knowledgeRoutes);
 app.use("/api/v1/chat", chatRoutes);
@@ -119,6 +120,15 @@ app.use("/api/v1/ai", aiRoutes);
 app.use("/api/v1/institutions", institutionRoutes);
 app.use("/api/v1/monitoring", monitoringRoutes);
 app.use("/api/v1/automation", monitoringRoutes);
+
+// Verified Plant Disease Treatment Solution Module
+const treatmentRoutes = createTreatmentRouter({
+  requireAuthentication,
+  optionalAuthentication,
+  requireRole,
+});
+app.use("/api/treatments", treatmentRoutes);
+app.use("/api/v1/treatments", treatmentRoutes);
 
 // Central error handling
 app.use(errorHandler);
@@ -152,6 +162,7 @@ if (process.env.NODE_ENV !== "test") {
       httpServer.listen(env.port, () => {
         console.info(`🚀 Farm Fusion Backend & Socket.IO server listening on port ${env.port}`);
         startRealTimeMonitoringLoop(45000);
+        startLifecycleSmsScheduler(60000);
       });
     })
     .catch((e) => {

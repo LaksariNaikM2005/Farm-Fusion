@@ -4,6 +4,7 @@ import CropCycle from "../models/cropCycle.model.js";
 import FarmExpense from "../models/farmExpense.model.js";
 import KnowledgeDocument from "../models/knowledgeDocument.model.js";
 import AutomationRule from "../models/automationRule.model.js";
+import Equipment from "../models/equipment.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { env } from "../config/env.js";
 import {
@@ -12,6 +13,10 @@ import {
   ensureDefaultAutomationRules,
 } from "../services/monitoringEngine.service.js";
 import { getCachedMarketRecords } from "./external.controller.js";
+
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 // POST /api/v1/ai/copilot
 export const askCopilot = asyncHandler(async (req, res) => {
@@ -46,125 +51,190 @@ export const askCopilot = asyncHandler(async (req, res) => {
   const isMarketQuery = /\b(price|mandi|market|rate|apmc|sell|tomato price|onion|potato|दाम|मंडी|ಬೆಲೆ|ಮಾರುಕಟ್ಟೆ)\b/i.test(qLower);
   const isAutomationQuery = /\b(automation|automate|auto irrigation|run rules|enable rule|trigger|drip auto|स्वचालित|ಆಟೋಮೇಷನ್)\b/i.test(qLower);
   const isMonitoringQuery = /\b(monitor|monitoring|surveillance|blight risk|sensor|moisture|live status)\b/i.test(qLower);
+  const isEquipmentQuery = /\b(equipment|tractor|harvester|drone|rent|rental|book machine|rotavator|sprayer|ट्रैक्टर|किराया|ಟ್ರ್ಯಾಕ್ಟರ್|ಬಾಡಿಗೆ)\b/i.test(qLower);
 
-  if (isAutomationQuery) {
-    await ensureDefaultAutomationRules(userId);
-    const runResult = await evaluateAutomationRulesForFarmer(userId, {
-      force: true,
-      city: locationDistrict,
-    });
-    const rules = await AutomationRule.find({ farmerId: userId }).lean();
-    const enabledCount = rules.filter((r) => r.isEnabled).length;
-    const triggeredSummary =
-      runResult.triggered.length > 0
-        ? runResult.triggered.map((t) => `• ${t.name}: ${t.message}`).join("\n")
-        : "All monitored thresholds are currently within safe limits — no emergency actions needed.";
+  if (isEquipmentQuery) {
+    try {
+      const items = await Equipment.find({ isActive: true, isAvailable: true })
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .lean();
 
-    const answer = `Automation Evaluation Complete (${enabledCount}/${rules.length} rules active for ${locationDistrict}):\n\n${triggeredSummary}`;
-    const payload = {
-      answer,
-      groundingSources: [
-        {
-          title: "Farm Fusion Real-Time Automation Engine",
-          source: "Live Telemetry & Rule Evaluator",
-          verificationLevel: "LIVE SYSTEM TELEMETRY",
-          url: "/farmer/monitoring",
-        },
-      ],
-      recommendedActions: [
-        "Open Live Monitoring & Automation Console",
-        "Check live weather forecast",
-        "Check APMC market prices",
-      ],
-      escalatedToExpert: false,
-      suggestedRoute: "/farmer/monitoring",
-      disclaimer: "Evaluated in real time against Open-Meteo weather, APMC market feed, and plot telemetry.",
-      source: "FarmFusion-Automation-Engine",
-    };
+      const summary =
+        items.length > 0
+          ? items
+              .map((item) => {
+                const rate = Math.round((item.dailyRateCents || 0) / 100);
+                const loc = [item.location?.village, item.location?.district, item.location?.state]
+                  .filter(Boolean)
+                  .join(", ");
+                return `• ${item.name} (${item.category}) — ₹${rate.toLocaleString("en-IN")}/day${loc ? ` • ${loc}` : ""}`;
+              })
+              .join("\n")
+          : "No equipment listings are currently active. Please check back in the Equipment Rental Hub.";
 
-    return res.json({ success: true, response: payload, ...payload });
-  }
-
-  if (isWeatherQuery || isMonitoringQuery) {
-    const snapshot = await getLiveTelemetrySnapshot(userId, locationDistrict);
-    const w = snapshot.weather;
-    const d = snapshot.diseaseSurveillance;
-
-    const answer =
-      `Live Microclimate & Risk Report for ${snapshot.city} (${w.dataFreshness}):\n\n` +
-      `• Condition: ${w.condition} | Temp: ${w.temperatureC}°C | Humidity: ${w.humidityPct}%\n` +
-      `• Wind: ${w.windSpeedKmh} km/h | Current Rain: ${w.precipitationMm} mm (72h Rain Outlook: ${w.next72hRainMm} mm)\n` +
-      `• Spray Window: ${w.sprayWindowStatus} | Irrigation Status: ${w.irrigationStatus} (Est. Soil Moisture: ${snapshot.soilAndCrop.estimatedSoilMoisturePct}%)\n` +
-      `• Disease Risk Radar: Fungal Blight Risk ${d.blightRiskScore}% | Pest Risk ${d.pestRiskScore}%\n\n` +
-      `Advisory: ${w.advisories.join(" ")}`;
-
-    const payload = {
-      answer,
-      groundingSources: [
-        {
-          title: "Open-Meteo High-Resolution Agricultural Weather Feed",
-          source: "Live Microclimate & Pathology Risk Model",
-          verificationLevel: "LIVE TELEMETRY",
-          url: "/farmer/monitoring",
-        },
-      ],
-      recommendedActions: [
-        "Open Live Monitoring & Automation",
-        "Run automation rules now",
-        "Open AI Disease Scanner",
-      ],
-      escalatedToExpert: d.blightRiskScore >= 75,
-      suggestedRoute: "/farmer/monitoring",
-      disclaimer: "Real-time weather telemetry via Open-Meteo combined with ICAR fungal blight thresholds.",
-      source: "FarmFusion-Live-Telemetry",
-    };
-
-    return res.json({ success: true, response: payload, ...payload });
-  }
-
-  if (isMarketQuery) {
-    const { records } = getCachedMarketRecords();
-    const knownCommodities = ["Tomato", "Potato", "Onion", "Green Chilli", "Apple", "Brinjal", "Cauliflower", "Cabbage", "Rice", "Wheat", "Soyabean"];
-    const matchedCommodity = knownCommodities.find((c) => qLower.includes(c.toLowerCase())) || activeCrop;
-    const matches = records.filter((r) => r.commodity.toLowerCase().includes(matchedCommodity.toLowerCase()));
-
-    if (matches.length > 0) {
-      const avgModal = Math.round(matches.reduce((s, r) => s + r.modalPrice, 0) / matches.length);
-      const minP = Math.min(...matches.map((r) => r.minPrice || r.modalPrice));
-      const maxP = Math.max(...matches.map((r) => r.maxPrice || r.modalPrice));
-      const topMandis = [...matches]
-        .sort((a, b) => b.modalPrice - a.modalPrice)
-        .slice(0, 3)
-        .map((m) => `• ${m.market} (${m.district}, ${m.state}): ₹${m.modalPrice}/Qtl`)
-        .join("\n");
-
-      const answer =
-        `Live APMC Market Intelligence for ${matchedCommodity} (${matches.length} mandis reporting):\n\n` +
-        `• Average Modal Price: ₹${avgModal.toLocaleString()}/Quintal (₹${(avgModal / 100).toFixed(1)}/kg)\n` +
-        `• Price Range: ₹${minP.toLocaleString()} – ₹${maxP.toLocaleString()} per Quintal\n\n` +
-        `Top Paying Markets:\n${topMandis}`;
-
+      const answer = `Available Agricultural Equipment for Rent (${items.length} listing${items.length === 1 ? "" : "s"}):\n\n${summary}\n\nCertified operators are available for an additional ₹500/day.`;
       const payload = {
         answer,
+        language,
         groundingSources: [
           {
-            title: "AGMARKNET / Daily APMC Mandi Price Dataset",
-            source: "Directorate of Marketing & Inspection (GoI)",
-            verificationLevel: "VERIFIED APMC FEED",
-            url: "/farmer/market-intelligence",
+            title: "Farm Fusion Equipment Rental Catalog",
+            source: "Live Rental Inventory",
+            verificationLevel: "LIVE INVENTORY",
+            url: "/farmer/equipment",
           },
         ],
         recommendedActions: [
-          "Open APMC Market Intelligence",
-          "Set a market price alert automation",
+          "Check live weather and blight risk",
+          "What is today Tomato mandi price?",
         ],
         escalatedToExpert: false,
-        suggestedRoute: "/farmer/market-intelligence",
-        disclaimer: "Indicative APMC modal rates from verified daily market records.",
-        source: "FarmFusion-Market-Intelligence",
+        suggestedRoute: "/farmer/equipment",
+        disclaimer: "Rates shown are daily rental charges excluding optional operator fee (₹500/day).",
+        source: "FarmFusion-Equipment-Hub",
       };
 
       return res.json({ success: true, response: payload, ...payload });
+    } catch (err) {
+      console.warn("Equipment lookup failed in copilot:", err.message);
+    }
+  }
+
+  if (isAutomationQuery) {
+    try {
+      await ensureDefaultAutomationRules(userId);
+      const runResult = await evaluateAutomationRulesForFarmer(userId, {
+        force: true,
+        city: locationDistrict,
+      });
+      const rules = await AutomationRule.find({ farmerId: userId }).lean();
+      const enabledCount = rules.filter((r) => r.isEnabled).length;
+      const triggeredSummary =
+        runResult.triggered.length > 0
+          ? runResult.triggered.map((t) => `• ${t.name}: ${t.message}`).join("\n")
+          : "All monitored thresholds are currently within safe limits — no emergency actions needed.";
+
+      const answer = `Automation Evaluation Complete (${enabledCount}/${rules.length} rules active for ${locationDistrict}):\n\n${triggeredSummary}`;
+      const payload = {
+        answer,
+        language,
+        groundingSources: [
+          {
+            title: "Farm Fusion Real-Time Automation Engine",
+            source: "Live Telemetry & Rule Evaluator",
+            verificationLevel: "LIVE SYSTEM TELEMETRY",
+            url: "/farmer/monitoring",
+          },
+        ],
+        recommendedActions: [
+          "Open Live Monitoring & Automation Console",
+          "Check live weather forecast",
+          "Check APMC market prices",
+        ],
+        escalatedToExpert: false,
+        suggestedRoute: "/farmer/monitoring",
+        disclaimer: "Evaluated in real time against Open-Meteo weather, APMC market feed, and plot telemetry.",
+        source: "FarmFusion-Automation-Engine",
+      };
+
+      return res.json({ success: true, response: payload, ...payload });
+    } catch (err) {
+      console.warn("Automation evaluation failed in copilot:", err.message);
+    }
+  }
+
+  if (isWeatherQuery || isMonitoringQuery) {
+    try {
+      const snapshot = await getLiveTelemetrySnapshot(userId, locationDistrict);
+      const w = snapshot.weather;
+      const d = snapshot.diseaseSurveillance;
+
+      const answer =
+        `Live Microclimate & Risk Report for ${snapshot.city} (${w.dataFreshness}):\n\n` +
+        `• Condition: ${w.condition} | Temp: ${w.temperatureC}°C | Humidity: ${w.humidityPct}%\n` +
+        `• Wind: ${w.windSpeedKmh} km/h | Current Rain: ${w.precipitationMm} mm (72h Rain Outlook: ${w.next72hRainMm} mm)\n` +
+        `• Spray Window: ${w.sprayWindowStatus} | Irrigation Status: ${w.irrigationStatus} (Est. Soil Moisture: ${snapshot.soilAndCrop.estimatedSoilMoisturePct}%)\n` +
+        `• Disease Risk Radar: Fungal Blight Risk ${d.blightRiskScore}% | Pest Risk ${d.pestRiskScore}%\n\n` +
+        `Advisory: ${(w.advisories || []).join(" ")}`;
+
+      const payload = {
+        answer,
+        language,
+        groundingSources: [
+          {
+            title: "Open-Meteo High-Resolution Agricultural Weather Feed",
+            source: "Live Microclimate & Pathology Risk Model",
+            verificationLevel: "LIVE TELEMETRY",
+            url: "/farmer/monitoring",
+          },
+        ],
+        recommendedActions: [
+          "Open Live Monitoring & Automation",
+          "Run automation rules now",
+          "Open AI Disease Scanner",
+        ],
+        escalatedToExpert: d.blightRiskScore >= 75,
+        suggestedRoute: "/farmer/monitoring",
+        disclaimer: "Real-time weather telemetry via Open-Meteo combined with ICAR fungal blight thresholds.",
+        source: "FarmFusion-Live-Telemetry",
+      };
+
+      return res.json({ success: true, response: payload, ...payload });
+    } catch (err) {
+      console.warn("Live telemetry failed in copilot:", err.message);
+    }
+  }
+
+  if (isMarketQuery) {
+    try {
+      const marketData = getCachedMarketRecords();
+      const records = Array.isArray(marketData?.records) ? marketData.records : [];
+      const knownCommodities = ["Tomato", "Potato", "Onion", "Green Chilli", "Apple", "Brinjal", "Cauliflower", "Cabbage", "Rice", "Wheat", "Soyabean"];
+      const matchedCommodity = knownCommodities.find((c) => qLower.includes(c.toLowerCase())) || activeCrop;
+      const matches = records.filter((r) => (r.commodity || "").toLowerCase().includes(matchedCommodity.toLowerCase()));
+
+      if (matches.length > 0) {
+        const avgModal = Math.round(matches.reduce((s, r) => s + r.modalPrice, 0) / matches.length);
+        const minP = Math.min(...matches.map((r) => r.minPrice || r.modalPrice));
+        const maxP = Math.max(...matches.map((r) => r.maxPrice || r.modalPrice));
+        const topMandis = [...matches]
+          .sort((a, b) => b.modalPrice - a.modalPrice)
+          .slice(0, 3)
+          .map((m) => `• ${m.market} (${m.district}, ${m.state}): ₹${m.modalPrice}/Qtl`)
+          .join("\n");
+
+        const answer =
+          `Live APMC Market Intelligence for ${matchedCommodity} (${matches.length} mandis reporting):\n\n` +
+          `• Average Modal Price: ₹${avgModal.toLocaleString()}/Quintal (₹${(avgModal / 100).toFixed(1)}/kg)\n` +
+          `• Price Range: ₹${minP.toLocaleString()} – ₹${maxP.toLocaleString()} per Quintal\n\n` +
+          `Top Paying Markets:\n${topMandis}`;
+
+        const payload = {
+          answer,
+          language,
+          groundingSources: [
+            {
+              title: "AGMARKNET / Daily APMC Mandi Price Dataset",
+              source: "Directorate of Marketing & Inspection (GoI)",
+              verificationLevel: "VERIFIED APMC FEED",
+              url: "/farmer/market-intelligence",
+            },
+          ],
+          recommendedActions: [
+            "Open APMC Market Intelligence",
+            "Set a market price alert automation",
+          ],
+          escalatedToExpert: false,
+          suggestedRoute: "/farmer/market-intelligence",
+          disclaimer: "Indicative APMC modal rates from verified daily market records.",
+          source: "FarmFusion-Market-Intelligence",
+        };
+
+        return res.json({ success: true, response: payload, ...payload });
+      }
+    } catch (err) {
+      console.warn("Market lookup failed in copilot:", err.message);
     }
   }
 
@@ -226,16 +296,27 @@ export const askCopilot = asyncHandler(async (req, res) => {
   }
 
   // 4. Grounded Agricultural RAG Fallback
-  const searchKeywords = qLower.split(" ").filter((w) => w.length > 3);
+  const searchKeywords = qLower
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 3);
+  const safeTitlePattern = (searchKeywords.length > 0 ? searchKeywords : [activeCrop])
+    .map(escapeRegex)
+    .join("|");
 
-  const knowledgeMatches = await KnowledgeDocument.find({
-    isActive: true,
-    $or: [
-      { cropOrSubject: { $regex: activeCrop, $options: "i" } },
-      { keywords: { $in: searchKeywords } },
-      { title: { $regex: searchKeywords.join("|") || activeCrop, $options: "i" } },
-    ],
-  }).limit(3);
+  let knowledgeMatches = [];
+  try {
+    knowledgeMatches = await KnowledgeDocument.find({
+      isActive: true,
+      $or: [
+        { cropOrSubject: { $regex: escapeRegex(activeCrop), $options: "i" } },
+        ...(searchKeywords.length > 0 ? [{ keywords: { $in: searchKeywords } }] : []),
+        { title: { $regex: safeTitlePattern, $options: "i" } },
+      ],
+    }).limit(3);
+  } catch (err) {
+    console.warn("Knowledge lookup failed in copilot:", err.message);
+  }
 
   let answer = "";
   let sources = [];

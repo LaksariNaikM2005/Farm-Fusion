@@ -8,6 +8,8 @@ export default function Schemes() {
   const [farmerCriteria, setFarmerCriteria] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedType, setSelectedType] = useState('ALL');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     fetchMatchedSchemes();
@@ -27,9 +29,17 @@ export default function Schemes() {
     }
   };
 
-  const filteredSchemes = selectedCategory === 'all'
-    ? schemes
-    : schemes.filter((s) => s.category?.toLowerCase() === selectedCategory.toLowerCase());
+  const filteredSchemes = schemes.filter((s) => {
+    const catOk = selectedCategory === 'all' || s.category?.toLowerCase() === selectedCategory.toLowerCase();
+    const typeOk = selectedType === 'ALL' || (s.schemeType || 'GOVT').toUpperCase() === selectedType;
+    const q = search.trim().toLowerCase();
+    const searchOk =
+      !q ||
+      s.title?.toLowerCase().includes(q) ||
+      s.description?.toLowerCase().includes(q) ||
+      s.authority?.toLowerCase().includes(q);
+    return catOk && typeOk && searchOk;
+  });
 
   if (loading) return <div className="spinner-wrap"><div className="spinner"></div></div>;
 
@@ -38,21 +48,53 @@ export default function Schemes() {
       <div className="page-header flex justify-between items-start mb-8">
         <div>
           <h1 className="page-title flex items-center gap-3">
-            <FaFileContract className="text-gold" /> Personalized Government Schemes & Subsidies
+            <FaFileContract className="text-gold" /> Government & Private Schemes for Farmers
           </h1>
-          <p className="page-subtitle">Eligibility matched against your landholding ({farmerCriteria?.landArea || 2.5} Acres), state ({farmerCriteria?.state || 'Karnataka'}), and active crops.</p>
+          <p className="page-subtitle">
+            {filteredSchemes.length} schemes matched against your landholding ({farmerCriteria?.landArea || 2.5} Acres), state ({farmerCriteria?.state || 'Karnataka'}), and active crops.
+          </p>
+        </div>
+      </div>
+
+      {/* Scheme Type + Search */}
+      <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <div className="flex gap-2 flex-wrap">
+          {[
+            { id: 'ALL', label: 'All Schemes' },
+            { id: 'GOVT', label: 'Government' },
+            { id: 'PRIVATE', label: 'Private / Bank' },
+            { id: 'PUBLIC_PRIVATE', label: 'Public-Private (PPP)' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setSelectedType(t.id)}
+              className={`btn btn-sm ${selectedType === t.id ? 'btn-gold' : 'btn-outline'}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="search-bar w-full sm:w-72">
+          <FaSearch className="search-icon" />
+          <input
+            type="text"
+            className="form-input"
+            placeholder="Search schemes or provider..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </div>
       </div>
 
       {/* Category Filter */}
       <div className="flex gap-2 overflow-x-auto pb-4 mb-6">
-        {['all', 'subsidy', 'crop_support', 'insurance', 'loan', 'equipment', 'training'].map((cat) => (
+        {['all', 'subsidy', 'crop_support', 'insurance', 'loan', 'equipment', 'training', 'market'].map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
             className={`btn btn-sm capitalize ${selectedCategory === cat ? 'btn-primary' : 'btn-outline'}`}
           >
-            {cat}
+            {cat.replace('_', ' ')}
           </button>
         ))}
       </div>
@@ -63,7 +105,13 @@ export default function Schemes() {
           <div key={s._id} className="card p-8 border-l-4 border-gold bg-bg-card hover:border-primary-light transition-all">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
               <div>
-                <span className="badge badge-primary !text-xs mb-2 uppercase">{s.category} • {s.authority}</span>
+                <div className="flex flex-wrap gap-2 mb-2">
+                  <span className="badge badge-primary !text-xs uppercase">{s.category?.replace('_', ' ')}</span>
+                  <span className={`badge !text-xs uppercase ${(s.schemeType || 'GOVT') === 'PRIVATE' ? 'badge-gold' : 'badge-success'}`}>
+                    {(s.schemeType || 'GOVT').replace('_', '-')}
+                  </span>
+                  <span className="text-xs text-text-muted self-center">{s.authority}</span>
+                </div>
                 <h3 className="text-2xl font-bold text-text-primary">{s.title}</h3>
               </div>
               <div className="text-right">

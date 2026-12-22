@@ -950,20 +950,55 @@ export const applySpecialist = asyncHandler(async (req, res) => {
  */
 export const updateProfile = asyncHandler(async (req, res) => {
   const userId = req.user._id;
-  const { name, fullName, phone, location, bio, specialization, experience, consultationFee, address, avatar } = req.body;
+  const { name, fullName, phone, location, bio, specialization, experience, consultationFee, address, avatar, profileImage, languages } = req.body;
 
   const updateFields = {};
-  if (fullName || name) updateFields.fullName = (fullName || name).trim();
-  if (phone !== undefined) updateFields.phone = phone.trim();
-  if (location !== undefined) updateFields.location = location.trim();
-  if (bio !== undefined) updateFields.bio = bio.trim();
-  if (specialization !== undefined) updateFields.specialization = specialization.trim();
+  const unsetFields = {};
+
+  if (fullName || name) updateFields.fullName = String(fullName || name).trim();
+  if (phone !== undefined) {
+    const cleanPhone = String(phone).trim();
+    if (cleanPhone) {
+      updateFields.phone = cleanPhone;
+    } else {
+      unsetFields.phone = "";
+    }
+  }
+  if (location !== undefined) updateFields.location = String(location).trim();
+  if (bio !== undefined) updateFields.bio = String(bio).trim();
+  if (specialization !== undefined) updateFields.specialization = String(specialization).trim();
   if (experience !== undefined && experience !== "") updateFields.experience = Number(experience);
   if (consultationFee !== undefined && consultationFee !== "") updateFields.consultationFee = Number(consultationFee);
   if (address !== undefined) updateFields.address = address;
-  if (avatar !== undefined) updateFields.avatar = avatar;
+  const nextImage = profileImage !== undefined ? profileImage : avatar;
+  if (nextImage !== undefined) {
+    if (typeof nextImage === "string" && nextImage.length > 3 * 1024 * 1024) {
+      const err = new Error("Profile image is too large (max 2 MB).");
+      err.statusCode = 400;
+      err.code = "VALIDATION_ERROR";
+      throw err;
+    }
+    updateFields.profileImage = nextImage;
+  }
+  if (Array.isArray(languages)) updateFields.languages = languages;
 
-  const user = await User.findByIdAndUpdate(userId, { $set: updateFields }, { new: true }).lean();
+  const updateOps = {};
+  if (Object.keys(updateFields).length > 0) updateOps.$set = updateFields;
+  if (Object.keys(unsetFields).length > 0) updateOps.$unset = unsetFields;
+
+  let user;
+  try {
+    user = await User.findByIdAndUpdate(userId, updateOps, { new: true, runValidators: true }).lean();
+  } catch (dbErr) {
+    if (dbErr?.code === 11000) {
+      const err = new Error("That phone number is already linked to another account.");
+      err.statusCode = 409;
+      err.code = "DUPLICATE_FIELD";
+      throw err;
+    }
+    throw dbErr;
+  }
+
   if (!user) {
     const err = new Error("User not found");
     err.statusCode = 404;
@@ -979,12 +1014,20 @@ export const updateProfile = asyncHandler(async (req, res) => {
       fullName: user.fullName,
       email: user.email,
       role: user.role,
-      phone: user.phone,
-      location: user.location,
-      bio: user.bio,
-      specialization: user.specialization,
-      experience: user.experience,
-      consultationFee: user.consultationFee,
+      phone: user.phone || "",
+      location: user.location || "",
+      bio: user.bio || "",
+      profileImage: user.profileImage || "",
+      specialization: user.specialization || "",
+      experience: user.experience || 0,
+      consultationFee: user.consultationFee || 0,
+      isVerified: Boolean(user.isVerified || user.expertVerificationStatus === "VERIFIED"),
+      expertVerificationStatus: user.expertVerificationStatus,
+      institutionName: user.institutionName || "",
+      institutionId: user.institutionId || null,
+      institutionCode: user.institutionCode || "",
+      institutionVerificationStatus: user.institutionVerificationStatus || "UNVERIFIED",
+      createdAt: user.createdAt,
     },
     message: "Profile updated successfully",
   });

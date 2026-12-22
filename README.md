@@ -17,7 +17,7 @@
    - [Docker Deployment](#docker-deployment)
 9. [API Documentation & Endpoints](#-api-documentation--endpoints)
    - [Backend API (`http://localhost:4000/api/v1`)](#backend-api)
-   - [AI/ML Microservice (`http://localhost:2025`)](#aiml-microservice)
+   - [AI/ML Microservice (`http://localhost:8000`)](#aiml-microservice)
 10. [Automated Testing & Verification](#-automated-testing--verification)
 
 ---
@@ -155,7 +155,7 @@ Copy `backend/.env.example` to `backend/.env`:
 PORT=4000
 MONGODB_URI=mongodb://localhost:27017/farm_fusion
 JWT_SECRET=super_secret_jwt_key_at_least_32_characters_long
-AI_SERVICE_URL=http://localhost:2025
+AI_SERVICE_URL=http://localhost:8000
 FRONTEND_URL=http://localhost:8098
 STRIPE_SECRET_KEY=sk_test_XXXXXXXXXXXXXXXX
 STRIPE_WEBHOOK_SECRET=whsec_XXXXXXXXXXXXXXXX
@@ -168,14 +168,14 @@ Copy `ai-service/.env.example` to `ai-service/.env`:
 MODEL_PATH=models/disease_yolov8.pt
 CROP_MODEL_PATH=models/crop_production_regressor.pkl
 VECTOR_STORE_PATH=vector_store/
-PORT=2025
+PORT=8000
 ```
 
 #### 3. Frontend (`frontend/.env`)
 Copy `frontend/.env.example` to `frontend/.env`:
 ```env
 VITE_API_BASE_URL=http://localhost:4000/api/v1
-VITE_AI_SERVICE_URL=http://localhost:2025/api/v1
+VITE_AI_SERVICE_URL=http://localhost:8000/api/v1
 VITE_SOCKET_URL=ws://localhost:4000
 ```
 
@@ -222,12 +222,17 @@ mongod --dbpath <data-directory>
 ```
 
 #### 2. Start the AI/ML Microservice (FastAPI)
-```bash
+Use the dedicated virtual environment inside `ai-service\.venv` (not the root `.venv`) and launch via `python -m uvicorn` so Windows Application Control policies do not block unsigned `.exe` wrappers:
+```powershell
 cd ai-service
-pip install fastapi uvicorn pydantic python-dotenv pillow
-uvicorn src.main:app --host 0.0.0.0 --port 2025 --reload
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-*Health endpoint will be available at `http://localhost:2025/health`.*
+Or from the repository root:
+```powershell
+npm run dev:ai
+```
+*Health endpoint will be available at `http://localhost:8000/health`.*
 
 #### 3. Start the Backend API (Node.js Express)
 ```bash
@@ -335,7 +340,7 @@ npm run dev
 
 ---
 
-### AI/ML Microservice (`:2025`)
+### AI/ML Microservice (`:8000` local / `:2025` Docker)
 
 | Method | Endpoint | Payload / Params | Response Behavior |
 |---|---|---|---|
@@ -353,12 +358,9 @@ Run the verification suites across all monorepo tiers:
 ### 1. Backend Milestone Suites
 ```bash
 cd backend
-npm run test:socket      # Milestone 1: Socket.IO & WebRTC signaling
-npm run test:milestone2   # Milestone 2: Soil Passport, 8-Stage Lifecycle, ROI
-npm run test:milestone3   # Milestone 3: Disease diagnosis persistence & escalation
-npm run test:milestone4   # Milestone 4: Livestock & Educational ecosystem
-npm run test:milestone5   # Milestone 5: Community Forum & Notifications
+npm test
 ```
+Runs `socket.test.js`, `milestone2.test.js`, `milestone3.test.js`, `milestone4.test.js`, and `milestone5.test.js`.
 
 ### 2. Deterministic Demo Ecosystem Seeder
 ```bash
@@ -375,7 +377,7 @@ This populates MongoDB with deterministic data across all platform tiers:
 ### 3. AI Service Tests
 ```bash
 cd ai-service
-python tests/test_endpoints.py
+.\.venv\Scripts\python.exe -m pytest tests/test_endpoints.py -v
 ```
 
 ### 4. Frontend Production Build Verification

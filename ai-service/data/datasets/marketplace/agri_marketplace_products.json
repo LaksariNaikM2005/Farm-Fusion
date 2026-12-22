@@ -1,0 +1,3002 @@
+[
+  {
+    "name": "Syngenta Abhinav Hybrid Tomato Seeds",
+    "description": "High-yielding determinate hybrid tomato tolerant to TYLCV and early blight.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 480,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 180,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 12,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Arka Rakshak F1 Tomato Seeds (IIHR)",
+    "description": "ICAR-IIHR triple disease resistant hybrid tomato (ToLCV, BW, Early Blight).",
+    "price": 380,
+    "priceCents": 38000,
+    "originalPrice": 440,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 150,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Mahyco US 440 Hybrid Tomato Seeds",
+    "description": "Vigorous fruit-setting hybrid tomato with firm transportable fruits.",
+    "price": 450,
+    "priceCents": 45000,
+    "originalPrice": 520,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 120,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Seminis Tejaswini F1 Chilli Seeds",
+    "description": "Pungent dark-green to red dual-purpose hybrid chilli with high virus tolerance.",
+    "price": 340,
+    "priceCents": 34000,
+    "originalPrice": 390,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 200,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Arka Meghana Hybrid Chilli Seeds",
+    "description": "Medium pungent glossy green chilli suited for southern Karnataka.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 350,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 160,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Syngenta G-4 Green Chilli Seeds",
+    "description": "High-yield thin-skin export grade green chilli hybrid.",
+    "price": 360,
+    "priceCents": 36000,
+    "originalPrice": 420,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 170,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Kufri Jyoti Certified Seed Potato",
+    "description": "Disease-free medium-early maturing table potato seed tubers.",
+    "price": 1850,
+    "priceCents": 185000,
+    "originalPrice": 2100,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 90,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 12,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Nasik Red N-53 Kharif Onion Seeds",
+    "description": "High-demand red bulb onion variety suitable for Kharif & late Kharif.",
+    "price": 1150,
+    "priceCents": 115000,
+    "originalPrice": 1350,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 140,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Bhima Super Red Onion Seeds (DOGR)",
+    "description": "ICAR-DOGR uniform globular onion with strong storage life.",
+    "price": 1280,
+    "priceCents": 128000,
+    "originalPrice": 1480,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 110,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Arka Kalyan Onion Seeds (IIHR)",
+    "description": "Purple-red onion with resistance to purple blotch disease.",
+    "price": 980,
+    "priceCents": 98000,
+    "originalPrice": 1120,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 130,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 12,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pioneer P3396 Hybrid Maize Seeds",
+    "description": "High-grain-yield single cross yellow maize hybrid for Kharif & Rabi.",
+    "price": 1420,
+    "priceCents": 142000,
+    "originalPrice": 1600,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 160,
+    "unit": "4kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Dekalb DKC 9108 Hybrid Maize Seeds",
+    "description": "Drought-tolerant dent corn hybrid with excellent stalk standability.",
+    "price": 1390,
+    "priceCents": 139000,
+    "originalPrice": 1550,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 150,
+    "unit": "4kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 10,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Syngenta NK 6240 Hybrid Maize Seeds",
+    "description": "High starch content hybrid suited for poultry feed and grain.",
+    "price": 1480,
+    "priceCents": 148000,
+    "originalPrice": 1650,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 140,
+    "unit": "4kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 10,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "BPT 5204 Sona Masoori Paddy Seeds",
+    "description": "Popular fine-grain aromatic rice variety for irrigated southern India.",
+    "price": 1650,
+    "priceCents": 165000,
+    "originalPrice": 1850,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 130,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pusa Basmati 1121 Certified Paddy Seeds",
+    "description": "Extra-long slender grain export quality basmati paddy seeds.",
+    "price": 2450,
+    "priceCents": 245000,
+    "originalPrice": 2750,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 100,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Arize 6444 Gold Hybrid Paddy Seeds",
+    "description": "High-tillering BLB-tolerant hybrid paddy delivering 20% higher yield.",
+    "price": 1180,
+    "priceCents": 118000,
+    "originalPrice": 1320,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 180,
+    "unit": "3kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "HD 2967 High-Yield Wheat Seeds",
+    "description": "ICAR-developed rust-resistant timely-sown wheat seed.",
+    "price": 1580,
+    "priceCents": 158000,
+    "originalPrice": 1750,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 150,
+    "unit": "40kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 10,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "PBW 343 Certified Wheat Seeds",
+    "description": "Widely adapted high-yielding irrigated wheat variety.",
+    "price": 1490,
+    "priceCents": 149000,
+    "originalPrice": 1650,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 120,
+    "unit": "40kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 10,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "GPU-28 Blast-Resistant Ragi Seeds",
+    "description": "UAS Bengaluru released finger millet resistant to neck & finger blast.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 480,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 210,
+    "unit": "5kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 12,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "ML-365 Short-Duration Ragi Seeds",
+    "description": "Drought-tolerant 100-day finger millet ideal for rainfed red soils.",
+    "price": 390,
+    "priceCents": 39000,
+    "originalPrice": 450,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 190,
+    "unit": "5kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "JS 335 Certified Soybean Seeds",
+    "description": "Short-duration high-oil soybean variety for Kharif rainfed belts.",
+    "price": 2150,
+    "priceCents": 215000,
+    "originalPrice": 2400,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 110,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 10,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "ICPL 87119 (Asha) Red Gram / Tur Seeds",
+    "description": "Wilt and sterility mosaic resistant pigeonpea variety.",
+    "price": 760,
+    "priceCents": 76000,
+    "originalPrice": 880,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 140,
+    "unit": "5kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "JG 11 Chickpea (Chana) Seeds",
+    "description": "Early-maturing bold-seeded desi chickpea for Rabi residual moisture.",
+    "price": 1120,
+    "priceCents": 112000,
+    "originalPrice": 1280,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 125,
+    "unit": "10kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 12,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "TG 37A Bold Groundnut Seeds",
+    "description": "High oil content Spanish bunch groundnut variety.",
+    "price": 2650,
+    "priceCents": 265000,
+    "originalPrice": 2950,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 95,
+    "unit": "20kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 10,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "VNR 212 F1 Hybrid Brinjal Seeds",
+    "description": "Glossy purple-oval brinjal hybrid with high continuous fruiting.",
+    "price": 240,
+    "priceCents": 24000,
+    "originalPrice": 290,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 160,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Arka Anamika Okra (Bhindi) Seeds",
+    "description": "Yellow vein mosaic virus tolerant dark-green bhindi.",
+    "price": 210,
+    "priceCents": 21000,
+    "originalPrice": 250,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 200,
+    "unit": "100g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Seminis Radhika F1 Okra Seeds",
+    "description": "Tender, prolific dark-green hybrid okra with strong market appeal.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 480,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 170,
+    "unit": "100g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 12,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Golden Acre Early Cabbage Seeds",
+    "description": "Compact round head cabbage maturing in 65 days.",
+    "price": 180,
+    "priceCents": 18000,
+    "originalPrice": 220,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 190,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pusa Snowball K-1 Cauliflower Seeds",
+    "description": "Pure white firm curd late-season cauliflower.",
+    "price": 220,
+    "priceCents": 22000,
+    "originalPrice": 260,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 180,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pusa Sawani Cucumber F1 Seeds",
+    "description": "Crisp light-green salad cucumber tolerant to powdery mildew.",
+    "price": 260,
+    "priceCents": 26000,
+    "originalPrice": 310,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 150,
+    "unit": "50g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Arka Jit Muskmelon Seeds",
+    "description": "Sweet orange-fleshed melon ideal for summer irrigated belts.",
+    "price": 320,
+    "priceCents": 32000,
+    "originalPrice": 380,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 130,
+    "unit": "25g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Sugar Baby Watermelon Seeds",
+    "description": "Early-maturing dark-green sweet watermelon (4–5 kg fruits).",
+    "price": 310,
+    "priceCents": 31000,
+    "originalPrice": 360,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 140,
+    "unit": "50g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Coriander Surbhi Leafy Seeds",
+    "description": "Aromatic slow-bolting coriander for year-round harvesting.",
+    "price": 140,
+    "priceCents": 14000,
+    "originalPrice": 170,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 250,
+    "unit": "250g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Kasuri Methi (Fenugreek) Seeds",
+    "description": "High-germination aromatic leafy fenugreek.",
+    "price": 130,
+    "priceCents": 13000,
+    "originalPrice": 160,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 220,
+    "unit": "250g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "African Tall Hybrid Marigold Seeds",
+    "description": "Border trap crop for tomato nematode control + cut-flower income.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 340,
+    "category": "seeds",
+    "categories": [
+      "seeds"
+    ],
+    "stock": 175,
+    "unit": "10g packet",
+    "images": [
+      "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "IFFCO Neem Coated Urea (46% N)",
+    "description": "Govt-subsidized granular nitrogen fertilizer for vegetative growth.",
+    "price": 267,
+    "priceCents": 26700,
+    "originalPrice": 267,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 400,
+    "unit": "45kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "IFFCO DAP 18-46-0 Granular Fertilizer",
+    "description": "Govt-subsidized Di-Ammonium Phosphate for basal root & shoot nutrition.",
+    "price": 1350,
+    "priceCents": 135000,
+    "originalPrice": 1350,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 320,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "MOP Muriate of Potash (0-0-60)",
+    "description": "Potassium fertilizer improving fruit size, shelf-life & stress tolerance.",
+    "price": 1700,
+    "priceCents": 170000,
+    "originalPrice": 1700,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 240,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "NPK 10-26-26 Complex Fertilizer",
+    "description": "Balanced basal complex for vegetables, cotton, and sugarcane.",
+    "price": 1470,
+    "priceCents": 147000,
+    "originalPrice": 1470,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 260,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "NPK 20-20-0-13 Ammonium Phosphate Sulphate",
+    "description": "Sulphur-enriched fertilizer for oilseeds, onions & pulses.",
+    "price": 1320,
+    "priceCents": 132000,
+    "originalPrice": 1320,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 220,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "NPK 12-32-16 Granular Complex",
+    "description": "High phosphorus starter blend for paddy, potato & maize.",
+    "price": 1470,
+    "priceCents": 147000,
+    "originalPrice": 1470,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 200,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Single Super Phosphate (SSP 16% P)",
+    "description": "Affordable phosphorus + calcium + sulphur basal fertilizer.",
+    "price": 480,
+    "priceCents": 48000,
+    "originalPrice": 520,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 280,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 8,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Water Soluble NPK 19-19-19",
+    "description": "100% water-soluble fertigation & foliar feed for vegetative stage.",
+    "price": 165,
+    "priceCents": 16500,
+    "originalPrice": 200,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 350,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Water Soluble NPK 19-19-19 (Bulk Bag)",
+    "description": "Commercial drip fertigation grade 19-19-19 soluble fertilizer.",
+    "price": 2850,
+    "priceCents": 285000,
+    "originalPrice": 3200,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 90,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Water Soluble NPK 13-0-45 (Potassium Nitrate)",
+    "description": "Flowering & fruit-bulking booster for drip fertigation.",
+    "price": 220,
+    "priceCents": 22000,
+    "originalPrice": 260,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 260,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Water Soluble NPK 0-52-34 (MKP)",
+    "description": "Mono Potassium Phosphate promoting flower retention & root strength.",
+    "price": 265,
+    "priceCents": 26500,
+    "originalPrice": 310,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 210,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Water Soluble NPK 12-61-0 (MAP)",
+    "description": "Starter phosphorus soluble feed for nursery & early transplant stage.",
+    "price": 245,
+    "priceCents": 24500,
+    "originalPrice": 290,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 200,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Calcium Nitrate with Boron (YaraLiva)",
+    "description": "Prevents blossom-end rot in tomato/capsicum and improves fruit firmness.",
+    "price": 1650,
+    "priceCents": 165000,
+    "originalPrice": 1850,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 110,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Magnesium Sulphate (Epsom Salt Agri)",
+    "description": "Corrects interveinal chlorosis and enhances chlorophyll synthesis.",
+    "price": 650,
+    "priceCents": 65000,
+    "originalPrice": 780,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 150,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "IFFCO Nano Urea Liquid",
+    "description": "High-efficiency foliar nano nitrogen equivalent to 1 bag conventional urea.",
+    "price": 225,
+    "priceCents": 22500,
+    "originalPrice": 225,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 400,
+    "unit": "500ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "IFFCO Nano DAP Liquid",
+    "description": "Liquid nano phosphorus for seed treatment and foliar boost.",
+    "price": 600,
+    "priceCents": 60000,
+    "originalPrice": 600,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 300,
+    "unit": "500ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 0,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Zinc Sulphate Heptahydrate (21% Zn)",
+    "description": "Essential micronutrient correcting khaira disease in paddy & maize.",
+    "price": 480,
+    "priceCents": 48000,
+    "originalPrice": 560,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 180,
+    "unit": "5kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Boron 20% (Di-Sodium Octaborate Tetrahydrate)",
+    "description": "Foliar boron preventing fruit cracking and hollow stem.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 340,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 190,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Chelated Iron Fe-EDDHA (6%)",
+    "description": "Prevents iron chlorosis in calcareous/alkaline soils.",
+    "price": 460,
+    "priceCents": 46000,
+    "originalPrice": 540,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 150,
+    "unit": "250g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Multi-Micronutrient Foliar Mix (IIHR Arka)",
+    "description": "ICAR-IIHR vegetable special foliar micronutrient blend.",
+    "price": 380,
+    "priceCents": 38000,
+    "originalPrice": 440,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 170,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Potassium Humate 98% Shiny Flakes",
+    "description": "Soil conditioner improving root mass and nutrient uptake.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 490,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 220,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Seaweed Extract Liquid (Ascophyllum)",
+    "description": "Natural cytokinin-rich bio-stimulant boosting flower set.",
+    "price": 540,
+    "priceCents": 54000,
+    "originalPrice": 640,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 190,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Sulphur 90% WDG (Bentonite Granules)",
+    "description": "Slow-release soil sulphur enhancing oilseed & onion pungency.",
+    "price": 340,
+    "priceCents": 34000,
+    "originalPrice": 400,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 200,
+    "unit": "3kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Ferrous Sulphate (19% Fe) Crystals",
+    "description": "Affordable soil correction for yellowing in young leaves.",
+    "price": 320,
+    "priceCents": 32000,
+    "originalPrice": 390,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 160,
+    "unit": "5kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Agricultural Gypsum (Soil Amendment)",
+    "description": "Amends sodic/alkaline soil (pH > 8.5) and adds calcium/sulphur.",
+    "price": 380,
+    "priceCents": 38000,
+    "originalPrice": 450,
+    "category": "fertilizers",
+    "categories": [
+      "fertilizers"
+    ],
+    "stock": 210,
+    "unit": "50kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Mancozeb 75% WP Contact Fungicide",
+    "description": "Broad-spectrum protectant fungicide for early & late blight (follow label PHI).",
+    "price": 320,
+    "priceCents": 32000,
+    "originalPrice": 380,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 260,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Mancozeb 75% WP (Bulk Farm Pack)",
+    "description": "Economy 1 kg pack for tomato, potato & grape blight prevention.",
+    "price": 580,
+    "priceCents": 58000,
+    "originalPrice": 680,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 180,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Copper Oxychloride 50% WP (Blitox)",
+    "description": "Protectant copper fungicide/bactericide for foliar & fruit rots.",
+    "price": 440,
+    "priceCents": 44000,
+    "originalPrice": 510,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 210,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Azoxystrobin 23% SC Systemic Fungicide",
+    "description": "Strobilurin systemic fungicide for blight, mildew & rust control.",
+    "price": 680,
+    "priceCents": 68000,
+    "originalPrice": 790,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 170,
+    "unit": "100ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Azoxystrobin 18.2% + Difenoconazole 11.4% SC",
+    "description": "Dual-action fungicide for Alternaria blight & anthracnose (verify CIBRC label).",
+    "price": 790,
+    "priceCents": 79000,
+    "originalPrice": 920,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 150,
+    "unit": "100ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Carbendazim 50% WP Systemic Fungicide",
+    "description": "Seed treatment and foliar fungicide for wilt, sheath blight & spots.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 340,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 200,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Metalaxyl 8% + Mancozeb 64% WP",
+    "description": "Targeted oomycete fungicide for late blight & downy mildew.",
+    "price": 560,
+    "priceCents": 56000,
+    "originalPrice": 650,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 160,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Wettable Sulphur 80% WP",
+    "description": "Dual fungicide-acaricide controlling powdery mildew & mites.",
+    "price": 210,
+    "priceCents": 21000,
+    "originalPrice": 250,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 240,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Propiconazole 25% EC Fungicide",
+    "description": "Triazole fungicide for rusts, sheath blight & tikka leaf spot.",
+    "price": 480,
+    "priceCents": 48000,
+    "originalPrice": 560,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 150,
+    "unit": "250ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Hexaconazole 5% EC Systemic Fungicide",
+    "description": "Controls powdery mildew, scab & sheath blight.",
+    "price": 330,
+    "priceCents": 33000,
+    "originalPrice": 390,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 170,
+    "unit": "500ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Tebuconazole 25.9% EC Fungicide",
+    "description": "Effective against purple blotch, rust & false smut (follow label).",
+    "price": 520,
+    "priceCents": 52000,
+    "originalPrice": 610,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 140,
+    "unit": "250ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Captan 50% WP Protectant Fungicide",
+    "description": "Multi-site fungicide used in orchard scab & seed treatment.",
+    "price": 490,
+    "priceCents": 49000,
+    "originalPrice": 570,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 130,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Chlorantraniliprole 18.5% SC (Coragen)",
+    "description": "Low-dose diamide insecticide for lepidopteran borers & FAW (ETL gated).",
+    "price": 880,
+    "priceCents": 88000,
+    "originalPrice": 990,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 160,
+    "unit": "60ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 11,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Emamectin Benzoate 5% SG",
+    "description": "Water-soluble granule for fruit borer & fall armyworm after scouting.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 490,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 200,
+    "unit": "100g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Imidacloprid 17.8% SL Systemic Insecticide",
+    "description": "Controls sucking pests (aphids, jassids, whitefly) — avoid during bloom.",
+    "price": 310,
+    "priceCents": 31000,
+    "originalPrice": 365,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 220,
+    "unit": "100ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Thiamethoxam 25% WG Insecticide",
+    "description": "Systemic sucking-pest management; protect honeybees during flowering.",
+    "price": 390,
+    "priceCents": 39000,
+    "originalPrice": 450,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 190,
+    "unit": "100g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Spinosad 45% SC Bio-derived Insecticide",
+    "description": "Targeted thrips & borer control suitable for IPM rotation.",
+    "price": 1150,
+    "priceCents": 115000,
+    "originalPrice": 1320,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 120,
+    "unit": "75ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Chlorpyrifos 20% EC Termiticide",
+    "description": "Soil drench termite control (consult local KVK before foliar use).",
+    "price": 360,
+    "priceCents": 36000,
+    "originalPrice": 420,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 150,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Profenofos 50% EC Insecticide",
+    "description": "Broad-spectrum mite & bollworm management.",
+    "price": 490,
+    "priceCents": 49000,
+    "originalPrice": 570,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 140,
+    "unit": "500ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Lambda-Cyhalothrin 5% EC",
+    "description": "Pyrethroid contact insecticide (rotate IRAC mode of action).",
+    "price": 340,
+    "priceCents": 34000,
+    "originalPrice": 395,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 160,
+    "unit": "500ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Spiromesifen 22.9% SC Miticide",
+    "description": "Selective acaricide targeting spider mites & whitefly nymphs.",
+    "price": 720,
+    "priceCents": 72000,
+    "originalPrice": 840,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 130,
+    "unit": "100ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pendimethalin 30% EC Pre-Emergence Herbicide",
+    "description": "Pre-emergence selective weed control in onion, cotton & pulses.",
+    "price": 460,
+    "priceCents": 46000,
+    "originalPrice": 540,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 170,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Bispyribac Sodium 10% SC Paddy Herbicide",
+    "description": "Post-emergence selective herbicide for transplanted & DSR paddy.",
+    "price": 520,
+    "priceCents": 52000,
+    "originalPrice": 610,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 160,
+    "unit": "100ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Silicon-based Non-Ionic Spreader Sticker",
+    "description": "Enhances spray droplet spread & rainfastness across waxy leaves.",
+    "price": 260,
+    "priceCents": 26000,
+    "originalPrice": 310,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 240,
+    "unit": "250ml bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Yellow & Blue Sticky Traps (Pack of 20)",
+    "description": "Chemical-free physical monitoring traps for whitefly, aphids & thrips.",
+    "price": 280,
+    "priceCents": 28000,
+    "originalPrice": 340,
+    "category": "pesticides",
+    "categories": [
+      "pesticides"
+    ],
+    "stock": 300,
+    "unit": "20 traps",
+    "images": [
+      "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Cold-Pressed Neem Oil (10,000 ppm Azadirachtin)",
+    "description": "Botanical antifeedant controlling aphids, whiteflies & leaf miners.",
+    "price": 480,
+    "priceCents": 48000,
+    "originalPrice": 560,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 260,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Neem Seed Kernel Cake (Organic Soil Amendment)",
+    "description": "Natural nitrogen source suppressing root-knot nematodes & grubs.",
+    "price": 650,
+    "priceCents": 65000,
+    "originalPrice": 760,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 180,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Trichoderma viride Bio-Fungicide (WP)",
+    "description": "Antagonistic fungus for seed treatment & soil-borne wilt control.",
+    "price": 260,
+    "priceCents": 26000,
+    "originalPrice": 320,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 250,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Trichoderma harzianum Liquid Culture",
+    "description": "High-CFU drip-applicable bio-fungicide protecting roots from rot.",
+    "price": 390,
+    "priceCents": 39000,
+    "originalPrice": 460,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 210,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pseudomonas fluorescens Bio-Bactericide",
+    "description": "Eco-friendly bio-control agent suppressing bacterial & fungal blights.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 350,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 230,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Bacillus thuringiensis (Bt kurstaki) Powder",
+    "description": "Targeted organic caterpillar & fruit borer bio-insecticide.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 490,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 190,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Beauveria bassiana Entomopathogenic Fungus",
+    "description": "Biological control of whitefly, thrips, aphids & stem borers.",
+    "price": 310,
+    "priceCents": 31000,
+    "originalPrice": 370,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 180,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Verticillium lecanii Bio-Insecticide",
+    "description": "Targets sucking pests under humid greenhouse/field conditions.",
+    "price": 320,
+    "priceCents": 32000,
+    "originalPrice": 380,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 170,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Metarhizium anisopliae Soil Bio-Control",
+    "description": "Biological management of white grubs & soil termites.",
+    "price": 330,
+    "priceCents": 33000,
+    "originalPrice": 390,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 160,
+    "unit": "1kg pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Enriched Organic Vermicompost",
+    "description": "Nutrient-rich earthworm castings boosting soil organic carbon.",
+    "price": 380,
+    "priceCents": 38000,
+    "originalPrice": 450,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 320,
+    "unit": "25kg bag",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Azotobacter Liquid Bio-Fertilizer",
+    "description": "Fixes atmospheric nitrogen for non-leguminous vegetables & cereals.",
+    "price": 240,
+    "priceCents": 24000,
+    "originalPrice": 290,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 220,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Rhizobium Inoculant (Pulse Special)",
+    "description": "Symbiotic nitrogen-fixing seed coating for soybean, tur & groundnut.",
+    "price": 180,
+    "priceCents": 18000,
+    "originalPrice": 220,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 240,
+    "unit": "500g pack",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "PSB Phosphate Solubilizing Bacteria",
+    "description": "Unlocks fixed soil phosphorus reducing synthetic DAP requirement.",
+    "price": 230,
+    "priceCents": 23000,
+    "originalPrice": 280,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 230,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "KMB Potash Mobilizing Bacteria",
+    "description": "Mobilizes soil potassium reserves for better fruit quality.",
+    "price": 240,
+    "priceCents": 24000,
+    "originalPrice": 290,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 200,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Panchagavya Organic Growth Promoter",
+    "description": "Traditional fermented bio-enhancer supporting immunity & flowering.",
+    "price": 360,
+    "priceCents": 36000,
+    "originalPrice": 430,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 190,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Jeevamrit Microbial Starter Concentrate",
+    "description": "Ready-to-dilute natural farming culture for soil microbial revival.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 340,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 200,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Cold-Pressed Pongamia (Karanj) Oil",
+    "description": "Botanical pest repellent for organic orchards and vegetables.",
+    "price": 440,
+    "priceCents": 44000,
+    "originalPrice": 520,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 150,
+    "unit": "1L bottle",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Cocopeat Low-EC 5kg Grow Block",
+    "description": "Washed buffered coir pith expanding to 70L for seedling pro-trays.",
+    "price": 210,
+    "priceCents": 21000,
+    "originalPrice": 260,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 300,
+    "unit": "5kg block",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Fall Armyworm (FAW) Pheromone Lures + Trap",
+    "description": "Monitoring & mass-trapping kit for Spodoptera frugiperda.",
+    "price": 360,
+    "priceCents": 36000,
+    "originalPrice": 420,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 220,
+    "unit": "5 traps + lures",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Tomato Fruit Borer Pheromone Trap Kit",
+    "description": "Helicoverpa armigera early warning & IPM monitoring kit.",
+    "price": 340,
+    "priceCents": 34000,
+    "originalPrice": 400,
+    "category": "organic",
+    "categories": [
+      "organic"
+    ],
+    "stock": 210,
+    "unit": "5 traps + lures",
+    "images": [
+      "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Forged Steel Hand Trowel (Wooden Grip)",
+    "description": "Rust-resistant trowel for transplanting seedlings and soil loosening.",
+    "price": 249,
+    "priceCents": 24900,
+    "originalPrice": 299,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 200,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Heavy-Duty Bypass Pruning Secateurs",
+    "description": "Hardened SK-5 carbon steel blade for grape, rose & tomato pruning.",
+    "price": 495,
+    "priceCents": 49500,
+    "originalPrice": 599,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 160,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "12-Tine Heavy Steel Garden Rake",
+    "description": "Leveling seedbeds, clearing residue and breaking clods.",
+    "price": 420,
+    "priceCents": 42000,
+    "originalPrice": 520,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 150,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Long-Handle Flat Spade (Phawda / Mamoty)",
+    "description": "Traditional forged agricultural digging spade with hardwood handle.",
+    "price": 540,
+    "priceCents": 54000,
+    "originalPrice": 650,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 175,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Traditional Sickle (Serrated Steel Blade)",
+    "description": "Lightweight curved sickle for manual paddy, wheat & fodder harvest.",
+    "price": 180,
+    "priceCents": 18000,
+    "originalPrice": 230,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 280,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 22,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Hand Wheel Hoe Weeder (Single Wheel)",
+    "description": "Manual inter-row push weeder saving 60% weeding labor.",
+    "price": 1650,
+    "priceCents": 165000,
+    "originalPrice": 1950,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 85,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Double-Wheel Adjustable Inter-Row Weeder",
+    "description": "Sturdy steel push-weeder for cotton, chilli & vegetable rows.",
+    "price": 2150,
+    "priceCents": 215000,
+    "originalPrice": 2550,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 70,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Digital Soil pH, Moisture & Light 3-in-1 Meter",
+    "description": "Instant field probe requiring no batteries for quick pH/moisture checks.",
+    "price": 680,
+    "priceCents": 68000,
+    "originalPrice": 850,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 140,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 20,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Complete NPK Soil Testing Colorimetric Kit",
+    "description": "Tests Nitrogen, Phosphorus, Potassium & pH on-farm in minutes.",
+    "price": 1290,
+    "priceCents": 129000,
+    "originalPrice": 1590,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 95,
+    "unit": "kit (50 tests)",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Heavy-Duty Loppers (Telescopic Handle)",
+    "description": "Long-reach branch cutter for mango, pomegranate & orchard canopy.",
+    "price": 990,
+    "priceCents": 99000,
+    "originalPrice": 1200,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 90,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Agricultural Grafting & Budding Knife",
+    "description": "Surgical-sharp stainless folding knife for nursery grafting.",
+    "price": 290,
+    "priceCents": 29000,
+    "originalPrice": 350,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 180,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "98-Cell Seedling Pro-Trays (Pack of 10)",
+    "description": "UV-stabilized thermoformed plug trays for uniform nursery raising.",
+    "price": 380,
+    "priceCents": 38000,
+    "originalPrice": 460,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 260,
+    "unit": "10 trays",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Digital Hanging Weigh Scale (100 kg)",
+    "description": "Accurate stainless-hook harvest weighing balance for farm gate sales.",
+    "price": 750,
+    "priceCents": 75000,
+    "originalPrice": 920,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 130,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Heavy-Duty HDPE Tarpaulin Sheet (18×12 ft)",
+    "description": "Waterproof UV-stabilized grain drying & rain-protection sheet.",
+    "price": 1450,
+    "priceCents": 145000,
+    "originalPrice": 1750,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 110,
+    "unit": "sheet",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Silpaulin Vermicompost Bed (12×4×2 ft)",
+    "description": "Durable tear-resistant HDPE portable vermicompost unit.",
+    "price": 1890,
+    "priceCents": 189000,
+    "originalPrice": 2250,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 80,
+    "unit": "bed",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Protective Nitrile Chemical Spray Gloves",
+    "description": "Thick elbow-length chemical-resistant safety gloves for spraying.",
+    "price": 190,
+    "priceCents": 19000,
+    "originalPrice": 240,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 300,
+    "unit": "pair",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 21,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Agricultural Respirator Mask (Dual Filter)",
+    "description": "Activated-carbon PPE respirator protecting lungs during pesticide sprays.",
+    "price": 480,
+    "priceCents": 48000,
+    "originalPrice": 590,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 210,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Heavy-Duty Wheelbarrow (Single Pneumatic)",
+    "description": "Steel tray 80L farm barrow for manure, compost & harvest transport.",
+    "price": 3450,
+    "priceCents": 345000,
+    "originalPrice": 3990,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 45,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "UV Shade Net 50% Green (3m × 10m)",
+    "description": "Protects nurseries and sensitive crops from harsh summer radiation.",
+    "price": 1180,
+    "priceCents": 118000,
+    "originalPrice": 1450,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 100,
+    "unit": "roll",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 19,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Agricultural Mulch Film Silver-Black (30 Micron)",
+    "description": "Suppresses weeds, conserves moisture & reflects aphids/thrips.",
+    "price": 1950,
+    "priceCents": 195000,
+    "originalPrice": 2350,
+    "category": "tools",
+    "categories": [
+      "tools"
+    ],
+    "stock": 90,
+    "unit": "roll (400m)",
+    "images": [
+      "https://images.unsplash.com/photo-1617576621334-08f395648f82?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "1-Acre Complete Inline Drip Irrigation Kit",
+    "description": "16mm inline laterals (40cm spacing), sub-main, venturi & screen filter.",
+    "price": 18500,
+    "priceCents": 1850000,
+    "originalPrice": 22000,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 30,
+    "unit": "acre kit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Kitchen Garden Drip Irrigation Kit (100 Plants)",
+    "description": "Complete micro-tube drip kit with emitters, tees & end caps.",
+    "price": 1490,
+    "priceCents": 149000,
+    "originalPrice": 1890,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 110,
+    "unit": "kit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 21,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "16mm Inline Drip Lateral Pipe (400m Roll)",
+    "description": "UV-resistant LLDPE lateral pipe with integrated pressure drippers.",
+    "price": 3650,
+    "priceCents": 365000,
+    "originalPrice": 4200,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 65,
+    "unit": "400m roll",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "2-Inch Disc / Screen Irrigation Filter",
+    "description": "Prevents emitter clogging from borewell sand and algae.",
+    "price": 1450,
+    "priceCents": 145000,
+    "originalPrice": 1750,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 90,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Venturi Fertigation Injector (1 Inch)",
+    "description": "Injects water-soluble NPK fertilizers uniformly into drip lines.",
+    "price": 980,
+    "priceCents": 98000,
+    "originalPrice": 1200,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 120,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Brass Impact Sprinkler Head (3/4 Inch)",
+    "description": "Corrosion-proof dual-nozzle sprinkler covering 12–15 m radius.",
+    "price": 490,
+    "priceCents": 49000,
+    "originalPrice": 590,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 180,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Portable Raingun Sprinkler Set (1.5 Inch)",
+    "description": "Long-throw brass/aluminum raingun with tripod stand.",
+    "price": 3950,
+    "priceCents": 395000,
+    "originalPrice": 4600,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 45,
+    "unit": "set",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "HDPE Flat Lay Irrigation Pipe (2 Inch × 100m)",
+    "description": "Lightweight flexible water-delivery hose for flood/furrow plots.",
+    "price": 4200,
+    "priceCents": 420000,
+    "originalPrice": 4900,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 50,
+    "unit": "100m roll",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "16L Dual-Motor Battery Knapsack Sprayer",
+    "description": "12V 12Ah lithium/SLA battery sprayer with 4 nozzles & charger.",
+    "price": 3290,
+    "priceCents": 329000,
+    "originalPrice": 3890,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 75,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Manual Lever Knapsack Sprayer (16L HDPE)",
+    "description": "Durable manual piston pump sprayer for smallholders.",
+    "price": 1650,
+    "priceCents": 165000,
+    "originalPrice": 1950,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 100,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Solar Water Pump System (1 HP DC Surface)",
+    "description": "Energy-free irrigation pump for remote farm ponds & wells.",
+    "price": 18500,
+    "priceCents": 1850000,
+    "originalPrice": 22500,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 20,
+    "unit": "set",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Automatic Digital Drip Irrigation Timer",
+    "description": "Programmable hose-tap timer automating morning/evening schedules.",
+    "price": 1890,
+    "priceCents": 189000,
+    "originalPrice": 2290,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 85,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "PVC Ball Valve Set (2 Inch, Pack of 4)",
+    "description": "Leak-proof quarter-turn irrigation zone control valves.",
+    "price": 680,
+    "priceCents": 68000,
+    "originalPrice": 820,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 150,
+    "unit": "pack of 4",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Pressure Gauge Liquid-Filled (0–7 kg/cm²)",
+    "description": "Monitors optimal 1.0–1.5 kg/cm² emitter operating pressure.",
+    "price": 390,
+    "priceCents": 39000,
+    "originalPrice": 470,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 140,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Air Release Cum Vacuum Breaker Valve (1 Inch)",
+    "description": "Protects drip pipelines from air lock & back-siphon soil collapse.",
+    "price": 460,
+    "priceCents": 46000,
+    "originalPrice": 560,
+    "category": "irrigation",
+    "categories": [
+      "irrigation"
+    ],
+    "stock": 120,
+    "unit": "unit",
+    "images": [
+      "https://images.unsplash.com/photo-1592150621344-22d761666cb9?auto=format&fit=crop&q=80&w=400"
+    ],
+    "discount": 18,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "4-Stroke Petrol Power Weeder (5.5 HP)",
+    "description": "Compact inter-cultivator for vegetable rows, orchards & sugarcane.",
+    "price": 19500,
+    "priceCents": 1950000,
+    "originalPrice": 22900,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 18,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "52cc 2-Stroke Petrol Brush Cutter",
+    "description": "Side-pack grass, weed & paddy harvester with nylon/steel blades.",
+    "price": 8900,
+    "priceCents": 890000,
+    "originalPrice": 10500,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 35,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Electric Chaff Cutter Machine (2 HP)",
+    "description": "High-speed cattle fodder chopper processing 500 kg/hr.",
+    "price": 16800,
+    "priceCents": 1680000,
+    "originalPrice": 19500,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 22,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Manual Drum Paddy Seeder (8-Row)",
+    "description": "Direct-seeded rice drum seeder cutting nursery & transplant costs.",
+    "price": 5400,
+    "priceCents": 540000,
+    "originalPrice": 6400,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 40,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Cono Weeder for SRI Paddy Cultivation",
+    "description": "Incorporates wet-field weeds as green manure in SRI paddy.",
+    "price": 1950,
+    "priceCents": 195000,
+    "originalPrice": 2350,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 65,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 17,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "200L Portable HTP Power Sprayer Trolley",
+    "description": "Wheeled high-pressure piston pump sprayer with 50m hose reel.",
+    "price": 24500,
+    "priceCents": 2450000,
+    "originalPrice": 28500,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 14,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 14,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Mini Maize Sheller (1 HP Electric)",
+    "description": "Cleanly shells 250 kg/hr dry maize cobs for smallholder farms.",
+    "price": 11200,
+    "priceCents": 1120000,
+    "originalPrice": 13200,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 25,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Post-Hole Earth Auger (63cc, 8-Inch Bit)",
+    "description": "Fast pit digging for orchard planting & farm fencing poles.",
+    "price": 12900,
+    "priceCents": 1290000,
+    "originalPrice": 14900,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 20,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 13,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Battery-Operated Pruning Shear (Li-ion)",
+    "description": "Effortless 30mm branch pruning with 2 rechargeable batteries.",
+    "price": 6900,
+    "priceCents": 690000,
+    "originalPrice": 8200,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 30,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 16,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  },
+  {
+    "name": "Portable Grain Moisture Meter (Digital)",
+    "description": "Checks harvest moisture % in paddy, wheat, maize & pulses before storage.",
+    "price": 4200,
+    "priceCents": 420000,
+    "originalPrice": 4950,
+    "category": "machinery",
+    "categories": [
+      "machinery"
+    ],
+    "stock": 50,
+    "unit": "unit",
+    "images": [
+      "/images/equipment/tractor.jpg"
+    ],
+    "discount": 15,
+    "rating": 4.6,
+    "numReviews": 12,
+    "isActive": true
+  }
+]

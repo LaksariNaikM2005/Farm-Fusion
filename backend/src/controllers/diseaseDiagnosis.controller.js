@@ -6,6 +6,7 @@ import Plot from "../models/plot.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { env } from "../config/env.js";
 import { getSocketIO } from "../socket.js";
+import { buildTreatmentRecommendation } from "../services/treatment.service.js";
 import fs from "fs";
 
 // Curated ICAR-verified treatments for common crop pathologies
@@ -78,6 +79,13 @@ export const diagnoseCrop = asyncHandler(async (req, res) => {
     throw err;
   }
 
+  if (!imageBuffer || imageBuffer.length === 0) {
+    const err = new Error("Uploaded leaf image file is empty");
+    err.statusCode = 400;
+    err.code = "VALIDATION_ERROR";
+    throw err;
+  }
+
   if (imageBuffer.length > 5 * 1024 * 1024) {
     const err = new Error("Leaf image exceeds the 5 MB maximum size limit");
     err.statusCode = 413;
@@ -85,9 +93,45 @@ export const diagnoseCrop = asyncHandler(async (req, res) => {
     throw err;
   }
 
+  // Normalize common browser MIME aliases and detect format from magic bytes if needed
+  const normalizedMimeMap = {
+    "image/jpg": "image/jpeg",
+    "image/pjpeg": "image/jpeg",
+    "image/jfif": "image/jpeg",
+    "image/x-png": "image/png",
+    "image/x-webp": "image/webp",
+  };
+  let safeMime = normalizedMimeMap[(mimeType || "").split(";")[0].trim().toLowerCase()] || (mimeType || "").split(";")[0].trim().toLowerCase();
+
+  if (imageBuffer.length >= 12) {
+    const isJpeg = imageBuffer[0] === 0xff && imageBuffer[1] === 0xd8 && imageBuffer[2] === 0xff;
+    const isPng = imageBuffer[0] === 0x89 && imageBuffer[1] === 0x50 && imageBuffer[2] === 0x4e && imageBuffer[3] === 0x47;
+    const isWebp = imageBuffer.slice(0, 4).toString("ascii") === "RIFF" && imageBuffer.slice(8, 12).toString("ascii") === "WEBP";
+    const isGif = imageBuffer.slice(0, 3).toString("ascii") === "GIF";
+    const isBmp = imageBuffer[0] === 0x42 && imageBuffer[1] === 0x4d;
+    const isAvif = imageBuffer.slice(4, 12).toString("ascii").includes("ftypavif") || imageBuffer.slice(4, 12).toString("ascii").includes("ftypavis");
+    if (isJpeg) safeMime = "image/jpeg";
+    else if (isPng) safeMime = "image/png";
+    else if (isWebp) safeMime = "image/webp";
+    else if (isGif) safeMime = "image/gif";
+    else if (isBmp) safeMime = "image/bmp";
+    else if (isAvif) safeMime = "image/avif";
+  }
+
+  const extMap = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/avif": "avif",
+    "image/gif": "gif",
+    "image/bmp": "bmp",
+    "image/tiff": "tiff",
+  };
+  const uploadFilename = `leaf.${extMap[safeMime] || "jpg"}`;
+
   // Construct multipart payload for AI microservice
   const formData = new FormData();
-  formData.append("file", new Blob([imageBuffer], { type: mimeType }), "leaf.jpg");
+  formData.append("file", new Blob([imageBuffer], { type: safeMime || "application/octet-stream" }), uploadFilename);
 
   let aiResponse = null;
   let modelAvailable = true;
@@ -114,6 +158,20 @@ export const diagnoseCrop = asyncHandler(async (req, res) => {
         },
         quality_report: qualityErr.quality_report || null,
       });
+    } else if (response.status === 400 || response.status === 413) {
+      const clientErr = await response.json().catch(() => ({}));
+      const msg =
+        clientErr.detail ||
+        clientErr.error?.message ||
+        clientErr.message ||
+        `Invalid image upload (status ${response.status}). Supported formats: JPG, PNG, WEBP.`;
+      return res.status(response.status).json({
+        success: false,
+        error: {
+          code: response.status === 413 ? "FILE_TOO_LARGE" : "INVALID_IMAGE",
+          message: msg,
+        },
+      });
     } else if (response.status === 503) {
       modelAvailable = false;
       const errorJson = await response.json().catch(() => ({}));
@@ -122,7 +180,11 @@ export const diagnoseCrop = asyncHandler(async (req, res) => {
       aiResponse = await response.json();
     } else {
       modelAvailable = false;
-      aiNotice = `AI vision service returned status ${response.status}.`;
+      const errorJson = await response.json().catch(() => ({}));
+      aiNotice =
+        errorJson.detail ||
+        errorJson.error?.message ||
+        `AI vision service returned status ${response.status}.`;
     }
   } catch (err) {
     modelAvailable = false;
@@ -287,6 +349,19 @@ export const diagnoseCrop = asyncHandler(async (req, res) => {
     console.warn("Real-time disease notification warning:", notifyErr.message);
   }
 
+  // Build source-verified, safety-gated treatment plan from solution module
+  const treatmentPlan = buildTreatmentRecommendation(
+    {
+      crop: cropName.trim(),
+      predicted_disease: diagnosedDisease,
+      confidence,
+      is_unknown: Boolean(aiResponse.is_unknown) || diagnosedDisease === "UNKNOWN_OR_UNCERTAIN",
+      location: req.body.location || "Karnataka",
+      crop_stage: req.body.cropStage || req.body.crop_stage || "Unspecified",
+    },
+    { userId: req.user._id }
+  );
+
   const detection = {
     diagnosisId: diagnosis._id,
     potentialDisease: diagnosis.diagnosedDisease,
@@ -317,11 +392,13 @@ export const diagnoseCrop = asyncHandler(async (req, res) => {
     severity: aiResponse.severity || null,
     allPredictions,
     warning: aiResponse.warning || null,
+    treatmentPlan,
   };
 
   res.status(201).json({
     success: true,
     detection,
+    treatmentPlan,
     data: {
       diagnosisId: diagnosis._id,
       cropName: diagnosis.cropName,

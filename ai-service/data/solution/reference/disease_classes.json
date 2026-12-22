@@ -1,0 +1,1341 @@
+[
+  {
+    "disease_id": "APPLE_APPLE_SCAB",
+    "dataset_class_name": "Apple___Apple_scab",
+    "crop": "Apple",
+    "disease_name": "Apple Scab",
+    "scientific_name": "Venturia inaequalis",
+    "category": "Fungal Disease",
+    "in_splits_v3": false,
+    "splits_v3_index": null,
+    "dataset_stats": {
+      "raw_train": 2016,
+      "raw_valid": 2016,
+      "raw_overlap": 2016,
+      "splits_v3_unique": 0,
+      "splits_v3_train": 0,
+      "splits_v3_val": 0,
+      "splits_v3_test": 0,
+      "source_dataset": "plantvillage_augmented (nested under Apple___Cedar_apple_rust; 3 images in independent test)"
+    },
+    "taxonomy_flags": [
+      "NESTED_FOLDER_EXCLUDED_FROM_SPLITS_V3",
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "APPLE_BLACK_ROT",
+    "dataset_class_name": "Apple___Black_rot",
+    "crop": "Apple",
+    "disease_name": "Apple Black Rot",
+    "scientific_name": "Botryosphaeria obtusa",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 0,
+    "dataset_stats": {
+      "raw_train": 1987,
+      "raw_valid": 1987,
+      "raw_overlap": 1987,
+      "splits_v3_unique": 1987,
+      "splits_v3_train": 1396,
+      "splits_v3_val": 294,
+      "splits_v3_test": 297,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "APPLE_CEDAR_APPLE_RUST",
+    "dataset_class_name": "Apple___Cedar_apple_rust",
+    "crop": "Apple",
+    "disease_name": "Cedar Apple Rust",
+    "scientific_name": "Gymnosporangium juniperi-virginianae",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 1,
+    "dataset_stats": {
+      "raw_train": 1760,
+      "raw_valid": 1760,
+      "raw_overlap": 1760,
+      "splits_v3_unique": 1760,
+      "splits_v3_train": 1231,
+      "splits_v3_val": 265,
+      "splits_v3_test": 264,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "APPLE_HEALTHY",
+    "dataset_class_name": "Apple___healthy",
+    "crop": "Apple",
+    "disease_name": "Apple (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 2,
+    "dataset_stats": {
+      "raw_train": 2008,
+      "raw_valid": 2008,
+      "raw_overlap": 2008,
+      "splits_v3_unique": 2000,
+      "splits_v3_train": 1404,
+      "splits_v3_val": 286,
+      "splits_v3_test": 310,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CHERRY_POWDERY_MILDEW",
+    "dataset_class_name": "Cherry_(including_sour)___Powdery_mildew",
+    "crop": "Cherry (including sour)",
+    "disease_name": "Cherry Powdery Mildew",
+    "scientific_name": "Podosphaera clandestina",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 3,
+    "dataset_stats": {
+      "raw_train": 1683,
+      "raw_valid": 1683,
+      "raw_overlap": 1683,
+      "splits_v3_unique": 1683,
+      "splits_v3_train": 1175,
+      "splits_v3_val": 263,
+      "splits_v3_test": 245,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CHERRY_HEALTHY",
+    "dataset_class_name": "Cherry_(including_sour)___healthy",
+    "crop": "Cherry (including sour)",
+    "disease_name": "Cherry (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 4,
+    "dataset_stats": {
+      "raw_train": 1826,
+      "raw_valid": 1826,
+      "raw_overlap": 1826,
+      "splits_v3_unique": 1826,
+      "splits_v3_train": 1284,
+      "splits_v3_val": 270,
+      "splits_v3_test": 272,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_APHID",
+    "dataset_class_name": "Corn_(maize)___Aphid",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn Leaf Aphid",
+    "scientific_name": "Rhopalosiphum maidis",
+    "category": "Insect Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 5,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_GRAY_LEAF_SPOT",
+    "dataset_class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn Gray Leaf Spot (Cercospora Leaf Spot)",
+    "scientific_name": "Cercospora zeae-maydis",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 6,
+    "dataset_stats": {
+      "raw_train": 1590,
+      "raw_valid": 1590,
+      "raw_overlap": 1590,
+      "splits_v3_unique": 1590,
+      "splits_v3_train": 1111,
+      "splits_v3_val": 242,
+      "splits_v3_test": 237,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "SPACE_IN_LABEL_DUAL_NAME"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_COMMON_RUST",
+    "dataset_class_name": "Corn_(maize)___Common_rust_",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn Common Rust",
+    "scientific_name": "Puccinia sorghi",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 7,
+    "dataset_stats": {
+      "raw_train": 1907,
+      "raw_valid": 1907,
+      "raw_overlap": 1907,
+      "splits_v3_unique": 1907,
+      "splits_v3_train": 1341,
+      "splits_v3_val": 286,
+      "splits_v3_test": 280,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_CURVULARIA_LEAF_SPOT",
+    "dataset_class_name": "Corn_(maize)___Curvularia_leaf_spot",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn Curvularia Leaf Spot",
+    "scientific_name": "Curvularia lunata / Curvularia pallescens",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 8,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_DOWNY_MILDEW",
+    "dataset_class_name": "Corn_(maize)___Downy_mildew",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn Downy Mildew",
+    "scientific_name": "Peronosclerospora sorghi",
+    "category": "Oomycete Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 9,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100",
+      "NESTED_LABEL_MORE_SPECIFIC_SORGHUM_DOWNY_MILDEW"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_FALL_ARMYWORM",
+    "dataset_class_name": "Corn_(maize)___Fall_armyworm",
+    "crop": "Corn (Maize)",
+    "disease_name": "Maize Fall Armyworm (Pest Insect)",
+    "scientific_name": "Spodoptera frugiperda",
+    "category": "Insect Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 10,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100",
+      "SAME_PEST_INSECT_VS_SYMPTOMS_PAIR"
+    ],
+    "related_classes": [
+      "Corn_(maize)___Fall_armyworm_symptoms"
+    ]
+  },
+  {
+    "disease_id": "CORN_FALL_ARMYWORM_SYMPTOMS",
+    "dataset_class_name": "Corn_(maize)___Fall_armyworm_symptoms",
+    "crop": "Corn (Maize)",
+    "disease_name": "Maize Fall Armyworm Damage Symptoms",
+    "scientific_name": "Spodoptera frugiperda",
+    "category": "Pest Damage Symptoms",
+    "in_splits_v3": true,
+    "splits_v3_index": 11,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100",
+      "SAME_PEST_INSECT_VS_SYMPTOMS_PAIR"
+    ],
+    "related_classes": [
+      "Corn_(maize)___Fall_armyworm"
+    ]
+  },
+  {
+    "disease_id": "CORN_MAYDIS_LEAF_BLIGHT",
+    "dataset_class_name": "Corn_(maize)___Maydis_leaf_blight",
+    "crop": "Corn (Maize)",
+    "disease_name": "Maize Maydis Leaf Blight (Southern Corn Leaf Blight)",
+    "scientific_name": "Bipolaris maydis",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 12,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "CORN_NORTHERN_LEAF_BLIGHT",
+    "dataset_class_name": "Corn_(maize)___Northern_Leaf_Blight",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn Northern Leaf Blight (Turcicum Leaf Blight)",
+    "scientific_name": "Exserohilum turcicum",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 13,
+    "dataset_stats": {
+      "raw_train": 1908,
+      "raw_valid": 1908,
+      "raw_overlap": 1908,
+      "splits_v3_unique": 1908,
+      "splits_v3_train": 1313,
+      "splits_v3_val": 303,
+      "splits_v3_test": 292,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "SYNONYMOUS_PATHOGEN_DIFFERENT_DOMAIN"
+    ],
+    "related_classes": [
+      "Corn_(maize)___Turcicum_leaf_blight"
+    ]
+  },
+  {
+    "disease_id": "CORN_TURCICUM_LEAF_BLIGHT",
+    "dataset_class_name": "Corn_(maize)___Turcicum_leaf_blight",
+    "crop": "Corn (Maize)",
+    "disease_name": "Maize Turcicum Leaf Blight (Northern Leaf Blight)",
+    "scientific_name": "Exserohilum turcicum",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 14,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_maize_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100",
+      "SYNONYMOUS_PATHOGEN_DIFFERENT_DOMAIN"
+    ],
+    "related_classes": [
+      "Corn_(maize)___Northern_Leaf_Blight"
+    ]
+  },
+  {
+    "disease_id": "CORN_HEALTHY",
+    "dataset_class_name": "Corn_(maize)___healthy",
+    "crop": "Corn (Maize)",
+    "disease_name": "Corn / Maize (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 15,
+    "dataset_stats": {
+      "raw_train": 1899,
+      "raw_valid": 1899,
+      "raw_overlap": 1899,
+      "splits_v3_unique": 1899,
+      "splits_v3_train": 1327,
+      "splits_v3_val": 294,
+      "splits_v3_test": 278,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "GRAPE_BLACK_ROT",
+    "dataset_class_name": "Grape___Black_rot",
+    "crop": "Grape",
+    "disease_name": "Grape Black Rot",
+    "scientific_name": "Guignardia bidwellii",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 16,
+    "dataset_stats": {
+      "raw_train": 1888,
+      "raw_valid": 1888,
+      "raw_overlap": 1888,
+      "splits_v3_unique": 1888,
+      "splits_v3_train": 1324,
+      "splits_v3_val": 293,
+      "splits_v3_test": 271,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "GRAPE_ESCA_BLACK_MEASLES",
+    "dataset_class_name": "Grape___Esca_(Black_Measles)",
+    "crop": "Grape",
+    "disease_name": "Grape Esca (Black Measles / Trunk Disease)",
+    "scientific_name": "Phaeomoniella chlamydospora / Phaeoacremonium spp. complex",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 17,
+    "dataset_stats": {
+      "raw_train": 1920,
+      "raw_valid": 1920,
+      "raw_overlap": 1920,
+      "splits_v3_unique": 1920,
+      "splits_v3_train": 1355,
+      "splits_v3_val": 281,
+      "splits_v3_test": 284,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "GRAPE_ISARIOPSIS_LEAF_BLIGHT",
+    "dataset_class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "crop": "Grape",
+    "disease_name": "Grape Leaf Blight (Isariopsis / Pseudocercospora Leaf Spot)",
+    "scientific_name": "Pseudocercospora vitis",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 18,
+    "dataset_stats": {
+      "raw_train": 1722,
+      "raw_valid": 1722,
+      "raw_overlap": 1722,
+      "splits_v3_unique": 1722,
+      "splits_v3_train": 1207,
+      "splits_v3_val": 259,
+      "splits_v3_test": 256,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LEGACY_SCIENTIFIC_SYNONYM"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "GRAPE_HEALTHY",
+    "dataset_class_name": "Grape___healthy",
+    "crop": "Grape",
+    "disease_name": "Grape (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 19,
+    "dataset_stats": {
+      "raw_train": 1692,
+      "raw_valid": 1692,
+      "raw_overlap": 1692,
+      "splits_v3_unique": 1692,
+      "splits_v3_train": 1199,
+      "splits_v3_val": 245,
+      "splits_v3_test": 248,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "ORANGE_HEALTHY",
+    "dataset_class_name": "Orange__Healthy",
+    "crop": "Orange (Citrus)",
+    "disease_name": "Orange / Citrus (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 20,
+    "dataset_stats": {
+      "raw_train": 1052,
+      "raw_valid": 1052,
+      "raw_overlap": 1052,
+      "splits_v3_unique": 1052,
+      "splits_v3_train": 736,
+      "splits_v3_val": 158,
+      "splits_v3_test": 158,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "DOUBLE_UNDERSCORE_TYPO"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "ORANGE_HUANGLONGBING",
+    "dataset_class_name": "Orange___Haunglongbing_(Citrus_greening)",
+    "crop": "Orange (Citrus)",
+    "disease_name": "Citrus Greening (Huanglongbing / HLB)",
+    "scientific_name": "Candidatus Liberibacter asiaticus",
+    "category": "Bacterial Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 21,
+    "dataset_stats": {
+      "raw_train": 2010,
+      "raw_valid": 2010,
+      "raw_overlap": 2010,
+      "splits_v3_unique": 2010,
+      "splits_v3_train": 1406,
+      "splits_v3_val": 302,
+      "splits_v3_test": 302,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "SPELLING_TYPO_HAUNGLONGBING"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "PEACH_BACTERIAL_SPOT",
+    "dataset_class_name": "Peach___Bacterial_spot",
+    "crop": "Peach",
+    "disease_name": "Peach Bacterial Spot",
+    "scientific_name": "Xanthomonas arboricola pv. pruni",
+    "category": "Bacterial Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 22,
+    "dataset_stats": {
+      "raw_train": 1838,
+      "raw_valid": 1838,
+      "raw_overlap": 1838,
+      "splits_v3_unique": 1838,
+      "splits_v3_train": 1286,
+      "splits_v3_val": 276,
+      "splits_v3_test": 276,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "PEACH_HEALTHY",
+    "dataset_class_name": "Peach___healthy",
+    "crop": "Peach",
+    "disease_name": "Peach (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 23,
+    "dataset_stats": {
+      "raw_train": 1728,
+      "raw_valid": 1728,
+      "raw_overlap": 1728,
+      "splits_v3_unique": 1728,
+      "splits_v3_train": 1209,
+      "splits_v3_val": 261,
+      "splits_v3_test": 258,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "PEPPER_BELL_BACTERIAL_SPOT",
+    "dataset_class_name": "Pepper,_bell___Bacterial_spot",
+    "crop": "Pepper (Bell / Capsicum)",
+    "disease_name": "Bell Pepper Bacterial Spot",
+    "scientific_name": "Xanthomonas axonopodis pv. vesicatoria",
+    "category": "Bacterial Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 24,
+    "dataset_stats": {
+      "raw_train": 1913,
+      "raw_valid": 1913,
+      "raw_overlap": 1913,
+      "splits_v3_unique": 1913,
+      "splits_v3_train": 1354,
+      "splits_v3_val": 286,
+      "splits_v3_test": 273,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "PEPPER_BELL_HEALTHY",
+    "dataset_class_name": "Pepper,_bell___healthy",
+    "crop": "Pepper (Bell / Capsicum)",
+    "disease_name": "Bell Pepper (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 25,
+    "dataset_stats": {
+      "raw_train": 1988,
+      "raw_valid": 1988,
+      "raw_overlap": 1988,
+      "splits_v3_unique": 1988,
+      "splits_v3_train": 1402,
+      "splits_v3_val": 275,
+      "splits_v3_test": 311,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "POTATO_EARLY_BLIGHT",
+    "dataset_class_name": "Potato___Early_blight",
+    "crop": "Potato",
+    "disease_name": "Potato Early Blight",
+    "scientific_name": "Alternaria solani",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 26,
+    "dataset_stats": {
+      "raw_train": 1939,
+      "raw_valid": 1939,
+      "raw_overlap": 1939,
+      "splits_v3_unique": 1939,
+      "splits_v3_train": 1347,
+      "splits_v3_val": 283,
+      "splits_v3_test": 309,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "POTATO_LATE_BLIGHT",
+    "dataset_class_name": "Potato___Late_blight",
+    "crop": "Potato",
+    "disease_name": "Potato Late Blight",
+    "scientific_name": "Phytophthora infestans",
+    "category": "Oomycete Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 27,
+    "dataset_stats": {
+      "raw_train": 1939,
+      "raw_valid": 1939,
+      "raw_overlap": 1939,
+      "splits_v3_unique": 1939,
+      "splits_v3_train": 1342,
+      "splits_v3_val": 301,
+      "splits_v3_test": 296,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "POTATO_HEALTHY",
+    "dataset_class_name": "Potato___healthy",
+    "crop": "Potato",
+    "disease_name": "Potato (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 28,
+    "dataset_stats": {
+      "raw_train": 1824,
+      "raw_valid": 1824,
+      "raw_overlap": 1824,
+      "splits_v3_unique": 1824,
+      "splits_v3_train": 1263,
+      "splits_v3_val": 282,
+      "splits_v3_test": 279,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_BACTERIAL_LEAF_BLIGHT",
+    "dataset_class_name": "Rice___Bacterial_leaf_blight",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice Bacterial Leaf Blight (BLB)",
+    "scientific_name": "Xanthomonas oryzae pv. oryzae",
+    "category": "Bacterial Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 29,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 36,
+      "splits_v3_train": 26,
+      "splits_v3_val": 5,
+      "splits_v3_test": 5,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_BROWN_SPOT",
+    "dataset_class_name": "Rice___Brown_spot",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice Brown Spot",
+    "scientific_name": "Bipolaris oryzae",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 30,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_FALSE_SMUT",
+    "dataset_class_name": "Rice___False_smut",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice False Smut",
+    "scientific_name": "Ustilaginoidea virens",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 31,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_LEAF_FOLDER",
+    "dataset_class_name": "Rice___Leaf_folder",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice Leaf Folder (Leaf Roller)",
+    "scientific_name": "Cnaphalocrocis medinalis",
+    "category": "Insect Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 32,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_LEAF_SHEATH_BLIGHT",
+    "dataset_class_name": "Rice___Leaf_sheath_blight",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice Sheath Blight",
+    "scientific_name": "Rhizoctonia solani",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 33,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_SKIPPER",
+    "dataset_class_name": "Rice___Rice_skipper",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice Skipper",
+    "scientific_name": "Pelopidas mathias",
+    "category": "Insect Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 34,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 36,
+      "splits_v3_train": 26,
+      "splits_v3_val": 5,
+      "splits_v3_test": 5,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "RICE_WHITE_STEM_BORER",
+    "dataset_class_name": "Rice___White_stem_borer",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice White Stem Borer",
+    "scientific_name": "Scirpophaga innotata",
+    "category": "Insect Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 35,
+    "dataset_stats": {
+      "raw_train": 41,
+      "raw_valid": 41,
+      "raw_overlap": 41,
+      "splits_v3_unique": 40,
+      "splits_v3_train": 28,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100",
+      "SIMILAR_DAMAGE_SYMPTOMS_DIFFERENT_SPECIES"
+    ],
+    "related_classes": [
+      "Rice___Yellow_stem_borer"
+    ]
+  },
+  {
+    "disease_id": "RICE_YELLOW_STEM_BORER",
+    "dataset_class_name": "Rice___Yellow_stem_borer",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice Yellow Stem Borer",
+    "scientific_name": "Scirpophaga incertulas",
+    "category": "Insect Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 36,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 38,
+      "splits_v3_train": 26,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100",
+      "SIMILAR_DAMAGE_SYMPTOMS_DIFFERENT_SPECIES"
+    ],
+    "related_classes": [
+      "Rice___White_stem_borer"
+    ]
+  },
+  {
+    "disease_id": "RICE_HEALTHY",
+    "dataset_class_name": "Rice___healthy",
+    "crop": "Rice (Paddy)",
+    "disease_name": "Rice / Paddy (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 37,
+    "dataset_stats": {
+      "raw_train": 40,
+      "raw_valid": 40,
+      "raw_overlap": 40,
+      "splits_v3_unique": 39,
+      "splits_v3_train": 27,
+      "splits_v3_val": 6,
+      "splits_v3_test": 6,
+      "source_dataset": "indian_rice_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "SOYBEAN_BACTERIAL_BLIGHT",
+    "dataset_class_name": "Soybean___Bacterial_blight",
+    "crop": "Soybean",
+    "disease_name": "Soybean Bacterial Blight",
+    "scientific_name": "Pseudomonas syringae pv. glycinea",
+    "category": "Bacterial Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 38,
+    "dataset_stats": {
+      "raw_train": 99,
+      "raw_valid": 99,
+      "raw_overlap": 99,
+      "splits_v3_unique": 97,
+      "splits_v3_train": 67,
+      "splits_v3_val": 15,
+      "splits_v3_test": 15,
+      "source_dataset": "soybean_external_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "SOYBEAN_RUST",
+    "dataset_class_name": "Soybean___Rust",
+    "crop": "Soybean",
+    "disease_name": "Soybean Rust (Asian Soybean Rust)",
+    "scientific_name": "Phakopsora pachyrhizi",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 39,
+    "dataset_stats": {
+      "raw_train": 96,
+      "raw_valid": 96,
+      "raw_overlap": 96,
+      "splits_v3_unique": 90,
+      "splits_v3_train": 62,
+      "splits_v3_val": 14,
+      "splits_v3_test": 14,
+      "source_dataset": "soybean_external_subset"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "LOW_SAMPLE_SIZE_UNDER_100"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "SOYBEAN_HEALTHY",
+    "dataset_class_name": "Soybean___healthy",
+    "crop": "Soybean",
+    "disease_name": "Soybean (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 40,
+    "dataset_stats": {
+      "raw_train": 2022,
+      "raw_valid": 2022,
+      "raw_overlap": 2022,
+      "splits_v3_unique": 2022,
+      "splits_v3_train": 1416,
+      "splits_v3_val": 303,
+      "splits_v3_test": 303,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "STRAWBERRY_LEAF_SCORCH",
+    "dataset_class_name": "Strawberry___Leaf_scorch",
+    "crop": "Strawberry",
+    "disease_name": "Strawberry Leaf Scorch",
+    "scientific_name": "Diplocarpon earlianum",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 41,
+    "dataset_stats": {
+      "raw_train": 1774,
+      "raw_valid": 1774,
+      "raw_overlap": 1774,
+      "splits_v3_unique": 1774,
+      "splits_v3_train": 1242,
+      "splits_v3_val": 262,
+      "splits_v3_test": 270,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "STRAWBERRY_HEALTHY",
+    "dataset_class_name": "Strawberry___healthy",
+    "crop": "Strawberry",
+    "disease_name": "Strawberry (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 42,
+    "dataset_stats": {
+      "raw_train": 1824,
+      "raw_valid": 1824,
+      "raw_overlap": 1824,
+      "splits_v3_unique": 1824,
+      "splits_v3_train": 1280,
+      "splits_v3_val": 278,
+      "splits_v3_test": 266,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_BACTERIAL_SPOT",
+    "dataset_class_name": "Tomato___Bacterial_spot",
+    "crop": "Tomato",
+    "disease_name": "Tomato Bacterial Spot",
+    "scientific_name": "Xanthomonas axonopodis pv. vesicatoria",
+    "category": "Bacterial Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 43,
+    "dataset_stats": {
+      "raw_train": 1702,
+      "raw_valid": 1702,
+      "raw_overlap": 1702,
+      "splits_v3_unique": 1702,
+      "splits_v3_train": 1192,
+      "splits_v3_val": 255,
+      "splits_v3_test": 255,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_EARLY_BLIGHT",
+    "dataset_class_name": "Tomato___Early_blight",
+    "crop": "Tomato",
+    "disease_name": "Tomato Early Blight",
+    "scientific_name": "Alternaria solani",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 44,
+    "dataset_stats": {
+      "raw_train": 1920,
+      "raw_valid": 1920,
+      "raw_overlap": 1920,
+      "splits_v3_unique": 1920,
+      "splits_v3_train": 1342,
+      "splits_v3_val": 283,
+      "splits_v3_test": 295,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_LATE_BLIGHT",
+    "dataset_class_name": "Tomato___Late_blight",
+    "crop": "Tomato",
+    "disease_name": "Tomato Late Blight",
+    "scientific_name": "Phytophthora infestans",
+    "category": "Oomycete Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 45,
+    "dataset_stats": {
+      "raw_train": 1851,
+      "raw_valid": 1851,
+      "raw_overlap": 1851,
+      "splits_v3_unique": 1844,
+      "splits_v3_train": 1281,
+      "splits_v3_val": 274,
+      "splits_v3_test": 289,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_LEAF_MOLD",
+    "dataset_class_name": "Tomato___Leaf_Mold",
+    "crop": "Tomato",
+    "disease_name": "Tomato Leaf Mold",
+    "scientific_name": "Passalora fulva",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 46,
+    "dataset_stats": {
+      "raw_train": 1882,
+      "raw_valid": 1882,
+      "raw_overlap": 1882,
+      "splits_v3_unique": 1882,
+      "splits_v3_train": 1312,
+      "splits_v3_val": 295,
+      "splits_v3_test": 275,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_SEPTORIA_LEAF_SPOT",
+    "dataset_class_name": "Tomato___Septoria_leaf_spot",
+    "crop": "Tomato",
+    "disease_name": "Tomato Septoria Leaf Spot",
+    "scientific_name": "Septoria lycopersici",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 47,
+    "dataset_stats": {
+      "raw_train": 1745,
+      "raw_valid": 1745,
+      "raw_overlap": 1745,
+      "splits_v3_unique": 1745,
+      "splits_v3_train": 1213,
+      "splits_v3_val": 271,
+      "splits_v3_test": 261,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_TWO_SPOTTED_SPIDER_MITE",
+    "dataset_class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "crop": "Tomato",
+    "disease_name": "Tomato Two-Spotted Spider Mite",
+    "scientific_name": "Tetranychus urticae",
+    "category": "Mite Pest",
+    "in_splits_v3": true,
+    "splits_v3_index": 48,
+    "dataset_stats": {
+      "raw_train": 1741,
+      "raw_valid": 1741,
+      "raw_overlap": 1741,
+      "splits_v3_unique": 1741,
+      "splits_v3_train": 1238,
+      "splits_v3_val": 243,
+      "splits_v3_test": 260,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE",
+      "ARACHNID_PEST_NOT_DISEASE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_TARGET_SPOT",
+    "dataset_class_name": "Tomato___Target_Spot",
+    "crop": "Tomato",
+    "disease_name": "Tomato Target Spot",
+    "scientific_name": "Corynespora cassiicola",
+    "category": "Fungal Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 49,
+    "dataset_stats": {
+      "raw_train": 1827,
+      "raw_valid": 1827,
+      "raw_overlap": 1827,
+      "splits_v3_unique": 1827,
+      "splits_v3_train": 1290,
+      "splits_v3_val": 277,
+      "splits_v3_test": 260,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_YELLOW_LEAF_CURL_VIRUS",
+    "dataset_class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "crop": "Tomato",
+    "disease_name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "scientific_name": "Tomato yellow leaf curl virus (Begomovirus)",
+    "category": "Viral Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 50,
+    "dataset_stats": {
+      "raw_train": 1961,
+      "raw_valid": 1961,
+      "raw_overlap": 1961,
+      "splits_v3_unique": 1961,
+      "splits_v3_train": 1373,
+      "splits_v3_val": 294,
+      "splits_v3_test": 294,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_MOSAIC_VIRUS",
+    "dataset_class_name": "Tomato___Tomato_mosaic_virus",
+    "crop": "Tomato",
+    "disease_name": "Tomato Mosaic Virus (ToMV)",
+    "scientific_name": "Tomato mosaic virus (Tobamovirus)",
+    "category": "Viral Disease",
+    "in_splits_v3": true,
+    "splits_v3_index": 51,
+    "dataset_stats": {
+      "raw_train": 1790,
+      "raw_valid": 1790,
+      "raw_overlap": 1790,
+      "splits_v3_unique": 1790,
+      "splits_v3_train": 1242,
+      "splits_v3_val": 276,
+      "splits_v3_test": 272,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  },
+  {
+    "disease_id": "TOMATO_HEALTHY",
+    "dataset_class_name": "Tomato___healthy",
+    "crop": "Tomato",
+    "disease_name": "Tomato (Healthy)",
+    "scientific_name": null,
+    "category": "Healthy",
+    "in_splits_v3": true,
+    "splits_v3_index": 52,
+    "dataset_stats": {
+      "raw_train": 1926,
+      "raw_valid": 1926,
+      "raw_overlap": 1926,
+      "splits_v3_unique": 1923,
+      "splits_v3_train": 1347,
+      "splits_v3_val": 296,
+      "splits_v3_test": 280,
+      "source_dataset": "plantvillage_augmented"
+    },
+    "taxonomy_flags": [
+      "TRAIN_VALID_100PCT_DUPLICATE"
+    ],
+    "related_classes": []
+  }
+]

@@ -1,0 +1,1163 @@
+[
+  {
+    "title": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY - Per Drop More Crop)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "applicableFarmingMethods": [
+      "All"
+    ],
+    "maxLandLimitAcres": 12.5,
+    "description": "Financial subsidy for micro-irrigation systems (drip & sprinkler) to boost water-use efficiency and crop productivity.",
+    "eligibility": "All farmers owning or leasing cultivable land; higher subsidy slab for small & marginal farmers.",
+    "benefits": "Up to 55% subsidy for small/marginal farmers and 45% for other farmers on drip & sprinkler units (up to 90% in Karnataka under Krishi Bhagya / state top-up).",
+    "howToApply": "Apply on the State Micro-Irrigation DBT Portal (e.g. K-KISAN in Karnataka) or through District Horticulture/Agriculture Office.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "RTC / Pahani / Land Deed",
+      "Bank Passbook",
+      "Quotation from empaneled vendor"
+    ],
+    "link": "https://pmksy.gov.in/",
+    "officialSourceUrl": "https://pmksy.gov.in/"
+  },
+  {
+    "title": "Paramparagat Krishi Vikas Yojana (PKVY)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "applicableFarmingMethods": [
+      "Organic",
+      "Natural Farming (ZBNF)"
+    ],
+    "maxLandLimitAcres": 5.0,
+    "description": "Cluster-based organic farming promotion supporting organic inputs, PGS-India certification, packaging, and direct marketing.",
+    "eligibility": "Farmers joining a cluster of at least 20 hectares / 50 farmers committed to organic practices for 3 years.",
+    "benefits": "₹31,500 per hectare over 3 years including ₹15,000/ha directly for organic inputs via DBT.",
+    "howToApply": "Register via State Nodal Agency / District Agriculture Officer or PGS-India portal.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Records (RTC)",
+      "Cluster Consent Form",
+      "Bank Passbook"
+    ],
+    "link": "https://pgsindia-ncof.gov.in/",
+    "officialSourceUrl": "https://pgsindia-ncof.gov.in/"
+  },
+  {
+    "title": "National Mission on Natural Farming (NMNF)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "applicableFarmingMethods": [
+      "Natural Farming (ZBNF)",
+      "Organic"
+    ],
+    "maxLandLimitAcres": 10.0,
+    "description": "Promotes chemical-free natural farming using Jeevamrit, Beejamrit, and Bio-Input Resource Centres (BRCs).",
+    "eligibility": "Willing farmers in notified clusters with priority to small/marginal holders and rainfed areas.",
+    "benefits": "₹4,000/acre/year input incentive for 2 years plus free training and access to community BRCs.",
+    "howToApply": "Apply through Gram Panchayat / Krishi Sakhi / District Agriculture Office.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Landholding Document",
+      "Bank Account linked to DBT"
+    ],
+    "link": "https://naturalfarming.dac.gov.in/",
+    "officialSourceUrl": "https://naturalfarming.dac.gov.in/"
+  },
+  {
+    "title": "Soil Health Card & Micronutrient Subsidy Scheme",
+    "authority": "Department of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Free grid-based soil testing covering 12 macro & micro-nutrients with crop-wise fertilizer advisory.",
+    "eligibility": "All farmers across India every 2–3 years.",
+    "benefits": "Free soil health analysis and subsidized soil amendments/micronutrients under state programmes.",
+    "howToApply": "Submit soil sample at nearest District Soil Testing Lab / KVK or register on soilhealth.dac.gov.in.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Survey Number / Plot GPS coordinates"
+    ],
+    "link": "https://soilhealth.dac.gov.in/",
+    "officialSourceUrl": "https://soilhealth.dac.gov.in/"
+  },
+  {
+    "title": "Mission for Integrated Development of Horticulture (MIDH / NHM)",
+    "authority": "Department of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Tomato",
+      "Potato",
+      "Onion",
+      "Chilli",
+      "Apple",
+      "Grape",
+      "Mango",
+      "Banana",
+      "Vegetables",
+      "Fruits"
+    ],
+    "maxLandLimitAcres": 10.0,
+    "description": "Supports protected cultivation (polyhouse, shade-net), plastic mulching, nursery development, and cold rooms for horticulture.",
+    "eligibility": "Horticulture farmers, SHGs, and FPOs approved by District Horticulture Mission.",
+    "benefits": "Up to 50% subsidy on polyhouse/shade-net houses, mulching sheets, and post-harvest pack houses.",
+    "howToApply": "Apply through State Horticulture Department online portal (e.g. HOPCOMS / Karnataka Horticulture DBT).",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land RTC",
+      "Project Cost Estimate",
+      "Bank Passbook"
+    ],
+    "link": "https://midh.gov.in/",
+    "officialSourceUrl": "https://midh.gov.in/"
+  },
+  {
+    "title": "Karnataka Krishi Bhagya Farm Pond & Polyhouse Subsidy",
+    "authority": "Department of Agriculture, Govt of Karnataka",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "Karnataka",
+    "applicableStates": [
+      "Karnataka"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 12.5,
+    "description": "Flagship dryland farming package providing subsidy for Krishi Honda (farm pond), lining sheet, diesel/solar pump, and micro-irrigation.",
+    "eligibility": "Rainfed farmers in Karnataka with registered landholding (FRUITS ID).",
+    "benefits": "80% subsidy for general category and up to 90% for SC/ST farmers on rainwater harvesting ponds & irrigation.",
+    "howToApply": "Apply via Raita Samparka Kendra (RSK) or FRUITS Karnataka portal.",
+    "requiredDocuments": [
+      "FRUITS ID",
+      "Aadhaar Card",
+      "Pahani/RTC",
+      "Caste Certificate (if applicable)",
+      "Bank Passbook"
+    ],
+    "link": "https://raitamitra.karnataka.gov.in/",
+    "officialSourceUrl": "https://raitamitra.karnataka.gov.in/"
+  },
+  {
+    "title": "Nutrient Based Subsidy (NBS) on P&K Fertilizers",
+    "authority": "Department of Fertilizers, Ministry of Chemicals & Fertilizers, GoI",
+    "schemeType": "GOVT",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Government subsidy keeping DAP, MOP, and NPK complex fertilizers affordable directly at PoS-enabled retail shops.",
+    "eligibility": "All farmers purchasing fertilizers through Aadhaar-authenticated PoS outlets.",
+    "benefits": "Fixed subsidized MRP on DAP (~₹1,350/50kg), SSP, MOP, and complex grades (10:26:26, 20:20:0:13).",
+    "howToApply": "Present Aadhaar card at any registered cooperative or retail fertilizer outlet.",
+    "requiredDocuments": [
+      "Aadhaar Card (for PoS biometric authentication)"
+    ],
+    "link": "https://www.fert.nic.in/",
+    "officialSourceUrl": "https://www.fert.nic.in/"
+  },
+  {
+    "title": "ITC e-Choupal / ITCMAARS Smart Input & Carbon Credit Incentive",
+    "authority": "ITC Limited (Agri Business Division)",
+    "schemeType": "PRIVATE",
+    "category": "subsidy",
+    "state": "All India",
+    "applicableStates": [
+      "Karnataka",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Uttar Pradesh",
+      "Andhra Pradesh",
+      "Telangana",
+      "All India"
+    ],
+    "applicableCrops": [
+      "Wheat",
+      "Soybean",
+      "Chilli",
+      "Paddy",
+      "Maize"
+    ],
+    "maxLandLimitAcres": 50.0,
+    "description": "Private agri-ecosystem offering discounted verified inputs, soil diagnostics, crop advisories, and regenerative farming incentives.",
+    "eligibility": "Farmers registered via local ITCMAARS phygital hub or FPO.",
+    "benefits": "Input cashback/discounts (5–15%), free agronomic scouting, and better farm-gate procurement premiums.",
+    "howToApply": "Enroll via ITCMAARS app or nearest village-level e-Choupal / FPO centre.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Mobile Number",
+      "Landholding Details"
+    ],
+    "link": "https://www.itcportal.com/businesses/agri-business/e-choupal.aspx",
+    "officialSourceUrl": "https://www.itcportal.com/"
+  },
+  {
+    "title": "PM Kisan Samman Nidhi (PM-KISAN)",
+    "authority": "Department of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "crop_support",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Direct annual income support of ₹6,000 paid in three equal installments of ₹2,000 to landholding farmer families.",
+    "eligibility": "All landholding farmer families with cultivable land (excluding income-tax payers & institutional holders).",
+    "benefits": "₹6,000/year directly via DBT with mandatory e-KYC.",
+    "howToApply": "Register online at pmkisan.gov.in or via nearest Common Service Centre (CSC).",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Records / RTC",
+      "Aadhaar-seeded Bank Account"
+    ],
+    "link": "https://pmkisan.gov.in/",
+    "officialSourceUrl": "https://pmkisan.gov.in/"
+  },
+  {
+    "title": "National Food Security Mission (NFSM - Rice, Wheat, Pulses & Millets)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "crop_support",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Paddy",
+      "Rice",
+      "Wheat",
+      "Maize",
+      "Ragi",
+      "Tur",
+      "Chickpea",
+      "Soybean"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Cluster demonstrations, subsidized certified HYV seeds, bio-fertilizers, and plant protection inputs to boost grain & millet yields.",
+    "eligibility": "Farmers in notified NFSM districts cultivating cereals, pulses, coarse grains, or nutri-cereals.",
+    "benefits": "50% seed distribution subsidy (up to ₹5,000/qtl for pulses) plus free frontline demonstration kits.",
+    "howToApply": "Contact local RSK / Block Agriculture Officer / KVK.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "RTC / Land Deed",
+      "Bank Passbook"
+    ],
+    "link": "https://nfsm.gov.in/",
+    "officialSourceUrl": "https://nfsm.gov.in/"
+  },
+  {
+    "title": "Karnataka Raitha Siri (Millet Cultivation Incentive)",
+    "authority": "Department of Agriculture, Govt of Karnataka",
+    "schemeType": "GOVT",
+    "category": "crop_support",
+    "state": "Karnataka",
+    "applicableStates": [
+      "Karnataka"
+    ],
+    "applicableCrops": [
+      "Ragi",
+      "Jowar",
+      "Bajra",
+      "Foxtail Millet",
+      "Little Millet",
+      "Millets"
+    ],
+    "maxLandLimitAcres": 5.0,
+    "description": "Direct cash incentive encouraging cultivation of climate-resilient minor millets (Siridhanya) in Karnataka.",
+    "eligibility": "Registered Karnataka farmers cultivating minor millets (minimum 0.25 ha, max 2 ha).",
+    "benefits": "₹10,000 per hectare (up to ₹20,000 per farmer) credited directly to DBT bank account.",
+    "howToApply": "Enroll via FRUITS portal / Raita Samparka Kendra during Kharif/Rabi crop survey.",
+    "requiredDocuments": [
+      "FRUITS ID",
+      "Aadhaar Card",
+      "Crop Survey Record (Pahani)",
+      "Bank Passbook"
+    ],
+    "link": "https://raitamitra.karnataka.gov.in/",
+    "officialSourceUrl": "https://raitamitra.karnataka.gov.in/"
+  },
+  {
+    "title": "Price Support Scheme (PSS) & Minimum Support Price (MSP) Procurement",
+    "authority": "NAFED & Department of Agriculture, GoI",
+    "schemeType": "GOVT",
+    "category": "crop_support",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Paddy",
+      "Wheat",
+      "Ragi",
+      "Maize",
+      "Cotton",
+      "Groundnut",
+      "Soybean",
+      "Tur",
+      "Moong",
+      "Chana"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Guarantees floor price procurement of 23 mandated crops whenever market prices fall below announced MSP.",
+    "eligibility": "Farmers with verified sowing records selling FAQ-grade produce at notified procurement centres.",
+    "benefits": "Direct MSP bank payout within 72 hours of procurement weighing & verification.",
+    "howToApply": "Pre-register on State e-Procurement portal / e-Samridhi (NAFED) during harvest window.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land & Crop Sowing Certificate",
+      "Bank Account Passbook"
+    ],
+    "link": "https://esamridhi.in/",
+    "officialSourceUrl": "https://www.nafed-india.com/"
+  },
+  {
+    "title": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "crop_support",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Funds state-specific crop development, seed villages, soil restoration, and agri-entrepreneurship grants.",
+    "eligibility": "Individual farmers, FPOs, cooperatives, and agri-startups approved under state annual action plans.",
+    "benefits": "Subsidized input kits, community infrastructure, and up to ₹25 lakh seed grant for agri-startups.",
+    "howToApply": "Apply through District Agriculture Office or RKVY-RAFTAAR Knowledge Partners.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Record / Startup DPR",
+      "Bank Account"
+    ],
+    "link": "https://rkvy.nic.in/",
+    "officialSourceUrl": "https://rkvy.nic.in/"
+  },
+  {
+    "title": "Bayer Better Life Farming (BLF) Crop Support Alliance",
+    "authority": "Bayer CropScience India & IFC (Private Consortium)",
+    "schemeType": "PRIVATE",
+    "category": "crop_support",
+    "state": "All India",
+    "applicableStates": [
+      "Karnataka",
+      "Maharashtra",
+      "Tamil Nadu",
+      "Uttar Pradesh",
+      "Bihar",
+      "Odisha",
+      "All India"
+    ],
+    "applicableCrops": [
+      "Tomato",
+      "Chilli",
+      "Paddy",
+      "Maize",
+      "Cotton",
+      "Vegetables"
+    ],
+    "maxLandLimitAcres": 10.0,
+    "description": "Private-sector smallholder centres providing agronomy advisory, hybrid seeds, crop protection, finance links, and market access.",
+    "eligibility": "Smallholder farmers within service radius of a Better Life Farming Centre.",
+    "benefits": "End-to-end package of practices, diagnostic visits, and buyer linkages for higher net yield.",
+    "howToApply": "Visit nearest Better Life Farming Centre or register through partner agri-entrepreneurs.",
+    "requiredDocuments": [
+      "Mobile Number",
+      "Farmer ID / Aadhaar"
+    ],
+    "link": "https://www.betterlifefarming.com/",
+    "officialSourceUrl": "https://www.betterlifefarming.com/"
+  },
+  {
+    "title": "DeHaat End-to-End Crop Advisory & Buyback Support",
+    "authority": "DeHaat (Green Agrevolution Pvt. Ltd.)",
+    "schemeType": "PRIVATE",
+    "category": "crop_support",
+    "state": "All India",
+    "applicableStates": [
+      "Bihar",
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Rajasthan",
+      "Madhya Pradesh",
+      "Karnataka",
+      "All India"
+    ],
+    "applicableCrops": [
+      "Maize",
+      "Wheat",
+      "Potato",
+      "Onion",
+      "Tomato",
+      "Soybean",
+      "Chilli"
+    ],
+    "maxLandLimitAcres": 25.0,
+    "description": "Private agri-services network bundling crop advisory, genuine inputs, farm credit tie-ups, and output buyback.",
+    "eligibility": "Farmers registered via DeHaat app or local DeHaat Centre.",
+    "benefits": "Guaranteed quality inputs, personalized advisory, and transparent farm-gate harvest purchase.",
+    "howToApply": "Enroll via DeHaat mobile app or nearest DeHaat Centre.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Bank Details",
+      "Landholding Info"
+    ],
+    "link": "https://agrevolution.in/",
+    "officialSourceUrl": "https://agrevolution.in/"
+  },
+  {
+    "title": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Flagship yield-based crop insurance covering natural calamities, drought, floods, pests, and post-harvest losses (14 days).",
+    "eligibility": "All farmers (loanee & non-loanee, tenant/sharecroppers) cultivating notified crops in notified units.",
+    "benefits": "Fixed low farmer premium: 2% Kharif, 1.5% Rabi, 5% commercial/horticultural crops; balance paid by Govt.",
+    "howToApply": "Apply on pmfby.gov.in, Samrakshane (Karnataka), CSC, or bank branch before cut-off date.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "RTC / Pahani / Lease Proof",
+      "Sowing Certificate",
+      "Bank Passbook"
+    ],
+    "link": "https://pmfby.gov.in/",
+    "officialSourceUrl": "https://pmfby.gov.in/"
+  },
+  {
+    "title": "Restructured Weather Based Crop Insurance Scheme (RWBCIS)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Grape",
+      "Apple",
+      "Mango",
+      "Banana",
+      "Tomato",
+      "Chilli",
+      "Onion",
+      "Potato"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Parametric insurance using weather station triggers (rainfall, temperature, humidity, wind) for fast payout without crop-cutting delay.",
+    "eligibility": "Farmers growing notified weather-sensitive horticulture and field crops.",
+    "benefits": "Automatic claim settlement based on verified weather index deviation; capped premium (2%–5%).",
+    "howToApply": "Enroll via pmfby.gov.in, State portal (Samrakshane), or bank before seasonal deadline.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Records",
+      "Sowing Declaration",
+      "Bank Details"
+    ],
+    "link": "https://pmfby.gov.in/",
+    "officialSourceUrl": "https://pmfby.gov.in/"
+  },
+  {
+    "title": "National Livestock Mission — Cattle & Livestock Insurance Subsidy",
+    "authority": "Department of Animal Husbandry & Dairying (DAHD), GoI",
+    "schemeType": "GOVT",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Dairy",
+      "Cattle",
+      "Buffalo",
+      "Goat",
+      "Sheep",
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Subsidized insurance against death of milch cattle, buffaloes, sheep, and goats due to disease or accident.",
+    "eligibility": "Dairy & livestock farmers owning healthy ear-tagged animals.",
+    "benefits": "Up to 50%–70% premium subsidy (up to 85% for BPL/SC/ST in select states) covering full market value of animal.",
+    "howToApply": "Contact District Veterinary Hospital / Animal Husbandry Department for ear-tagging & policy issuance.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Animal Health Certificate & Ear Tag Number",
+      "Bank Passbook"
+    ],
+    "link": "https://nlm.udyamimitra.in/",
+    "officialSourceUrl": "https://dahd.nic.in/"
+  },
+  {
+    "title": "AIC India — Comprehensive Crop & Plantation Insurance",
+    "authority": "Agriculture Insurance Company of India Ltd. (AIC)",
+    "schemeType": "PUBLIC_PRIVATE",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Coffee",
+      "Rubber",
+      "Potato",
+      "Banana",
+      "Mango",
+      "Cotton",
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Specialized plantation, horticulture, and non-notified crop protection plans including cyclone and hailstorm riders.",
+    "eligibility": "Individual farmers, planters, and cooperatives across notified and non-notified regions.",
+    "benefits": "Flexible sum insured covering input cost or expected revenue for specialty crops.",
+    "howToApply": "Apply through AIC regional office, CSC, or official portal aicofindia.com.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Survey / Plantation Deed",
+      "Bank Details"
+    ],
+    "link": "https://www.aicofindia.com/",
+    "officialSourceUrl": "https://www.aicofindia.com/"
+  },
+  {
+    "title": "IFFCO-Tokio Weather Index & Tractor Insurance",
+    "authority": "IFFCO-Tokio General Insurance Co. Ltd.",
+    "schemeType": "PRIVATE",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Private parametric weather protection (Barish Bima Yojana) plus comprehensive tractor & agricultural machinery insurance.",
+    "eligibility": "All farmers and agricultural cooperative members.",
+    "benefits": "Rapid payout on rainfall deficit/excess and accidental/fire coverage for tractors and harvesters.",
+    "howToApply": "Purchase via IFFCO cooperative society, CSC, or iffcotokio.co.in.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "RC Book (for tractor)",
+      "Land Details"
+    ],
+    "link": "https://www.iffcotokio.co.in/",
+    "officialSourceUrl": "https://www.iffcotokio.co.in/"
+  },
+  {
+    "title": "HDFC ERGO Krishi / Parametric Weather Crop Shield",
+    "authority": "HDFC ERGO General Insurance",
+    "schemeType": "PRIVATE",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Private crop, farm equipment, and cattle insurance plans with digital claim intimation via mobile app.",
+    "eligibility": "Individual farmers, FPOs, and agri-enterprises.",
+    "benefits": "Digital photo-claim workflow, weather peril add-ons, and cashless equipment repair coverage.",
+    "howToApply": "Apply via HDFC Bank agri branch or hdfcergo.com.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Record / Asset Invoice",
+      "Bank Passbook"
+    ],
+    "link": "https://www.hdfcergo.com/",
+    "officialSourceUrl": "https://www.hdfcergo.com/"
+  },
+  {
+    "title": "Bajaj Allianz Rural & Crop Care Insurance",
+    "authority": "Bajaj Allianz General Insurance",
+    "schemeType": "PRIVATE",
+    "category": "insurance",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Private insurance suite covering poultry, cattle, farm tractors, polyhouses, and weather-indexed crop risks.",
+    "eligibility": "Commercial and smallholder farmers with insured farm assets or crops.",
+    "benefits": "Quick survey settlement and bundled personal accident cover for farmer family.",
+    "howToApply": "Contact Bajaj Allianz rural agent or apply at bajajallianz.com.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Asset Valuation / Crop Details",
+      "Bank Details"
+    ],
+    "link": "https://www.bajajallianz.com/",
+    "officialSourceUrl": "https://www.bajajallianz.com/"
+  },
+  {
+    "title": "Kisan Credit Card (KCC) — Interest Subvention Scheme",
+    "authority": "NABARD / RBI / Ministry of Finance, GoI",
+    "schemeType": "GOVT",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Revolving short-term working capital loan covering seeds, fertilizers, pesticides, and post-harvest expenses plus dairy/fisheries.",
+    "eligibility": "Owner cultivators, tenant farmers, sharecroppers, and SHG/JLG farmers.",
+    "benefits": "Effective 4% interest p.a. up to ₹3 lakh (with 3% prompt repayment incentive); collateral-free up to ₹1.6 lakh (₹2 lakh per revised RBI circular).",
+    "howToApply": "Apply at any Public/Cooperative/Regional Rural Bank branch or via pmkisan.gov.in KCC tab.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Land Records (RTC)",
+      "Passport Photo"
+    ],
+    "link": "https://www.myscheme.gov.in/schemes/kcc",
+    "officialSourceUrl": "https://www.myscheme.gov.in/schemes/kcc"
+  },
+  {
+    "title": "Agriculture Infrastructure Fund (AIF)",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Medium-to-long-term debt financing facility for cold storage, pack houses, ripening chambers, solar dryers, and grading units.",
+    "eligibility": "Farmers, FPOs, PACS, agri-entrepreneurs, and startups.",
+    "benefits": "3% interest subvention on loans up to ₹2 crore for up to 7 years plus CGTMSE credit guarantee.",
+    "howToApply": "Submit online project proposal at agriinfra.dac.gov.in.",
+    "requiredDocuments": [
+      "Aadhaar & PAN",
+      "Detailed Project Report (DPR)",
+      "Land / Lease Deed",
+      "Bank Statements"
+    ],
+    "link": "https://agriinfra.dac.gov.in/",
+    "officialSourceUrl": "https://agriinfra.dac.gov.in/"
+  },
+  {
+    "title": "NABARD Dairy Entrepreneurship & SHG/JLG Refinance",
+    "authority": "NABARD (National Bank for Agriculture and Rural Development)",
+    "schemeType": "GOVT",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "Dairy",
+      "Livestock",
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Refinanced low-interest credit supporting small dairy units, vermicomposting, fodder cultivation, and Joint Liability Groups.",
+    "eligibility": "Small/marginal farmers, tenant farmers, dairy cooperatives, and SHGs/JLGs.",
+    "benefits": "Low-margin term loans (up to 7–10 years) with flexible seasonal repayment.",
+    "howToApply": "Apply through Regional Rural Banks, Cooperative Banks, or commercial bank agri desks.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Group Resolution (for SHG/JLG)",
+      "Project Quotation"
+    ],
+    "link": "https://www.nabard.org/",
+    "officialSourceUrl": "https://www.nabard.org/"
+  },
+  {
+    "title": "SBI Kisan Gold Card & Agri Asset Term Loan",
+    "authority": "State Bank of India (SBI)",
+    "schemeType": "PUBLIC_PRIVATE",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Flexible multi-purpose credit for farm mechanization, irrigation wells, land leveling, and emergency household needs.",
+    "eligibility": "Existing KCC holders and landowning farmers with clean repayment history (2+ years).",
+    "benefits": "Higher credit limit linked to land value with up to 10-year repayment tenure.",
+    "howToApply": "Visit nearest SBI Agri Commercial / Rural branch or apply via SBI YONO Krishi.",
+    "requiredDocuments": [
+      "Aadhaar & PAN",
+      "Land Title / RTC",
+      "Encumbrance Certificate",
+      "Bank Statement"
+    ],
+    "link": "https://sbi.co.in/web/agri-rural/agriculture-banking",
+    "officialSourceUrl": "https://sbi.co.in/"
+  },
+  {
+    "title": "HDFC Bank Kisan Dhan Vikas e-Kendra & Agri Loans",
+    "authority": "HDFC Bank Ltd.",
+    "schemeType": "PRIVATE",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Private agricultural crop loans, warehouse receipt finance, drip irrigation loans, and gold-backed agri working capital.",
+    "eligibility": "Individual farmers, dairy farmers, and FPOs with valid KYC and cultivation proof.",
+    "benefits": "Fast digital approval, flexible harvest-linked EMIs, and warehouse pledge credit up to 75% of stock value.",
+    "howToApply": "Apply online or visit nearest HDFC Rural Banking branch.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "PAN / Form 60",
+      "Landholding Document",
+      "Bank Passbook"
+    ],
+    "link": "https://www.hdfcbank.com/personal/borrow/popular-loans/agriculture-loan",
+    "officialSourceUrl": "https://www.hdfcbank.com/"
+  },
+  {
+    "title": "ICICI Bank Farmer Finance & Produce Marketing Loan",
+    "authority": "ICICI Bank Ltd.",
+    "schemeType": "PRIVATE",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Short-term crop finance, post-harvest warehouse receipt loans, and solar/equipment term loans for Indian farmers.",
+    "eligibility": "Farmers cultivating owned or leased land with verifiable cropping records.",
+    "benefits": "Avoid distress selling via produce pledge loans at competitive private-bank interest rates.",
+    "howToApply": "Apply through ICICI Bank Rural Banking desk or icicibank.com.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Records",
+      "Warehouse Receipt (for pledge loan)"
+    ],
+    "link": "https://www.icicibank.com/rural/loans",
+    "officialSourceUrl": "https://www.icicibank.com/"
+  },
+  {
+    "title": "Kotak Mahindra Kisan & Tractor Finance",
+    "authority": "Kotak Mahindra Bank",
+    "schemeType": "PRIVATE",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Dedicated crop loans, dairy expansion credit, and new/used tractor financing with minimal paperwork.",
+    "eligibility": "Owner cultivators with 2+ acres or equivalent allied agri income.",
+    "benefits": "Up to 90% financing on tractors and seasonal half-yearly EMI repayment aligned to harvest.",
+    "howToApply": "Contact nearest Kotak Agri Finance branch or apply online.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Record",
+      "Proforma Invoice (for tractor)"
+    ],
+    "link": "https://www.kotak.com/en/personal-banking/loans/agriculture-finance.html",
+    "officialSourceUrl": "https://www.kotak.com/"
+  },
+  {
+    "title": "Axis Bank Kisan Power & Warehouse Receipt Finance",
+    "authority": "Axis Bank Ltd.",
+    "schemeType": "PRIVATE",
+    "category": "loan",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Multi-purpose revolving credit and post-harvest pledge financing enabling farmers to store produce for peak mandi prices.",
+    "eligibility": "Farmers aged 18–65 with operational landholding.",
+    "benefits": "Quick sanction, overdraft flexibility, and seasonal interest servicing.",
+    "howToApply": "Apply at Axis Bank Rural Lending branch or online portal.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Title",
+      "Crop Record",
+      "Photograph"
+    ],
+    "link": "https://www.axisbank.com/agri-and-rural/loans",
+    "officialSourceUrl": "https://www.axisbank.com/"
+  },
+  {
+    "title": "Sub-Mission on Agricultural Mechanization (SMAM)",
+    "authority": "Department of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "equipment",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 25.0,
+    "description": "Capital subsidy on purchase of tractors, power tillers, rotavators, seed drills, harvesters, and battery/solar sprayers.",
+    "eligibility": "Individual farmers (priority SC/ST, women, small & marginal), CHCs, and FPOs.",
+    "benefits": "40%–50% direct subsidy on eligible agricultural machines (up to 80% for establishing Custom Hiring Centres).",
+    "howToApply": "Register and apply at agrimachinery.nic.in (or State DBT Machinery Portal).",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land RTC",
+      "Bank Passbook",
+      "Caste Certificate (if applicable)",
+      "Dealer Quotation"
+    ],
+    "link": "https://agrimachinery.nic.in/",
+    "officialSourceUrl": "https://agrimachinery.nic.in/"
+  },
+  {
+    "title": "PM-KUSUM Component B (Standalone Solar Irrigation Pumps)",
+    "authority": "Ministry of New & Renewable Energy (MNRE), GoI",
+    "schemeType": "GOVT",
+    "category": "equipment",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 20.0,
+    "description": "Subsidizes standalone off-grid solar agriculture water pumps up to 7.5 HP to replace diesel pumps.",
+    "eligibility": "Individual farmers, Water User Associations, and FPOs in off-grid areas.",
+    "benefits": "60% capital subsidy (30% Central + 30% State) plus 30% bank loan option; farmer contributes 10%.",
+    "howToApply": "Apply through State Renewable Energy Agency / KREDL (Karnataka) or pmkusum.mnre.gov.in.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Record (RTC)",
+      "Borewell/Water Source Proof",
+      "Bank Passbook"
+    ],
+    "link": "https://pmkusum.mnre.gov.in/",
+    "officialSourceUrl": "https://pmkusum.mnre.gov.in/"
+  },
+  {
+    "title": "Namo Drone Didi & Kisan Drone Subsidy",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "equipment",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Subsidizes DGCA-approved agricultural spraying drones for Women SHGs, FPOs, and Custom Hiring Centres.",
+    "eligibility": "Women SHGs under DAY-NRLM, FPOs (up to 75%), and KVK/ICAR institutions.",
+    "benefits": "Up to 80% financial assistance (max ₹8 lakh) on drone, battery set, charger, and pilot training.",
+    "howToApply": "Apply through State NRLM / District Agriculture Office / agrimachinery.nic.in.",
+    "requiredDocuments": [
+      "SHG/FPO Registration",
+      "Member Aadhaar",
+      "Bank Account",
+      "DGCA Vendor Quotation"
+    ],
+    "link": "https://agrimachinery.nic.in/",
+    "officialSourceUrl": "https://pib.gov.in/"
+  },
+  {
+    "title": "Karnataka Krishi Yantra Dhare (Custom Hiring Centres)",
+    "authority": "Department of Agriculture, Govt of Karnataka",
+    "schemeType": "GOVT",
+    "category": "equipment",
+    "state": "Karnataka",
+    "applicableStates": [
+      "Karnataka"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Hobli-level Custom Hiring Centres providing tractors, rotavators, harvesters, and planters to farmers at subsidized hourly rentals.",
+    "eligibility": "All registered farmers in Karnataka seeking affordable rental machinery.",
+    "benefits": "15%–25% lower rental tariffs than private market with trained operators available.",
+    "howToApply": "Book via nearest Hobli Krishi Yantra Dhare Centre or Raita Samparka Kendra.",
+    "requiredDocuments": [
+      "FRUITS ID / Aadhaar Card",
+      "Plot Location Details"
+    ],
+    "link": "https://raitamitra.karnataka.gov.in/",
+    "officialSourceUrl": "https://raitamitra.karnataka.gov.in/"
+  },
+  {
+    "title": "Mahindra Finance Swaraj & Tractor Loan Program",
+    "authority": "Mahindra & Mahindra Financial Services Ltd.",
+    "schemeType": "PRIVATE",
+    "category": "equipment",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Private rural NBFC offering fast financing for new/pre-owned tractors, rotavators, threshers, and combines.",
+    "eligibility": "Farmers with minimum 2 acres cultivable land or commercial agri haulage activity.",
+    "benefits": "Flexible crop-cycle EMIs, minimal documentation, and doorstep processing across rural India.",
+    "howToApply": "Apply through authorized Mahindra/Swaraj dealer or mahindrafinance.com.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Land Proof",
+      "Dealer Invoice",
+      "2 Photographs"
+    ],
+    "link": "https://www.mahindrafinance.com/loans/tractor-loan",
+    "officialSourceUrl": "https://www.mahindrafinance.com/"
+  },
+  {
+    "title": "John Deere Financial Farm Machinery Leasing & Credit",
+    "authority": "John Deere Financial India Pvt. Ltd.",
+    "schemeType": "PRIVATE",
+    "category": "equipment",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Equipment financing for tractors, laser land levelers, combine harvesters, and precision planters.",
+    "eligibility": "Individual farmers, FPOs, and custom hiring operators.",
+    "benefits": "Up to 85% asset financing with bundled warranty and seasonal payment holidays.",
+    "howToApply": "Contact nearest John Deere dealership or deere.co.in.",
+    "requiredDocuments": [
+      "Aadhaar & PAN",
+      "Land Records",
+      "Bank Statement (6 months)"
+    ],
+    "link": "https://www.deere.co.in/en/finance/",
+    "officialSourceUrl": "https://www.deere.co.in/"
+  },
+  {
+    "title": "ICAR-KVK Vocational & Farmer Skill Training Programme",
+    "authority": "ICAR Krishi Vigyan Kendra (KVK) Network",
+    "schemeType": "GOVT",
+    "category": "training",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Free hands-on district training on IPM, soil testing, mushroom cultivation, beekeeping, seed production, and dairy management.",
+    "eligibility": "Practicing farmers, rural youth, and farm women.",
+    "benefits": "100% free practical training, ICAR-KVK certificate, and demo input kits.",
+    "howToApply": "Contact your district ICAR-KVK centre or register at kvk.icar.gov.in.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Farmer Registration / Mobile Number"
+    ],
+    "link": "https://kvk.icar.gov.in/",
+    "officialSourceUrl": "https://kvk.icar.gov.in/"
+  },
+  {
+    "title": "ATMA (Agricultural Technology Management Agency) Extension Training",
+    "authority": "Ministry of Agriculture & Farmers Welfare, GoI",
+    "schemeType": "GOVT",
+    "category": "training",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Funds farmer field schools, inter-state exposure visits, and crop diversification workshops at block and district levels.",
+    "eligibility": "All farmers and Farmer Interest Groups (FIGs).",
+    "benefits": "Free training, travel allowance on exposure visits, and Krishi Mela participation.",
+    "howToApply": "Enroll with Block Technology Manager (BTM) at Taluk Agriculture Office.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Bank Details (for exposure visit stipend)"
+    ],
+    "link": "https://extensionreforms.dac.gov.in/",
+    "officialSourceUrl": "https://extensionreforms.dac.gov.in/"
+  },
+  {
+    "title": "MANAGE — Agri-Clinics & Agri-Business Centres (AC&ABC)",
+    "authority": "National Institute of Agricultural Extension Management (MANAGE)",
+    "schemeType": "GOVT",
+    "category": "training",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "45-day residential entrepreneurship training for agri graduates & diploma holders with NABARD-linked back-ended credit subsidy.",
+    "eligibility": "Graduates/diploma holders in agriculture, horticulture, veterinary, or allied sciences.",
+    "benefits": "Free residential training + 36% subsidy (44% for women/SC/ST) on agri-enterprise loans up to ₹20 lakh.",
+    "howToApply": "Apply online at agriclinics.net.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Degree / Diploma Certificate",
+      "Photograph"
+    ],
+    "link": "https://www.agriclinics.net/",
+    "officialSourceUrl": "https://www.agriclinics.net/"
+  },
+  {
+    "title": "PMKVY / Agriculture Skill Council of India (ASCI) Courses",
+    "authority": "Ministry of Skill Development & Entrepreneurship (MSDE) / ASCI",
+    "schemeType": "GOVT",
+    "category": "training",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "NSQF-certified skill courses covering Drone Spraying Operator, Micro-Irrigation Technician, Organic Grower, and Dairy Farmer.",
+    "eligibility": "Farmers and rural youth aged 18–45 years.",
+    "benefits": "Free certification, placement/self-employment support, and training stipend on eligible tracks.",
+    "howToApply": "Register via Skill India Digital portal (skillindiadigital.gov.in).",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Bank Passbook",
+      "Education Certificate"
+    ],
+    "link": "https://asci-india.com/",
+    "officialSourceUrl": "https://www.skillindiadigital.gov.in/"
+  },
+  {
+    "title": "Syngenta Foundation — Agri-Entrepreneur (AE) Training Program",
+    "authority": "Syngenta Foundation India (Private / Non-Profit)",
+    "schemeType": "PRIVATE",
+    "category": "training",
+    "state": "All India",
+    "applicableStates": [
+      "Karnataka",
+      "Maharashtra",
+      "Bihar",
+      "Jharkhand",
+      "Odisha",
+      "Telangana",
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Mentors rural youth and progressive farmers into Agri-Entrepreneurs delivering nursery, advisory, credit, and market services.",
+    "eligibility": "Rural youth / farmers (min 10th pass) nominated by partner NGOs or FPOs.",
+    "benefits": "Free business & agronomy mentorship, digital tablet toolkit, and partner bank facilitation.",
+    "howToApply": "Apply through syngentafoundation.org/india or local FPO chapter.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "School Certificate",
+      "Local Recommendation"
+    ],
+    "link": "https://www.syngentafoundation.org/agribusiness-india",
+    "officialSourceUrl": "https://www.syngentafoundation.org/"
+  },
+  {
+    "title": "e-NAM (National Agriculture Market) Digital Trading",
+    "authority": "Small Farmers' Agribusiness Consortium (SFAC) / MoA&FW, GoI",
+    "schemeType": "GOVT",
+    "category": "market",
+    "state": "All India",
+    "applicableStates": [
+      "All India"
+    ],
+    "applicableCrops": [
+      "All"
+    ],
+    "maxLandLimitAcres": 999,
+    "description": "Pan-India electronic trading portal connecting 1,389+ APMC mandis for transparent online bidding and direct payment.",
+    "eligibility": "All registered farmers, FPOs, and licensed traders in participating states.",
+    "benefits": "Competitive inter-state price discovery, assaying labs, and direct bank settlement without hidden commission.",
+    "howToApply": "Register online at enam.gov.in or at your local APMC mandi desk.",
+    "requiredDocuments": [
+      "Aadhaar Card",
+      "Bank Passbook / Cancelled Cheque",
+      "Mobile Number"
+    ],
+    "link": "https://www.enam.gov.in/",
+    "officialSourceUrl": "https://www.enam.gov.in/"
+  }
+]
