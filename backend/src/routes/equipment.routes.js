@@ -5,6 +5,8 @@ import {
   getEquipmentById,
   bookEquipment,
   getMyBookings,
+  getBookingById,
+  confirmBookingPayment,
   cancelBooking,
 } from "../controllers/equipment.controller.js";
 import { requireAuthentication } from "../middleware/rbac.middleware.js";
@@ -16,6 +18,8 @@ router.get("/", listEquipment);
 
 // Authenticated booking views
 router.get("/bookings/my", requireAuthentication, getMyBookings);
+router.get("/bookings/:id", requireAuthentication, getBookingById);
+router.post("/bookings/:id/pay", requireAuthentication, confirmBookingPayment);
 router.patch("/bookings/:id/cancel", requireAuthentication, cancelBooking);
 
 // Individual equipment item

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import { FaFileInvoiceDollar, FaBox, FaCreditCard, FaTruck, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import { format } from 'date-fns';
@@ -71,11 +72,49 @@ export default function OrderHistory() {
                 ))}
               </div>
               
-              <div className="bg-bg-elevated p-4 border-t border-border flex justify-between items-center">
-                <div className="flex items-center gap-2 text-sm text-text-secondary">
-                  <FaCreditCard /> Payment: <span className={order.paymentStatus === 'paid' ? 'text-success font-semibold' : 'text-warning font-semibold'}>{order.paymentStatus.toUpperCase()}</span>
+              <div className="bg-bg-elevated p-4 border-t border-border flex flex-wrap justify-between items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 text-sm text-text-secondary">
+                  <FaCreditCard />
+                  <span>
+                    Method:{' '}
+                    <span className="font-semibold text-text-primary">
+                      {order.paymentMethod === 'COD'
+                        ? 'Cash on Delivery'
+                        : order.paymentMethod === 'ONLINE_UPI'
+                          ? `${order.upiApp || 'UPI'} Online`
+                          : 'Not Selected'}
+                    </span>
+                  </span>
+                  <span className="opacity-40">|</span>
+                  <span>
+                    Payment:{' '}
+                    <span
+                      className={
+                        order.paymentStatus === 'paid'
+                          ? 'text-success font-semibold'
+                          : order.paymentStatus === 'cod_pending'
+                            ? 'text-gold font-semibold'
+                            : 'text-warning font-semibold'
+                      }
+                    >
+                      {(order.paymentStatus || 'pending').replace(/_/g, ' ').toUpperCase()}
+                    </span>
+                  </span>
+                  {order.paymentRef && (
+                    <span className="text-xs font-mono text-text-muted">Ref: {order.paymentRef}</span>
+                  )}
                 </div>
-                <button className="btn btn-outline btn-sm">View Invoice</button>
+                <div className="flex items-center gap-2">
+                  {(order.paymentStatus === 'pending' || !order.paymentMethod || order.paymentMethod === 'UNSELECTED') &&
+                    !['cancelled', 'CANCELLED'].includes(order.status) && (
+                      <Link
+                        to={`/farmer/payment?type=order&id=${order._id}`}
+                        className="btn btn-primary btn-sm flex items-center gap-1"
+                      >
+                        <FaCreditCard /> Pay Now
+                      </Link>
+                    )}
+                </div>
               </div>
             </div>
           ))}

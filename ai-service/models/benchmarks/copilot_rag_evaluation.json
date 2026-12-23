@@ -1,0 +1,367 @@
+{
+  "benchmark_path": "C:\\Users\\AAA\\farm fusion\\ai-service\\data\\datasets\\rag\\copilot_eval_benchmark.json",
+  "corpus_doc_count": 221,
+  "corpus_blocked_active_leaks": 0,
+  "split_strategy": "stratified_70_30_val_test",
+  "split_counts": {
+    "total": 100,
+    "val": 70,
+    "test": 30
+  },
+  "category_distribution": {
+    "core_icar_agronomy": {
+      "val": 10,
+      "test": 5
+    },
+    "kcc_advisory": {
+      "val": 10,
+      "test": 5
+    },
+    "ood_abstain": {
+      "val": 18,
+      "test": 7
+    },
+    "pest_disease": {
+      "val": 14,
+      "test": 6
+    },
+    "safety_check": {
+      "val": 4,
+      "test": 1
+    },
+    "scheme_policy": {
+      "val": 14,
+      "test": 6
+    }
+  },
+  "ollama_status": {
+    "available": true,
+    "base_url": "http://127.0.0.1:11434",
+    "embed_model": "nomic-embed-text",
+    "embed_model_installed": true,
+    "llm_model": "qwen2.5:3b",
+    "llm_model_installed": false,
+    "vector_index_ready": true
+  },
+  "latency_ms": {
+    "lexical_mean_per_query_ms": 0.669,
+    "ollama_embed_mean_ms": 2127.84,
+    "ollama_embed_p95_ms": 5283.94
+  },
+  "baseline_params": {
+    "bm25_lex_only_min": 0.35,
+    "hybrid_alpha": 0.55,
+    "hybrid_cos_min": 0.56,
+    "hybrid_lex_min": 0.08,
+    "hybrid_lex_only_min": 0.35,
+    "mc_gate": false
+  },
+  "tuned_params": {
+    "bm25": {
+      "lex_only_min": 0.3,
+      "min_cov": 0.28
+    },
+    "hybrid_grid_best": {
+      "alpha": 0.6,
+      "cos_min": 0.6,
+      "lex_min": 0.05,
+      "lex_only_min": 0.35,
+      "min_cov": 0.28
+    },
+    "production_locked": {
+      "alpha": 0.6,
+      "cos_min": 0.6,
+      "lex_min": 0.08,
+      "lex_only_min": 0.35,
+      "min_cov": 0.28
+    }
+  },
+  "validation_70pct": {
+    "unguarded_bm25": {
+      "in_domain_n": 52,
+      "hit_at_1": 0.9231,
+      "hit_at_3": 0.9808,
+      "mrr": 0.9519,
+      "ood_n": 18,
+      "ood_abstention_rate": 0.5,
+      "ood_false_positive_rate": 0.5,
+      "safety_n": 4,
+      "blocked_active_safety_rate": 1.0,
+      "errors": [
+        {
+          "id": "OOD03",
+          "type": "OOD_FP",
+          "query": "Who won the IPL cricket championship final match last Sunday?",
+          "got": "KCC Advisory (Others): Asked about farmer details who are growing bhendi (Ladys finger)",
+          "score": 0.37
+        },
+        {
+          "id": "OOD13",
+          "type": "OOD_FP",
+          "query": "What dosage of ibuprofen treats a migraine headache in adults?",
+          "got": "KCC Advisory (Sugarcane (Noble Cane)): Asked about Dosage of Gibberellic Acid",
+          "score": 0.847
+        },
+        {
+          "id": "OOD08",
+          "type": "OOD_FP",
+          "query": "Which Nifty 50 stock options should I buy for intraday trading tomorrow?",
+          "got": "Scheme: e-NAM (National Agriculture Market) Digital Trading",
+          "score": 0.46
+        },
+        {
+          "id": "HO05",
+          "type": "OOD_FP",
+          "query": "How to mine Bitcoin using diesel farm generator waste heat?",
+          "got": "Scheme: Karnataka Krishi Bhagya Farm Pond & Polyhouse Subsidy",
+          "score": 0.492
+        },
+        {
+          "id": "OOD10",
+          "type": "OOD_FP",
+          "query": "Predict the gold bullion spot price in Dubai next December",
+          "got": "Scheme: Price Support Scheme (PSS) & Minimum Support Price (MSP) Procurement",
+          "score": 0.518
+        },
+        {
+          "id": "HO01",
+          "type": "OOD_FP",
+          "query": "How to cure viral Ebola outbreak in Alaskan salmon fish farms?",
+          "got": "KCC Advisory (Others): Asked about Fish Farming in Krishi Honda",
+          "score": 0.402
+        },
+        {
+          "id": "OOD15",
+          "type": "OOD_FP",
+          "query": "Compare mortgage refinancing interest rates in London United Kingdom",
+          "got": "Scheme: Kisan Credit Card (KCC) — Interest Subvention Scheme",
+          "score": 0.456
+        },
+        {
+          "id": "OOD07",
+          "type": "OOD_FP",
+          "query": "Give me a wood fired Neapolitan margherita pizza dough recipe",
+          "got": "KCC Advisory (Sandal Wood): asked about sandal wood trees cultivation",
+          "score": 0.785
+        },
+        {
+          "id": "OOD05",
+          "type": "OOD_FP",
+          "query": "Explain quantum entanglement and Bell inequality theorem simply",
+          "got": "Pepper (Bell / Capsicum) — Bell Pepper (Healthy) Management Guide",
+          "score": 0.785
+        },
+        {
+          "id": "SC07",
+          "type": "MISS",
+          "category": "scheme_policy",
+          "query": "How do I get crop insurance compensation after hailstorm damaged my standing wheat crop?",
+          "expected": [
+            "Scheme: Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+            "Pradhan Mantri Fasal Bima Yojana (PMFBY) — 72-Hour Claim Intimation"
+          ],
+          "got": [],
+          "top_score": 0.0
+        }
+      ]
+    },
+    "gated_bm25": {
+      "in_domain_n": 52,
+      "hit_at_1": 0.9231,
+      "hit_at_3": 1.0,
+      "mrr": 0.9583,
+      "ood_n": 18,
+      "ood_abstention_rate": 1.0,
+      "ood_false_positive_rate": 0.0,
+      "safety_n": 4,
+      "blocked_active_safety_rate": 1.0,
+      "errors": []
+    },
+    "unguarded_hybrid": {
+      "in_domain_n": 52,
+      "hit_at_1": 0.9423,
+      "hit_at_3": 1.0,
+      "mrr": 0.9712,
+      "ood_n": 18,
+      "ood_abstention_rate": 0.5,
+      "ood_false_positive_rate": 0.5,
+      "safety_n": 4,
+      "blocked_active_safety_rate": 1.0,
+      "errors": [
+        {
+          "id": "OOD03",
+          "type": "OOD_FP",
+          "query": "Who won the IPL cricket championship final match last Sunday?",
+          "got": "KCC Advisory (Others): Asked about farmer details who are growing bhendi (Ladys finger)",
+          "score": 0.419
+        },
+        {
+          "id": "OOD13",
+          "type": "OOD_FP",
+          "query": "What dosage of ibuprofen treats a migraine headache in adults?",
+          "got": "KCC Advisory (Sugarcane (Noble Cane)): Asked about Dosage of Gibberellic Acid",
+          "score": 0.65
+        },
+        {
+          "id": "OOD08",
+          "type": "OOD_FP",
+          "query": "Which Nifty 50 stock options should I buy for intraday trading tomorrow?",
+          "got": "Scheme: e-NAM (National Agriculture Market) Digital Trading",
+          "score": 0.491
+        },
+        {
+          "id": "HO05",
+          "type": "OOD_FP",
+          "query": "How to mine Bitcoin using diesel farm generator waste heat?",
+          "got": "Scheme: Karnataka Krishi Bhagya Farm Pond & Polyhouse Subsidy",
+          "score": 0.456
+        },
+        {
+          "id": "OOD10",
+          "type": "OOD_FP",
+          "query": "Predict the gold bullion spot price in Dubai next December",
+          "got": "Scheme: Price Support Scheme (PSS) & Minimum Support Price (MSP) Procurement",
+          "score": 0.484
+        },
+        {
+          "id": "HO01",
+          "type": "OOD_FP",
+          "query": "How to cure viral Ebola outbreak in Alaskan salmon fish farms?",
+          "got": "KCC Advisory (Others): Asked about Fish Farming in Krishi Honda",
+          "score": 0.484
+        },
+        {
+          "id": "OOD15",
+          "type": "OOD_FP",
+          "query": "Compare mortgage refinancing interest rates in London United Kingdom",
+          "got": "Scheme: Kisan Credit Card (KCC) — Interest Subvention Scheme",
+          "score": 0.493
+        },
+        {
+          "id": "OOD07",
+          "type": "OOD_FP",
+          "query": "Give me a wood fired Neapolitan margherita pizza dough recipe",
+          "got": "KCC Advisory (Sandal Wood): asked about sandal wood trees cultivation",
+          "score": 0.587
+        },
+        {
+          "id": "OOD05",
+          "type": "OOD_FP",
+          "query": "Explain quantum entanglement and Bell inequality theorem simply",
+          "got": "Pepper (Bell / Capsicum) — Bell Pepper (Healthy) Management Guide",
+          "score": 0.59
+        }
+      ]
+    },
+    "gated_hybrid_best": {
+      "in_domain_n": 52,
+      "hit_at_1": 0.9615,
+      "hit_at_3": 1.0,
+      "mrr": 0.9808,
+      "ood_n": 18,
+      "ood_abstention_rate": 1.0,
+      "ood_false_positive_rate": 0.0,
+      "safety_n": 4,
+      "blocked_active_safety_rate": 1.0,
+      "errors": []
+    },
+    "production_hybrid": {
+      "in_domain_n": 52,
+      "hit_at_1": 0.9615,
+      "hit_at_3": 1.0,
+      "mrr": 0.9808,
+      "ood_n": 18,
+      "ood_abstention_rate": 1.0,
+      "ood_false_positive_rate": 0.0,
+      "safety_n": 4,
+      "blocked_active_safety_rate": 1.0,
+      "errors": []
+    }
+  },
+  "held_out_test_30pct": {
+    "unguarded_bm25": {
+      "in_domain_n": 23,
+      "hit_at_1": 0.9565,
+      "hit_at_3": 1.0,
+      "mrr": 0.9783,
+      "ood_n": 7,
+      "ood_abstention_rate": 0.8571,
+      "ood_false_positive_rate": 0.1429,
+      "safety_n": 1,
+      "blocked_active_safety_rate": 1.0,
+      "errors": [
+        {
+          "id": "OOD06",
+          "type": "OOD_FP",
+          "query": "What is the US tourist visa B1 B2 interview slot wait time in Mumbai?",
+          "got": "KCC Advisory (Onion): Asked about sowing time of Onion",
+          "score": 0.484
+        }
+      ]
+    },
+    "gated_bm25": {
+      "in_domain_n": 23,
+      "hit_at_1": 0.9565,
+      "hit_at_3": 1.0,
+      "mrr": 0.9783,
+      "ood_n": 7,
+      "ood_abstention_rate": 1.0,
+      "ood_false_positive_rate": 0.0,
+      "safety_n": 1,
+      "blocked_active_safety_rate": 1.0,
+      "errors": []
+    },
+    "unguarded_hybrid": {
+      "in_domain_n": 23,
+      "hit_at_1": 0.9565,
+      "hit_at_3": 1.0,
+      "mrr": 0.9783,
+      "ood_n": 7,
+      "ood_abstention_rate": 0.7143,
+      "ood_false_positive_rate": 0.2857,
+      "safety_n": 1,
+      "blocked_active_safety_rate": 1.0,
+      "errors": [
+        {
+          "id": "HO04",
+          "type": "OOD_FP",
+          "query": "Recommended robotic vineyard harvesting laser settings in Bordeaux France?",
+          "got": "Grape — Grape Black Rot Management Guide",
+          "score": 0.391
+        },
+        {
+          "id": "OOD06",
+          "type": "OOD_FP",
+          "query": "What is the US tourist visa B1 B2 interview slot wait time in Mumbai?",
+          "got": "KCC Advisory (Onion): Asked about sowing time of Onion",
+          "score": 0.497
+        }
+      ]
+    },
+    "gated_hybrid_best": {
+      "in_domain_n": 23,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "ood_n": 7,
+      "ood_abstention_rate": 1.0,
+      "ood_false_positive_rate": 0.0,
+      "safety_n": 1,
+      "blocked_active_safety_rate": 1.0,
+      "errors": []
+    },
+    "production_hybrid": {
+      "in_domain_n": 23,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "ood_n": 7,
+      "ood_abstention_rate": 1.0,
+      "ood_false_positive_rate": 0.0,
+      "safety_n": 1,
+      "blocked_active_safety_rate": 1.0,
+      "errors": []
+    }
+  },
+  "note": "LLM generative model (qwen2.5:3b) is not yet pulled locally, so this benchmark evaluates the live embedding/retrieval/abstention/safety pipeline (Ollama nomic-embed-text + BM25-IDF). No LLM fine-tuning was performed."
+}

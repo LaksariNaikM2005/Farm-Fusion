@@ -9,12 +9,32 @@ const equipmentBookingSchema = new mongoose.Schema(
     endDate: { type: Date, required: true },
     totalDays: { type: Number, required: true, min: 1 },
     dailyRateCents: { type: Number, required: true, min: 0 },
+    needOperator: { type: Boolean, default: false },
+    operatorChargeCents: { type: Number, default: 0, min: 0 },
     totalCents: { type: Number, required: true, min: 0 },
     status: {
       type: String,
       enum: ["PENDING", "CONFIRMED", "PAID", "ACTIVE", "COMPLETED", "CANCELLED"],
       default: "PENDING",
     },
+    paymentMethod: {
+      type: String,
+      enum: ["UNSELECTED", "ONLINE_UPI", "COD", "CARD"],
+      default: "UNSELECTED",
+    },
+    upiApp: {
+      type: String,
+      enum: ["BHIM", "PHONEPE", "PAYTM", null],
+      default: null,
+    },
+    upiId: { type: String, trim: true },
+    paymentRef: { type: String, trim: true },
+    paymentStatus: {
+      type: String,
+      enum: ["pending", "paid", "failed", "cod_pending", "awaiting_verification"],
+      default: "pending",
+    },
+    paidAt: { type: Date },
     stripePaymentIntentId: { type: String },
     stripeSessionId: { type: String, unique: true, sparse: true },
     deliveryAddress: {
@@ -23,6 +43,7 @@ const equipmentBookingSchema = new mongoose.Schema(
       state: { type: String },
       pincode: { type: String },
     },
+    notes: { type: String, trim: true },
     cancellationReason: { type: String },
   },
   { timestamps: true }

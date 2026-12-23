@@ -19,9 +19,22 @@ const orderSchema = new mongoose.Schema(
     totalAmount: { type: Number },
     stripeSessionId: { type: String },
     paymentId: { type: String },
+    paymentMethod: {
+      type: String,
+      enum: ["UNSELECTED", "ONLINE_UPI", "COD", "CARD"],
+      default: "UNSELECTED",
+    },
+    upiApp: {
+      type: String,
+      enum: ["BHIM", "PHONEPE", "PAYTM", null],
+      default: null,
+    },
+    upiId: { type: String, trim: true },
+    paymentRef: { type: String, trim: true },
+    paidAt: { type: Date },
     paymentStatus: {
       type: String,
-      enum: ["pending", "paid", "failed", "PENDING", "PAID", "CANCELLED"],
+      enum: ["pending", "paid", "failed", "cod_pending", "awaiting_verification", "PENDING", "PAID", "CANCELLED"],
       default: "pending",
     },
     status: {

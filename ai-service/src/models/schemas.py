@@ -46,10 +46,16 @@ class FarmerContext(BaseModel):
     soil: Optional[SoilProfile] = None
 
 
+class ChatMessage(BaseModel):
+    role: str = Field(..., description="user or assistant")
+    content: str = Field(..., min_length=1, max_length=4000)
+
+
 class CopilotChatInput(BaseModel):
-    query: str = Field(..., min_length=2, max_length=2000)
+    query: str = Field(..., min_length=1, max_length=2000)
     language: Optional[str] = Field("en", description="Preferred language code: en, kn, hi")
     farmer_context: Optional[FarmerContext] = None
+    history: Optional[List[ChatMessage]] = Field(None, description="Recent conversation messages for multi-turn context")
 
 
 class Citation(BaseModel):
@@ -61,7 +67,13 @@ class Citation(BaseModel):
 
 class CopilotChatResponse(BaseModel):
     success: bool
-    status: str  # "GROUNDED_ANSWER" or "INSUFFICIENT_EVIDENCE"
+    status: str  # "GROUNDED_ANSWER", "OUT_OF_SCOPE", or "INSUFFICIENT_EVIDENCE"
     answer: str
     citations: List[Citation]
     escalation_advised: bool = False
+    domain_allowed: bool = True
+    engine: Optional[str] = "EXTRACTIVE_RAG_FALLBACK"
+    llm_model: Optional[str] = None
+    retrieval_mode: Optional[str] = None
+    ollama_available: bool = False
+    latency_ms: Optional[int] = None

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import api from '../../api/axios';
 import { addToCart } from '../../store/slices/cartSlice';
 import { 
@@ -31,6 +32,7 @@ export default function MarketPlace() {
   const [activeImg, setActiveImg] = useState(0);
   
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const categories = ['seeds', 'fertilizers', 'pesticides', 'tools', 'irrigation', 'machinery', 'organic'];
 
   useEffect(() => {
@@ -72,11 +74,15 @@ export default function MarketPlace() {
     }
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (goToCheckout = false) => {
     const prod = productDetail?.product || selectedProduct;
     if (!prod) return;
     dispatch(addToCart({ ...prod, quantity: qty }));
-    toast.success(`${qty}x ${prod.name} added to cart`);
+    if (goToCheckout) {
+      navigate('/farmer/cart');
+    } else {
+      toast.success(`${qty}x ${prod.name} added to cart`);
+    }
   };
 
   const validProducts = Array.isArray(products) ? products : [];
@@ -240,13 +246,21 @@ export default function MarketPlace() {
                           >+</button>
                         </div>
                         <button 
-                          className="btn btn-primary flex-1 h-14 text-xl font-black shadow-xl" 
-                          onClick={handleAddToCart}
+                          className="btn btn-primary flex-1 h-14 text-lg font-black shadow-xl" 
+                          onClick={() => handleAddToCart(true)}
                           disabled={productDetail.product.stock === 0}
                         >
-                          <FaShoppingCart className="mr-3" /> Buy Now
+                          <FaShoppingCart className="mr-2" /> Buy Now
                         </button>
                       </div>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-full mb-4"
+                        onClick={() => handleAddToCart(false)}
+                        disabled={productDetail.product.stock === 0}
+                      >
+                        Add to Cart & Keep Shopping
+                      </button>
 
                       <div className="flex items-center gap-2 text-xs text-text-muted justify-center">
                         <FaShieldAlt className="text-success-light" />
@@ -270,12 +284,12 @@ export default function MarketPlace() {
                         <FaTags className="text-gold" /> Customer Reviews
                       </h4>
                       <div className="space-y-4">
-                        {productDetail.reviews.length === 0 ? (
+                        {(productDetail.reviews || []).length === 0 ? (
                           <div className="p-6 text-center rounded-xl bg-bg-base/20 border border-dashed border-border text-sm italic text-text-muted">
                             No reviews yet for this product.
                           </div>
                         ) : (
-                          productDetail.reviews.slice(0, 2).map(r => (
+                          (productDetail.reviews || []).slice(0, 2).map(r => (
                             <div key={r._id} className="p-4 rounded-xl bg-bg-elevated border border-border flex gap-4">
                               <div className="w-10 h-10 rounded-full bg-primary/10 text-primary-light flex items-center justify-center shrink-0 font-bold text-xs">
                                 {r.author.name[0]}

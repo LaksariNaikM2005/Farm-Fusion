@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import api from '../../api/axios';
 import toast from 'react-hot-toast';
-import { FaTractor, FaCalendarAlt, FaMapMarkerAlt, FaStar, FaSearch, FaUserTie, FaTimes } from 'react-icons/fa';
+import { FaTractor, FaCalendarAlt, FaMapMarkerAlt, FaStar, FaSearch, FaUserTie, FaTimes, FaCreditCard } from 'react-icons/fa';
 
 const CATEGORY_FALLBACK_IMAGES = {
   TRACTOR: '/images/equipment/tractor.jpg',
@@ -41,20 +42,36 @@ function computeEndDate(startDateStr, days) {
   return new Date(start.getTime() + safeDays * 86400000).toISOString().split('T')[0];
 }
 
+function todayLocalDate() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 export default function EquipmentRental() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [equipment, setEquipment] = useState([]);
   const [myBookings, setMyBookings] = useState([]);
-  const [activeTab, setActiveTab] = useState('browse');
+  const [activeTab, setActiveTab] = useState(searchParams.get('tab') === 'bookings' ? 'bookings' : 'browse');
   const [loading, setLoading] = useState(true);
   const [bookingModal, setBookingModal] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [bookingForm, setBookingForm] = useState({
-    startDate: new Date().toISOString().split('T')[0],
+    startDate: todayLocalDate(),
     rentalDays: 1,
     needOperator: true,
     deliveryAddress: 'Main Farm Gate, Bilikere, Hunsur Taluk, Mysuru',
     notes: 'Need for bed preparation and furrowing before seedling arrival.',
   });
+
+  useEffect(() => {
+    if (searchParams.get('tab') === 'bookings') {
+      setActiveTab('bookings');
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     fetchEquipment();
@@ -99,10 +116,15 @@ export default function EquipmentRental() {
         endDate: computeEndDate(bookingForm.startDate, safeDays),
       });
       if (data.success) {
-        toast.success('Equipment rental booked successfully!');
+        const bookingId = data.bookingId || data.booking?._id || data.data?.booking?._id;
+        toast.success('Rental reserved! Choose your payment method.');
         setBookingModal(null);
         fetchBookings();
-        setActiveTab('bookings');
+        if (bookingId) {
+          navigate(data.paymentPath || `/farmer/payment?type=equipment&id=${bookingId}`);
+        } else {
+          setActiveTab('bookings');
+        }
       }
     } catch (err) {
       const message =
@@ -223,7 +245,25 @@ export default function EquipmentRental() {
                 <div className="text-right">
                   <p className="text-xs text-text-muted uppercase font-bold">Total Amount</p>
                   <p className="text-2xl font-black text-gold">₹{b.totalPrice?.toLocaleString('en-IN')}</p>
-                  <span className="badge badge-success !text-[9px] mt-1">Confirmed & Scheduled</span>
+                  <p className="text-[11px] text-text-muted mt-1">
+                    {b.paymentMethod === 'COD'
+                      ? 'Cash on Delivery'
+                      : b.paymentMethod === 'ONLINE_UPI'
+                        ? `${b.upiApp || 'UPI'} Online`
+                        : 'Payment Pending'}
+                  </p>
+                  {b.status === 'PENDING' || b.paymentStatus === 'pending' || !b.paymentMethod || b.paymentMethod === 'UNSELECTED' ? (
+                    <Link
+                      to={`/farmer/payment?type=equipment&id=${b._id}`}
+                      className="btn btn-primary btn-sm mt-2 inline-flex items-center gap-1"
+                    >
+                      <FaCreditCard /> Pay Now
+                    </Link>
+                  ) : (
+                    <span className="badge badge-success !text-[9px] mt-1">
+                      {b.paymentStatus === 'paid' ? 'Paid' : b.paymentStatus === 'cod_pending' ? 'COD Confirmed' : 'Confirmed'}
+                    </span>
+                  )}
                 </div>
               </div>
             ))
@@ -265,7 +305,7 @@ export default function EquipmentRental() {
                   <input
                     type="date"
                     className="form-input"
-                    min={new Date().toISOString().split('T')[0]}
+                    min={todayLocalDate()}
                     value={bookingForm.startDate}
                     onChange={(e) => setBookingForm({ ...bookingForm, startDate: e.target.value })}
                     required

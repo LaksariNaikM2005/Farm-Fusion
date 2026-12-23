@@ -72,9 +72,14 @@ export default function AICopilot() {
     setLoading(true);
 
     try {
+      const history = messages.slice(-6).map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
       const { data } = await api.post('/ai/copilot', {
         query: q,
         language: activeLang,
+        history,
       });
       if (data.success) {
         const answerText = data.response?.answer || data.answer;
@@ -87,6 +92,11 @@ export default function AICopilot() {
             recommendedActions: data.response?.recommendedActions || data.recommendedActions,
             escalatedToExpert: data.response?.escalatedToExpert || data.escalatedToExpert,
             suggestedRoute: data.response?.suggestedRoute || data.suggestedRoute,
+            engine: data.response?.engine || data.engine,
+            llmModel: data.response?.llmModel || data.llmModel,
+            retrievalMode: data.response?.retrievalMode || data.retrievalMode,
+            ollamaAvailable: data.response?.ollamaAvailable ?? data.ollamaAvailable,
+            latencyMs: data.response?.latencyMs ?? data.latencyMs,
             disclaimer: data.response?.disclaimer,
           },
         ]);
@@ -185,7 +195,24 @@ export default function AICopilot() {
               }`}
             >
               <div className="flex justify-between items-start gap-3">
-                <p className="text-sm whitespace-pre-line leading-relaxed flex-1">{m.content}</p>
+                <div className="flex-1">
+                  {m.role === 'assistant' && m.engine && (
+                    <div className="flex flex-wrap gap-1.5 mb-2">
+                      <span className={`badge !text-[9px] ${m.ollamaAvailable ? 'badge-success' : 'badge-gold'}`}>
+                        {m.ollamaAvailable ? `Ollama • ${m.llmModel}` : 'Verified Extractive RAG'}
+                      </span>
+                      {m.retrievalMode && (
+                        <span className="badge badge-primary !text-[9px]">
+                          {m.retrievalMode === 'hybrid_vector_bm25' ? 'Hybrid Vector + BM25' : 'BM25-IDF'}
+                        </span>
+                      )}
+                      {typeof m.latencyMs === 'number' && (
+                        <span className="text-[9px] text-text-muted self-center">{m.latencyMs} ms</span>
+                      )}
+                    </div>
+                  )}
+                  <p className="text-sm whitespace-pre-line leading-relaxed">{m.content}</p>
+                </div>
                 {m.role === 'assistant' && voice.ttsSupported && (
                   <button
                     onClick={() => (voice.isSpeaking ? voice.stopSpeaking() : voice.speak(m.content, voice.lang))}

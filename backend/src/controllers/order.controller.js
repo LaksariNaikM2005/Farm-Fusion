@@ -9,99 +9,212 @@ const stripeKey = process.env.STRIPE_SECRET_KEY && process.env.STRIPE_SECRET_KEY
 
 const stripe = new Stripe(stripeKey);
 
-// POST /api/v1/orders/checkout-session
+const VALID_UPI_APPS = new Set(["BHIM", "PHONEPE", "PAYTM"]);
+
+// POST /api/v1/orders/checkout-session (and POST /api/v1/orders)
 export const createCheckoutSession = asyncHandler(async (req, res) => {
-  const { items, shippingAddress } = req.body;
+  const { items, shippingAddress, paymentMethod } = req.body;
   const userId = req.user._id || req.user.id;
 
-  if (!items || items.length === 0) {
+  if (!Array.isArray(items) || items.length === 0) {
     const err = new Error("No items in order");
     err.statusCode = 400;
+    err.code = "EMPTY_ORDER";
     throw err;
   }
 
-  const lineItems = await Promise.all(
-    items.map(async (item) => {
-      const product = await Product.findById(item.productId || item.product);
+  // Validate stock atomically and compute authoritative server-side totals
+  const orderItems = [];
+  const reserved = [];
+  try {
+    for (const item of items) {
+      const prodId = item.productId || item.product || item._id;
+      const qty = Math.max(0, Math.floor(Number(item.quantity)));
+      if (!prodId || qty <= 0) {
+        const error = new Error("Invalid product ID or quantity in order");
+        error.statusCode = 400;
+        error.code = "INVALID_ITEM";
+        throw error;
+      }
+
+      const product = await Product.findOneAndUpdate(
+        { _id: prodId, isActive: { $ne: false }, stock: { $gte: qty } },
+        { $inc: { stock: -qty } },
+        { new: true }
+      );
+
       if (!product) {
-        const error = new Error(`Product ${item.productId} not found`);
+        const existing = await Product.findById(prodId);
+        if (!existing) {
+          const error = new Error(`Product ${prodId} not found`);
+          error.statusCode = 404;
+          error.code = "PRODUCT_NOT_FOUND";
+          throw error;
+        }
+        const error = new Error(`Insufficient stock for ${existing.name}. Available: ${existing.stock}`);
         error.statusCode = 400;
+        error.code = "INSUFFICIENT_STOCK";
         throw error;
       }
-      if (product.stock < item.quantity) {
-        const error = new Error(`Insufficient stock for ${product.name}`);
+
+      reserved.push({ productId: product._id, quantity: qty });
+      const price = Number(product.price ?? (product.priceCents ? product.priceCents / 100 : 0));
+      if (!Number.isFinite(price) || price <= 0) {
+        const error = new Error(`Invalid price configured for ${product.name}`);
         error.statusCode = 400;
+        error.code = "INVALID_PRICE";
         throw error;
       }
-      const price = product.price || (product.priceCents ? product.priceCents / 100 : 100);
-      return {
-        price_data: {
-          currency: "inr",
-          product_data: {
-            name: product.name,
-            images: product.images?.slice(0, 1) || [],
-            description: (product.description || "").slice(0, 100),
-          },
-          unit_amount: Math.round(price * 100),
-        },
-        quantity: item.quantity,
-      };
-    })
-  );
 
-  // Fallback for local development without real Stripe keys
-  if (!process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY === "sk_test_your_stripe_secret_key" || process.env.STRIPE_SECRET_KEY === "sk_test_dummy") {
-    const orderItems = await Promise.all(
-      items.map(async (item) => {
-        const product = await Product.findById(item.productId || item.product);
-        const price = product.price || (product.priceCents ? product.priceCents / 100 : 100);
-        await Product.findByIdAndUpdate(product._id, { $inc: { stock: -item.quantity } });
-        return {
-          productId: product._id,
-          product: product._id,
-          name: product.name,
-          price,
-          priceAtPurchase: Math.round(price * 100),
-          quantity: item.quantity,
-          image: product.images?.[0] || "",
-        };
-      })
-    );
+      orderItems.push({
+        productId: product._id,
+        product: product._id,
+        name: product.name,
+        price,
+        priceAtPurchase: Math.round(price * 100),
+        quantity: qty,
+        image: product.images?.[0] || "",
+      });
+    }
+  } catch (err) {
+    // Roll back any already-decremented stock
+    for (const r of reserved) {
+      await Product.findByIdAndUpdate(r.productId, { $inc: { stock: r.quantity } });
+    }
+    throw err;
+  }
 
-    const totalAmount = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalAmount = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-    const order = await Order.create({
-      buyerId: userId,
-      buyer: userId,
-      items: orderItems,
-      totalAmount,
-      totalCents: Math.round(totalAmount * 100),
-      paymentId: "dummy_payment_" + Date.now(),
-      paymentStatus: "paid",
-      status: "confirmed",
-      shippingAddress,
-    });
+  const normalizedAddress = shippingAddress
+    ? {
+        street: String(shippingAddress.street || "").trim(),
+        city: String(shippingAddress.city || "").trim(),
+        state: String(shippingAddress.state || "").trim(),
+        pincode: String(shippingAddress.pincode || "").trim(),
+        phone: String(shippingAddress.phone || "").trim(),
+      }
+    : undefined;
 
-    const clientUrl = process.env.FRONTEND_URL || process.env.CLIENT_URL || "http://localhost:5173";
+  const order = await Order.create({
+    buyerId: userId,
+    buyer: userId,
+    items: orderItems,
+    totalAmount,
+    totalCents: Math.round(totalAmount * 100),
+    paymentMethod: paymentMethod === "COD" ? "COD" : paymentMethod === "ONLINE_UPI" ? "ONLINE_UPI" : "UNSELECTED",
+    paymentStatus: paymentMethod === "COD" ? "cod_pending" : "pending",
+    status: paymentMethod === "COD" ? "confirmed" : "pending",
+    shippingAddress: normalizedAddress,
+  });
+
+  const clientUrl = process.env.FRONTEND_URL || process.env.CLIENT_URL || "http://localhost:5173";
+  const paymentPath = `/farmer/payment?type=order&id=${order._id}`;
+
+  return res.status(201).json({
+    success: true,
+    orderId: order._id,
+    order,
+    totalAmount,
+    paymentPath,
+    url: `${clientUrl}${paymentPath}`,
+  });
+});
+
+// POST /api/v1/orders/:id/pay
+export const confirmOrderPayment = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const { paymentMethod, upiApp, upiId, transactionRef } = req.body;
+  const userId = (req.user._id || req.user.id).toString();
+
+  const order = await Order.findById(id);
+  if (!order) {
+    const err = new Error("Order not found");
+    err.statusCode = 404;
+    err.code = "NOT_FOUND";
+    throw err;
+  }
+
+  const buyerId = (order.buyerId || order.buyer)?.toString();
+  const isAdmin = ["BUILDER_ADMIN", "CLIENT_ADMIN", "ADMIN"].includes((req.user.role || "").toUpperCase());
+  if (buyerId !== userId && !isAdmin) {
+    const err = new Error("Not authorized to pay for this order");
+    err.statusCode = 403;
+    err.code = "FORBIDDEN";
+    throw err;
+  }
+
+  if (["cancelled", "CANCELLED"].includes(order.status)) {
+    const err = new Error("Cannot complete payment for a cancelled order");
+    err.statusCode = 400;
+    err.code = "ORDER_CANCELLED";
+    throw err;
+  }
+
+  const method = String(paymentMethod || "").toUpperCase();
+  if (method === "COD") {
+    order.paymentMethod = "COD";
+    order.upiApp = null;
+    order.paymentStatus = "cod_pending";
+    order.status = "confirmed";
+    order.paymentRef = order.paymentRef || `COD-${order._id.toString().slice(-8).toUpperCase()}`;
+    await order.save();
+
     return res.json({
       success: true,
-      isFallback: true,
-      url: `${clientUrl}/farmer/orders?success=true&order_id=${order._id}`,
-      orderId: order._id,
+      message: "Order confirmed with Cash on Delivery",
+      order,
     });
   }
 
-  const clientUrl = process.env.FRONTEND_URL || process.env.CLIENT_URL || "http://localhost:5173";
-  const session = await stripe.checkout.sessions.create({
-    payment_method_types: ["card"],
-    line_items: lineItems,
-    mode: "payment",
-    success_url: `${clientUrl}/farmer/orders?success=true&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${clientUrl}/farmer/cart?cancelled=true`,
-    metadata: { userId: userId.toString(), shippingAddress: JSON.stringify(shippingAddress) },
-  });
+  if (method === "ONLINE_UPI") {
+    const app = String(upiApp || "").toUpperCase();
+    if (!VALID_UPI_APPS.has(app)) {
+      const err = new Error("Please select a valid UPI app: BHIM, PHONEPE, or PAYTM");
+      err.statusCode = 400;
+      err.code = "INVALID_UPI_APP";
+      throw err;
+    }
 
-  res.json({ success: true, sessionId: session.id, url: session.url });
+    const cleanRef = String(transactionRef || "").trim();
+    const cleanUpiId = String(upiId || "").trim();
+
+    if (cleanRef && cleanRef.length < 6) {
+      const err = new Error("Transaction / UTR reference must be at least 6 characters");
+      err.statusCode = 400;
+      err.code = "INVALID_PAYMENT_REF";
+      throw err;
+    }
+
+    order.paymentMethod = "ONLINE_UPI";
+    order.upiApp = app;
+    if (cleanUpiId) order.upiId = cleanUpiId;
+    order.paymentRef = cleanRef || `${app}-${Date.now()}`;
+    order.paymentId = order.paymentRef;
+
+    if (cleanRef) {
+      order.paymentStatus = "paid";
+      order.paidAt = new Date();
+      order.status = "confirmed";
+    } else {
+      order.paymentStatus = "awaiting_verification";
+      order.status = "confirmed";
+    }
+
+    await order.save();
+    return res.json({
+      success: true,
+      message: cleanRef
+        ? `Payment recorded via ${app} UPI (${order.paymentRef})`
+        : `${app} UPI payment initiated — awaiting confirmation`,
+      order,
+    });
+  }
+
+  const err = new Error("Invalid paymentMethod. Choose ONLINE_UPI or COD.");
+  err.statusCode = 400;
+  err.code = "INVALID_PAYMENT_METHOD";
+  throw err;
 });
 
 // POST /api/v1/orders/webhook (Stripe)

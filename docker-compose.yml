@@ -27,10 +27,14 @@ services:
       - "2025:2025"
     environment:
       PORT: 2025
+      DISEASE_MODEL_BACKEND: efficientnet
       MODEL_PATH: models/disease_yolov8.pt
       EFFICIENTNET_MODEL_PATH: models/efficientnet_b3_disease_v3.pt
       YOLO_ROI_PATH: models/disease_yolo_roi.pt
       CROP_MODEL_PATH: models/crop_production_regressor.pkl
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:2025/health')\""]
       interval: 15s

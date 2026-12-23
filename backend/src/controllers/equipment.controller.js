@@ -164,6 +164,20 @@ export const getEquipmentById = asyncHandler(async (req, res) => {
   });
 });
 
+const VALID_UPI_APPS = new Set(["BHIM", "PHONEPE", "PAYTM"]);
+
+function toDateOnlyString(dateVal) {
+  if (typeof dateVal === "string" && /^\d{4}-\d{2}-\d{2}/.test(dateVal)) {
+    return dateVal.slice(0, 10);
+  }
+  const d = new Date(dateVal);
+  if (Number.isNaN(d.getTime())) return null;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
 /**
  * Book equipment for a specified date range
  * POST /api/v1/equipment/:id/book
@@ -171,7 +185,14 @@ export const getEquipmentById = asyncHandler(async (req, res) => {
  */
 export const bookEquipment = asyncHandler(async (req, res) => {
   const id = req.params.id || req.body.equipmentId || req.body.id;
-  const { startDate, endDate, deliveryAddress, rentalDays, needOperator = false } = req.body;
+  const { startDate, endDate, deliveryAddress, rentalDays, needOperator = false, notes = "" } = req.body;
+
+  if (!id) {
+    const err = new Error("equipmentId is required");
+    err.statusCode = 400;
+    err.code = "BAD_REQUEST";
+    throw err;
+  }
 
   if (!startDate || (!endDate && !rentalDays)) {
     const err = new Error("startDate and endDate are required");
@@ -180,20 +201,30 @@ export const bookEquipment = asyncHandler(async (req, res) => {
     throw err;
   }
 
-  const start = new Date(startDate);
-  const end = endDate
-    ? new Date(endDate)
-    : new Date(start.getTime() + Math.max(1, Number(rentalDays)) * 86400000);
-  const now = new Date();
+  const startStr = toDateOnlyString(startDate);
+  if (!startStr) {
+    const err = new Error("Invalid start date format");
+    err.statusCode = 400;
+    err.code = "INVALID_DATE";
+    throw err;
+  }
 
-  if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+  const start = new Date(`${startStr}T00:00:00.000Z`);
+  const endStr = endDate ? toDateOnlyString(endDate) : null;
+  const end = endStr
+    ? new Date(`${endStr}T00:00:00.000Z`)
+    : new Date(start.getTime() + Math.max(1, Number(rentalDays)) * 86400000);
+
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
     const err = new Error("Invalid date format");
     err.statusCode = 400;
     err.code = "INVALID_DATE";
     throw err;
   }
 
-  if (start < new Date(now.setHours(0, 0, 0, 0))) {
+  // Timezone-safe date comparison (allow booking for today or future in UTC/IST)
+  const todayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (startStr < todayStr) {
     const err = new Error("Booking start date cannot be in the past");
     err.statusCode = 400;
     err.code = "PAST_DATE";
@@ -201,18 +232,14 @@ export const bookEquipment = asyncHandler(async (req, res) => {
   }
 
   if (start >= end) {
-    // If same day start & end with rentalDays >= 1, compute end from rentalDays
     if (rentalDays && Number(rentalDays) >= 1) {
       end.setTime(start.getTime() + Number(rentalDays) * 86400000);
     } else {
-      const err = new Error("Booking startDate must precede endDate");
-      err.statusCode = 400;
-      err.code = "INVALID_DATE_RANGE";
-      throw err;
+      end.setTime(start.getTime() + 86400000);
     }
   }
 
-  const equipment = await Equipment.findOne({ _id: id, isActive: true, isAvailable: true });
+  const equipment = await Equipment.findOne({ _id: id, isActive: { $ne: false }, isAvailable: { $ne: false } });
   if (!equipment) {
     const err = new Error("Equipment not found or unavailable for rental");
     err.statusCode = 404;
@@ -220,7 +247,8 @@ export const bookEquipment = asyncHandler(async (req, res) => {
     throw err;
   }
 
-  if (equipment.ownerId.toString() === req.user._id.toString()) {
+  const isAdmin = ["BUILDER_ADMIN", "CLIENT_ADMIN", "ADMIN"].includes((req.user.role || "").toUpperCase());
+  if (!isAdmin && equipment.ownerId.toString() === req.user._id.toString()) {
     const err = new Error("Owners cannot rent their own equipment");
     err.statusCode = 400;
     err.code = "OWNER_SELF_RENTAL_PROHIBITED";
@@ -229,14 +257,14 @@ export const bookEquipment = asyncHandler(async (req, res) => {
 
   // Calculate rental duration in days (minimum 1 day)
   const diffTime = Math.abs(end.getTime() - start.getTime());
-  const totalDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+  const totalDays = Math.max(1, Number(rentalDays) || Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
   const operatorChargeCents = needOperator ? totalDays * OPERATOR_CHARGE_CENTS_PER_DAY : 0;
   const totalCents = totalDays * equipment.dailyRateCents + operatorChargeCents;
 
   // Conflict detection: any non-cancelled booking where existingStart < newEnd && existingEnd > newStart
   const conflictingBooking = await EquipmentBooking.findOne({
     equipmentId: equipment._id,
-    status: { $in: ["PENDING", "CONFIRMED", "PAID", "ACTIVE"] },
+    status: { $in: ["CONFIRMED", "PAID", "ACTIVE"] },
     startDate: { $lt: end },
     endDate: { $gt: start },
   }).lean();
@@ -265,16 +293,26 @@ export const bookEquipment = asyncHandler(async (req, res) => {
     endDate: end,
     totalDays,
     dailyRateCents: equipment.dailyRateCents,
+    needOperator: Boolean(needOperator),
+    operatorChargeCents,
     totalCents,
     deliveryAddress: normalizedAddress,
-    status: "CONFIRMED", // ready for verified checkout / pickup
+    notes: String(notes || "").trim(),
+    status: "PENDING",
+    paymentMethod: "UNSELECTED",
+    paymentStatus: "pending",
   });
+
+  const paymentPath = `/farmer/payment?type=equipment&id=${booking._id}`;
 
   res.status(201).json({
     success: true,
     booking,
+    bookingId: booking._id,
+    paymentPath,
     data: {
       booking,
+      paymentPath,
       summary: {
         equipmentName: equipment.name,
         totalDays,
@@ -285,6 +323,148 @@ export const bookEquipment = asyncHandler(async (req, res) => {
       },
     },
   });
+});
+
+/**
+ * Get a single booking by ID (for payment checkout page)
+ * GET /api/v1/equipment/bookings/:id
+ */
+export const getBookingById = asyncHandler(async (req, res) => {
+  const booking = await EquipmentBooking.findById(req.params.id)
+    .populate("equipmentId", "name category images dailyRateCents location")
+    .populate("renterId", "fullName email")
+    .populate("ownerId", "fullName email")
+    .lean();
+
+  if (!booking) {
+    const err = new Error("Booking not found");
+    err.statusCode = 404;
+    err.code = "NOT_FOUND";
+    throw err;
+  }
+
+  const userId = req.user._id.toString();
+  const isAdmin = ["BUILDER_ADMIN", "CLIENT_ADMIN", "ADMIN"].includes((req.user.role || "").toUpperCase());
+  if (
+    !isAdmin &&
+    booking.renterId?._id?.toString() !== userId &&
+    booking.ownerId?._id?.toString() !== userId
+  ) {
+    const err = new Error("Not authorized to view this booking");
+    err.statusCode = 403;
+    err.code = "FORBIDDEN";
+    throw err;
+  }
+
+  res.json({
+    success: true,
+    booking: {
+      ...booking,
+      equipment: booking.equipmentId ? formatEquipment(booking.equipmentId) : null,
+      rentalDays: booking.totalDays,
+      totalPrice: Math.round((booking.totalCents || 0) / 100),
+      deliveryAddress:
+        typeof booking.deliveryAddress === "string"
+          ? booking.deliveryAddress
+          : booking.deliveryAddress?.address || "Farm Gate Delivery",
+    },
+  });
+});
+
+/**
+ * Confirm payment for an equipment booking (Online UPI: BHIM/PhonePe/Paytm or COD)
+ * POST /api/v1/equipment/bookings/:id/pay
+ */
+export const confirmBookingPayment = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const { paymentMethod, upiApp, upiId, transactionRef } = req.body;
+
+  const booking = await EquipmentBooking.findById(id);
+  if (!booking) {
+    const err = new Error("Booking not found");
+    err.statusCode = 404;
+    err.code = "NOT_FOUND";
+    throw err;
+  }
+
+  const userId = req.user._id.toString();
+  const isAdmin = ["BUILDER_ADMIN", "CLIENT_ADMIN", "ADMIN"].includes((req.user.role || "").toUpperCase());
+  if (!isAdmin && booking.renterId.toString() !== userId) {
+    const err = new Error("Not authorized to pay for this booking");
+    err.statusCode = 403;
+    err.code = "FORBIDDEN";
+    throw err;
+  }
+
+  if (booking.status === "CANCELLED") {
+    const err = new Error("Cannot pay for a cancelled booking");
+    err.statusCode = 400;
+    err.code = "BOOKING_CANCELLED";
+    throw err;
+  }
+
+  const method = String(paymentMethod || "").toUpperCase();
+  if (method === "COD") {
+    booking.paymentMethod = "COD";
+    booking.upiApp = null;
+    booking.paymentStatus = "cod_pending";
+    booking.status = "CONFIRMED";
+    booking.paymentRef = booking.paymentRef || `COD-RENT-${booking._id.toString().slice(-6).toUpperCase()}`;
+    await booking.save();
+
+    return res.json({
+      success: true,
+      message: "Equipment rental confirmed with Cash on Delivery",
+      booking,
+    });
+  }
+
+  if (method === "ONLINE_UPI") {
+    const app = String(upiApp || "").toUpperCase();
+    if (!VALID_UPI_APPS.has(app)) {
+      const err = new Error("Please select a valid UPI app: BHIM, PHONEPE, or PAYTM");
+      err.statusCode = 400;
+      err.code = "INVALID_UPI_APP";
+      throw err;
+    }
+
+    const cleanRef = String(transactionRef || "").trim();
+    const cleanUpiId = String(upiId || "").trim();
+    if (cleanRef && cleanRef.length < 6) {
+      const err = new Error("Transaction / UTR reference must be at least 6 characters");
+      err.statusCode = 400;
+      err.code = "INVALID_PAYMENT_REF";
+      throw err;
+    }
+
+    booking.paymentMethod = "ONLINE_UPI";
+    booking.upiApp = app;
+    if (cleanUpiId) booking.upiId = cleanUpiId;
+    booking.paymentRef = cleanRef || `${app}-RENT-${Date.now()}`;
+
+    if (cleanRef) {
+      booking.paymentStatus = "paid";
+      booking.paidAt = new Date();
+      booking.status = "PAID";
+    } else {
+      booking.paymentStatus = "awaiting_verification";
+      booking.status = "CONFIRMED";
+    }
+
+    await booking.save();
+    return res.json({
+      success: true,
+      message: cleanRef
+        ? `Rental payment recorded via ${app} UPI (${booking.paymentRef})`
+        : `${app} UPI payment initiated — awaiting confirmation`,
+      booking,
+    });
+  }
+
+  const err = new Error("Invalid paymentMethod. Choose ONLINE_UPI or COD.");
+  err.statusCode = 400;
+  err.code = "INVALID_PAYMENT_METHOD";
+  throw err;
 });
 
 /**

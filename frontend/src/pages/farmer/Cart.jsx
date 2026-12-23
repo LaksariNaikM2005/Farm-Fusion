@@ -1,51 +1,45 @@
 import { useSelector, useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { removeFromCart, updateQuantity, selectCartTotal, clearCart } from '../../store/slices/cartSlice';
-import { FaTrash, FaArrowRight, FaShoppingCart, FaCreditCard } from 'react-icons/fa';
+import { FaTrash, FaShoppingCart, FaCreditCard } from 'react-icons/fa';
 import api from '../../api/axios';
-import { loadStripe } from '@stripe/stripe-js';
 import toast from 'react-hot-toast';
 import { useState } from 'react';
-
-const getStripe = () => {
-  try {
-    return loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY || 'pk_test_placeholder').catch(() => null);
-  } catch {
-    return Promise.resolve(null);
-  }
-};
 
 export default function Cart() {
   const cart = useSelector(s => s.cart.items);
   const total = useSelector(selectCartTotal);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [address, setAddress] = useState({ street: '', city: '', state: '', pincode: '' });
+  const [address, setAddress] = useState({ street: '', city: '', state: '', pincode: '', phone: '' });
 
   const handleCheckout = async () => {
     if (!address.street || !address.city || !address.state || !address.pincode) {
       return toast.error('Please fill in all shipping details');
     }
-    
+
     setLoading(true);
     try {
-      const stripe = await getStripe();
       const { data } = await api.post('/orders/checkout-session', {
         items: cart.map(i => ({ productId: i._id, quantity: i.quantity })),
-        shippingAddress: address
+        shippingAddress: address,
       });
-      
-      if (data.url) {
-        if (data.isFallback) {
-          dispatch(clearCart());
-          toast.success('Local Demo: Order created without real payment');
-        }
-        window.location.href = data.url;
+
+      if (data.success && data.orderId) {
+        dispatch(clearCart());
+        toast.success('Order placed! Choose your payment method.');
+        navigate(data.paymentPath || `/farmer/payment?type=order&id=${data.orderId}`);
+      } else {
+        toast.error(data.message || 'Could not create order. Please try again.');
       }
     } catch (err) {
-      const message = err.response?.data?.message || 'Failed to initiate checkout';
+      const message =
+        err.response?.data?.error?.message ||
+        err.response?.data?.message ||
+        'Failed to place order';
       toast.error(message);
-      if (message.includes('not found')) {
+      if (message.toLowerCase().includes('not found')) {
         toast('Please refresh your cart as some items may no longer be available.', { icon: '🔄' });
       }
     } finally {
@@ -129,13 +123,19 @@ export default function Cart() {
               <input type="text" className="form-input text-sm w-1/2" placeholder="City" value={address.city} onChange={e => setAddress({...address, city: e.target.value})} />
               <input type="text" className="form-input text-sm w-1/2" placeholder="State" value={address.state} onChange={e => setAddress({...address, state: e.target.value})} />
             </div>
-            <div className="form-group mb-4">
+            <div className="form-group mb-3">
               <input type="text" className="form-input text-sm" placeholder="PIN Code" value={address.pincode} onChange={e => setAddress({...address, pincode: e.target.value})} />
+            </div>
+            <div className="form-group mb-4">
+              <input type="tel" className="form-input text-sm" placeholder="Phone Number (for delivery)" value={address.phone} onChange={e => setAddress({...address, phone: e.target.value})} />
             </div>
             
             <button className="btn btn-primary btn-full flex items-center justify-center gap-2" onClick={handleCheckout} disabled={loading}>
-              {loading ? <span className="spinner w-4 h-4 border-2"></span> : <><FaCreditCard /> Checkout securely</>}
+              {loading ? <span className="spinner w-4 h-4 border-2"></span> : <><FaCreditCard /> Place Order & Pay</>}
             </button>
+            <p className="text-[11px] text-text-muted text-center mt-2">
+              Next step: Choose Online UPI (BHIM, PhonePe, Paytm) or Cash on Delivery
+            </p>
           </div>
         </div>
       </div>

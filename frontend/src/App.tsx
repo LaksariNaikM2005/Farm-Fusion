@@ -23,6 +23,7 @@ import FarmerHome from "./pages/farmer/FarmerHome";
 import MarketPlace from "./pages/farmer/MarketPlace";
 import ProductDetail from "./pages/farmer/ProductDetail";
 import Cart from "./pages/farmer/Cart";
+import PaymentCheckout from "./pages/farmer/PaymentCheckout";
 import FarmerAppointments from "./pages/farmer/Appointments";
 import ExpertDirectory from "./pages/farmer/ExpertDirectory";
 import FarmerChat from "./pages/farmer/Chat";
@@ -160,6 +161,7 @@ export default function App() {
           <Route path="marketplace" element={<MarketPlace />} />
           <Route path="marketplace/:id" element={<ProductDetail />} />
           <Route path="cart" element={<Cart />} />
+          <Route path="payment" element={<PaymentCheckout />} />
           <Route path="appointments" element={<FarmerAppointments />} />
           <Route path="experts" element={<ExpertDirectory />} />
           <Route path="chat" element={<FarmerChat />} />

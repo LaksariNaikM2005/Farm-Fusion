@@ -164,47 +164,10 @@ export function useVoiceAssistant({ initialLang = 'en', onFinalTranscript } = {}
     }, 110);
   }, []);
 
-  const startRealMeter = useCallback(async () => {
+  const startRealMeter = useCallback(() => {
+    // Use pulse activity meter driven by SpeechRecognition events instead of opening
+    // a competing getUserMedia() stream, which starves/breaks SpeechRecognition on Windows Chrome/Edge.
     startPulseFallback();
-    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (!recognitionRef.current) {
-        stream.getTracks().forEach((t) => t.stop());
-        return;
-      }
-      mediaStreamRef.current = stream;
-      const ctx = new AudioCtx();
-      audioCtxRef.current = ctx;
-      const source = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 256;
-      source.connect(analyser);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-
-      if (meterTimerRef.current) {
-        clearInterval(meterTimerRef.current);
-        meterTimerRef.current = null;
-      }
-
-      const tick = () => {
-        if (!recognitionRef.current || !audioCtxRef.current) return;
-        analyser.getByteFrequencyData(data);
-        let sum = 0;
-        for (let i = 0; i < data.length; i++) sum += data[i];
-        const avg = sum / data.length;
-        const pct = Math.min(100, Math.round((avg / 90) * 100));
-        setMicLevel(Math.max(8, pct));
-        if (pct > 18) isHearingRef.current = true;
-        rafRef.current = requestAnimationFrame(tick);
-      };
-      rafRef.current = requestAnimationFrame(tick);
-    } catch {
-      // Fall back quietly to pulse meter so SpeechRecognition itself is never blocked
-    }
   }, [startPulseFallback]);
 
   // Load TTS voices cleanly
@@ -368,21 +331,22 @@ export function useVoiceAssistant({ initialLang = 'en', onFinalTranscript } = {}
       };
 
       recognition.onresult = (event) => {
-        const startIdx = typeof event.resultIndex === 'number' ? event.resultIndex : 0;
+        let finalChunk = '';
         let interimChunk = '';
 
-        for (let i = startIdx; i < event.results.length; i++) {
+        for (let i = 0; i < event.results.length; i++) {
           const res = event.results[i];
           const phrase = (res?.[0]?.transcript || '').trim();
           if (!phrase) continue;
           if (res.isFinal) {
             finalSegmentsRef.current[i] = phrase;
+            finalChunk += (finalChunk ? ' ' : '') + phrase;
           } else {
             interimChunk += (interimChunk ? ' ' : '') + phrase;
           }
         }
 
-        const cleanFinal = finalSegmentsRef.current.filter(Boolean).join(' ').trim();
+        const cleanFinal = (finalChunk || finalSegmentsRef.current.filter(Boolean).join(' ')).trim();
         const cleanInterim = interimChunk.trim();
         interimTextRef.current = cleanInterim;
 

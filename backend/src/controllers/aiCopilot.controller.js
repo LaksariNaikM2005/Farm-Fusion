@@ -20,7 +20,7 @@ function escapeRegex(value) {
 
 // POST /api/v1/ai/copilot
 export const askCopilot = asyncHandler(async (req, res) => {
-  const { query, language = "en" } = req.body;
+  const { query, language = "en", history = [] } = req.body;
   const userId = req.user._id || req.user.id;
 
   if (!query || !String(query).trim()) {
@@ -238,10 +238,11 @@ export const askCopilot = asyncHandler(async (req, res) => {
     }
   }
 
-  // 3. Query Python AI Service Copilot Engine if online
+  // 3. Query Python AI Service Copilot Engine (Ollama Hybrid RAG + Extractive Fallback)
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    const soilInfo = profile?.farmDetails;
     const aiServiceRes = await fetch(`${env.aiServiceUrl}/api/v1/copilot/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -249,10 +250,21 @@ export const askCopilot = asyncHandler(async (req, res) => {
       body: JSON.stringify({
         query,
         language,
+        history: Array.isArray(history) ? history.slice(-6) : [],
         farmer_context: {
           active_crop: activeCrop,
           state: locationState,
           district: locationDistrict,
+          ...(soilInfo?.soilPh && soilInfo?.nitrogen !== undefined
+            ? {
+                soil: {
+                  nitrogen: Number(soilInfo.nitrogen) || 140,
+                  phosphorus: Number(soilInfo.phosphorus) || 40,
+                  potassium: Number(soilInfo.potassium) || 180,
+                  ph: Number(soilInfo.soilPh) || 6.5,
+                },
+              }
+            : {}),
         },
       }),
     });
@@ -260,14 +272,16 @@ export const askCopilot = asyncHandler(async (req, res) => {
 
     if (aiServiceRes.ok) {
       const data = await aiServiceRes.json();
-      if (data.status === "GROUNDED_ANSWER") {
+      if (data.status === "GROUNDED_ANSWER" || data.status === "INSUFFICIENT_EVIDENCE" || data.status === "OUT_OF_SCOPE") {
+        const isOllama = Boolean(data.ollama_available && data.llm_model);
         const payload = {
           answer: data.answer,
+          status: data.status,
           citations: data.citations || [],
           groundingSources: (data.citations || []).map((c) => ({
             title: c.title,
             source: c.source,
-            verificationLevel: "ICAR / CERTIFIED",
+            verificationLevel: isOllama ? `OLLAMA • ${data.llm_model}` : "ICAR / CERTIFIED",
             url: c.url || "https://icar.org.in",
           })),
           recommendedActions: data.recommendedActions || [
@@ -275,18 +289,31 @@ export const askCopilot = asyncHandler(async (req, res) => {
             "Open AI Disease Scanner",
           ],
           escalatedToExpert: data.escalation_advised || data.escalateToExpert || false,
-          disclaimer: "Grounded with verified ICAR & Agricultural University package of practices.",
-          source: "FarmFusion-Grounding-Engine",
+          engine: data.engine || (isOllama ? "OLLAMA_LEXICAL_RAG" : "EXTRACTIVE_RAG_FALLBACK"),
+          llmModel: data.llm_model || null,
+          retrievalMode: data.retrieval_mode || "bm25_idf",
+          ollamaAvailable: Boolean(data.ollama_available),
+          latencyMs: data.latency_ms ?? null,
+          disclaimer: isOllama
+            ? `Generated locally by Ollama (${data.llm_model}) strictly grounded in verified ICAR/KVK documents.`
+            : "Grounded with verified ICAR & Agricultural University package of practices.",
+          source: isOllama ? `Ollama-${data.llm_model}` : "FarmFusion-Grounding-Engine",
         };
 
         return res.json({
           success: true,
           response: payload,
           answer: payload.answer,
+          status: payload.status,
           citations: payload.citations,
           groundingSources: payload.groundingSources,
           recommendedActions: payload.recommendedActions,
           escalatedToExpert: payload.escalatedToExpert,
+          engine: payload.engine,
+          llmModel: payload.llmModel,
+          retrievalMode: payload.retrievalMode,
+          ollamaAvailable: payload.ollamaAvailable,
+          latencyMs: payload.latencyMs,
           source: payload.source,
         });
       }
@@ -381,18 +408,29 @@ export const askCopilot = asyncHandler(async (req, res) => {
       },
     ];
   } else {
-    answer = `For your ${farmArea}-acre landholding in ${locationDistrict} cultivating ${activeCrop}, current best agronomic practices recommend monitoring soil moisture at root depth, maintaining 4R nutrient stewardship, and scouting for early season pest emergence.\n\nYou can also ask me for live weather, APMC market prices, disease diagnostics, or to run farm automations.`;
-    recommendedActions = [
-      "Check live weather & disease risk",
-      "Check APMC market prices",
-      "Run farm automation check",
-    ];
-    sources = knowledgeMatches.map((d) => ({
-      title: d.title,
-      source: d.authoritativeSource,
-      verificationLevel: d.verificationLevel,
-      url: d.sourceUrl || "https://icar.org.in",
-    }));
+    const isAgriFallback = /\b(agri|farm|crop|soil|seed|harvest|irrigat|fertiliz|pest|disease|leaf|blight|organic|jeevamrit|beejamrit|scheme|subsidy|kisan|pmfby|kusum|kcc|icar|kvk|college|universit|educat|course|degree|livestock|dairy|cow|poultry|fish|mandi|market|price|weather|rain|tractor|equipment|tomato|potato|onion|rice|wheat|maize|soybean|cotton|millet)\b/i.test(qLower);
+    if (!isAgriFallback) {
+      answer = "I appreciate your question, but I am **Farm Fusion AI Copilot**, dedicated exclusively to the **Agriculture Sector**. I can only assist with topics such as crops, soil, pest/disease management, livestock, agricultural education (ICAR, SAUs, KVKs, courses), government farming schemes (PM-Kisan, PMFBY, PM-KUSUM, KCC), mandi prices, and farm equipment. Please ask an agriculture-related question!";
+      recommendedActions = [
+        "Which government schemes match my farm?",
+        "Check live weather and blight risk",
+        "How to pursue a B.Sc. Agriculture degree?",
+      ];
+      sources = [];
+    } else {
+      answer = `For your ${farmArea}-acre landholding in ${locationDistrict} cultivating ${activeCrop}, current best agronomic practices recommend monitoring soil moisture at root depth, maintaining 4R nutrient stewardship, and scouting for early season pest emergence.\n\nYou can also ask me for live weather, APMC market prices, disease diagnostics, or to run farm automations.`;
+      recommendedActions = [
+        "Check live weather & disease risk",
+        "Check APMC market prices",
+        "Run farm automation check",
+      ];
+      sources = knowledgeMatches.map((d) => ({
+        title: d.title,
+        source: d.authoritativeSource,
+        verificationLevel: d.verificationLevel,
+        url: d.sourceUrl || "https://icar.org.in",
+      }));
+    }
   }
 
   const responsePayload = {
